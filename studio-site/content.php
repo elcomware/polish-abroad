@@ -7,6 +7,20 @@
  */
 defined('ABSPATH') || exit;
 
+/** Photo albums for the Gallery page. Files live in media/gallery/ and are filed under "Gallery" in Media folders. */
+function pa_gallery_albums(): array {
+    return [
+        'independence-day-2022'=>['count'=>8,'title'=>['Polish Independence Day','Narodowe Święto Niepodległości'],'when'=>['November 2022','Listopad 2022'],
+            'alt'=>['Saturday School pupils at the Polish Independence Day celebration','Uczniowie szkoły sobotniej podczas obchodów Święta Niepodległości'],'credit'=>'Polish Abroad Saturday School website. Photo: Robert Posłuszny.'],
+        'reading-break-2022'=>['count'=>8,'title'=>['Reading break','Przerwa na czytanie'],'when'=>['October 2022','Październik 2022'],
+            'alt'=>['Children reading and playing chess at Saturday School','Dzieci czytają i grają w szachy w szkole sobotniej'],'credit'=>'Polish Abroad Saturday School website.'],
+        'school-year-start-2022'=>['count'=>5,'title'=>['Start of the school year','Początek roku szkolnego'],'when'=>['September 2022','Wrzesień 2022'],
+            'alt'=>['Families at the start of the Saturday School year','Rodziny na rozpoczęciu roku w szkole sobotniej'],'credit'=>'Polish Abroad Saturday School website.'],
+        'community'=>['count'=>3,'title'=>['Community moments','Chwile społeczności'],'when'=>['2015–2016','2015–2016'],
+            'alt'=>['Polish Abroad families and volunteers together','Rodziny i wolontariusze Polish Abroad razem'],'credit'=>'Polish Abroad website.'],
+    ];
+}
+
 function pa_media_catalogue(): array {
     $fb='Polish Abroad, public Facebook post (accessed 11 Dec 2026). Replace with approved original before launch.';
     $web='Polish Abroad website photo library (photo-library/ in this repo). Confirm photo consent before launch.';
@@ -55,6 +69,7 @@ function pa_content(): array {
             ['parent'=>'work','order'=>4,'template'=>'programme-detail']),
         'news'=>$p(['News','Aktualności'],['news','aktualnosci'],['Stories and updates from our community.','Historie i informacje z naszej społeczności.']),
         'events'=>$p(['Events','Wydarzenia'],['events','wydarzenia'],['Community events and how to take part.','Wydarzenia społeczności i jak wziąć w nich udział.']),
+        'gallery'=>$p(['Gallery','Galeria'],['gallery','galeria'],['Photographs from our school and community events.','Zdjęcia z życia szkoły i wydarzeń społeczności.']),
         'involved'=>$p(['Get involved','Dołącz do nas'],['get-involved','dolacz-do-nas'],['Volunteer, partner with us or support our work.','Zostań wolontariuszem, współpracuj z nami lub wesprzyj nasze działania.']),
         'volunteer'=>$p(['Volunteer enquiry','Zgłoszenie wolontariusza'],['volunteer','wolontariat'],['Tell us how you would like to help.','Napisz, jak chcesz pomóc.'],['parent'=>'involved','form_id'=>'youth.contact-volunteer']),
         'give'=>$p(['Support our work','Wesprzyj nas'],['support-us','wesprzyj-nas'],['Ways to support Polish Abroad.','Jak wesprzeć Polish Abroad.']),
@@ -282,6 +297,26 @@ function pa_render_page(string $key,array $page,array $ctx): string {
             .ecs_youth_section($t(['Latest','Najnowsze']),$t(['Stories from our community.','Historie naszej społeczności.']),pa_posts($ctx,'news',12),'ec-stories')
             .pa_cta($ctx,['Don’t miss an event.','Nie przegap wydarzenia.'],['See what is coming up.','Zobacz, co przed nami.'],'events',['See events','Zobacz wydarzenia']));
 
+    case 'gallery':
+        $albums='';
+        foreach (pa_gallery_albums() as $slug=>$al) {
+            $imgs='';
+            for ($i=1;$i<=$al['count'];$i++) {
+                $id=(int)($ctx['media']['gallery/'.$slug.'-'.$i]??0); $url=$id?wp_get_attachment_url($id):''; if (!$url) { continue; }
+                $alt=get_post_meta($id,'_wp_attachment_image_alt',true);
+                $imgs.=get_comment_delimited_block_content('core/image',['id'=>$id,'sizeSlug'=>'large','linkDestination'=>'none','lightbox'=>['enabled'=>true]],
+                    '<figure class="wp-block-image size-large"><img src="'.esc_url($url).'" alt="'.esc_attr($alt).'" class="wp-image-'.$id.'"/></figure>');
+            }
+            if ($imgs==='') { continue; }
+            $grid=get_comment_delimited_block_content('core/gallery',['columns'=>4,'linkTo'=>'none','sizeSlug'=>'large','imageCrop'=>true,'className'=>'pa-album-grid'],
+                '<figure class="wp-block-gallery has-nested-images columns-4 is-cropped pa-album-grid">'.$imgs.'</figure>');
+            $albums.=ecs_youth_group(ecs_youth_group(ecs_youth_text($t($al['when']),'pa-kicker').ecs_youth_heading($t($al['title'])).ecs_youth_text(sprintf($t(['%d photographs','Zdjęcia: %d']),$al['count']),'pa-album-count'),'pa-album-head').$grid,'ec-wrap pa-album','section');
+        }
+        return pa_wrap('gallery',ecs_youth_intro($t(['Moments we share','Wspólne chwile']),$t(['Gallery','Galeria']),$t(['Photographs from Saturday School and community events. Select a photo to see it larger.','Zdjęcia ze szkoły sobotniej i wydarzeń społeczności. Kliknij zdjęcie, aby je powiększyć.']),'ec-task-intro')
+            .ecs_youth_group($albums,'pa-gallery')
+            .pa_note($ctx,['Photographs are shared with the permission of the families shown. To ask for a photo to be removed, contact us.','Zdjęcia publikujemy za zgodą widocznych na nich rodzin. Aby poprosić o usunięcie zdjęcia, napisz do nas.'])
+            .pa_cta($ctx,['Have photos from an event?','Masz zdjęcia z wydarzenia?'],['Send them to us and we will add them with your permission.','Prześlij je nam, a dodamy je za Twoją zgodą.'],'contact',['Contact us','Kontakt']));
+
     case 'events':
         return pa_wrap('events',ecs_youth_intro($t(['Come together','Spotkajmy się']),$t(['Events','Wydarzenia']),$t(['Community events, celebrations and school dates, and how to take part.','Wydarzenia, święta i terminy szkolne oraz jak wziąć w nich udział.']),'ec-task-intro')
             .ecs_youth_section($t(['What’s on','Co się dzieje']),$t(['Be part of it.','Bądź częścią wspólnoty.']),pa_posts($ctx,'events',12),'ec-stories')
@@ -412,7 +447,8 @@ function pa_header(array $ctx): string {
          'feature'=>['title'=>$t(['Saturday School','Szkoła sobotnia']),'url'=>$u['school'],'postId'=>$ctx['ids']['school'],'postType'=>'page','imageId'=>(int)$ctx['media']['school']]],
         ['label'=>$t(['News & events','Aktualności']),'mode'=>'panel','url'=>$u['news'],'caption'=>$t(['From our community.','Z życia społeczności.']),'description'=>$t(['Stories, updates and what’s on.','Historie, informacje i wydarzenia.']),'columns'=>2,'postId'=>$ctx['ids']['news'],'postType'=>'page',
          'links'=>[$link('news',['News','Aktualności'],['Read','Czytaj'],['Stories and updates.','Historie i informacje.'],'conversation'),
-                   $link('events',['Events','Wydarzenia'],['Take part','Weź udział'],['Celebrations, meet-ups and school dates.','Święta, spotkania i terminy szkolne.'],'calendar')]],
+                   $link('events',['Events','Wydarzenia'],['Take part','Weź udział'],['Celebrations, meet-ups and school dates.','Święta, spotkania i terminy szkolne.'],'calendar'),
+                   $link('gallery',['Gallery','Galeria'],['Look back','Wspomnienia'],['Photographs from school and community events.','Zdjęcia ze szkoły i wydarzeń.'],'image')]],
         ['label'=>$t(['Get involved','Dołącz do nas']),'mode'=>'panel','url'=>$u['involved'],'caption'=>$t(['Make a difference.','Zmieniaj na lepsze.']),'description'=>$t(['Volunteer, partner with us or support our work.','Wolontariat, partnerstwo i wsparcie.']),'columns'=>2,'postId'=>$ctx['ids']['involved'],'postType'=>'page',
          'links'=>[$link('involved',['Volunteer','Wolontariat'],['Take action','Działaj'],['Share your time and skills.','Podziel się czasem i umiejętnościami.'],'heart'),
                    $link('give',['Support our work','Wesprzyj nas'],['Take action','Działaj'],['Ways to support Polish Abroad.','Jak wesprzeć Polish Abroad.'],'heart'),
@@ -476,7 +512,7 @@ function pa_footer(array $ctx): string {
         .ecs_youth_group($ico('utility.location').$para('pa-footer-address','Holywell DiverseCity Community Partnership<br>10–14 Bishop Street<br>Derry/Londonderry BT48 6PW'),'pa-footer-contact')
         .ecs_youth_group($ico('utility.mail').$para('',$a('mailto:info@polishabroad.co.uk','info@polishabroad.co.uk')),'pa-footer-contact'),'pa-footer-brand');
     $cols=$col($t(['Discover','Poznaj']),$t(['Learning, support and community life.','Edukacja, wsparcie i życie społeczności.']),
-            $list([[$u['school'],$t(['Saturday School','Szkoła sobotnia'])],[$u['support'],$t(['Information and support','Informacja i wsparcie'])],[$u['community'],$t(['Community life','Życie społeczności'])],[$u['news'],$t(['News','Aktualności'])],[$u['events'],$t(['Events','Wydarzenia'])]]))
+            $list([[$u['school'],$t(['Saturday School','Szkoła sobotnia'])],[$u['support'],$t(['Information and support','Informacja i wsparcie'])],[$u['community'],$t(['Community life','Życie społeczności'])],[$u['news'],$t(['News','Aktualności'])],[$u['events'],$t(['Events','Wydarzenia'])],[$u['gallery'],$t(['Gallery','Galeria'])]]))
         .$col($t(['Take part','Działaj z nami']),$t(['Give time, partner with us or get in touch.','Pomagaj, współpracuj lub napisz do nas.']),
             $list([[$u['volunteer'],$t(['Volunteer','Wolontariat'])],[$u['give'],$t(['Support our work','Wesprzyj nas'])],[$u['contact'],$t(['Contact us','Kontakt'])],[$u['about'],$t(['About us','O nas'])]]))
         .$col('Stronger for Tomorrow',$t(['Supported through Dormant Assets NI funding delivered by The National Lottery Community Fund.','Wspierany ze środków Dormant Assets NI, przekazywanych przez The National Lottery Community Fund.']),

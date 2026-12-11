@@ -24,15 +24,22 @@ function pa_media(string $file,string $title,string $alt,string $credit): int {
     $found=get_posts(['post_type'=>'attachment','post_status'=>'inherit','numberposts'=>1,'meta_key'=>'_pa_asset','meta_value'=>$file]);
     if ($found) { return (int)$found[0]->ID; }
     $tmp=wp_tempnam($file); copy(__DIR__.'/media/'.$file,$tmp);
-    $id=media_handle_sideload(['name'=>$file,'tmp_name'=>$tmp],0,$title);
+    $id=media_handle_sideload(['name'=>basename($file),'tmp_name'=>$tmp],0,$title);
     if (is_wp_error($id)) { throw new RuntimeException($id->get_error_message()); }
     update_post_meta($id,'_wp_attachment_image_alt',$alt);
     update_post_meta($id,'_pa_asset',$file);
     wp_update_post(['ID'=>$id,'post_excerpt'=>$credit]);
     return (int)$id;
 }
+$catalogue_media=pa_media_catalogue();
+foreach (pa_gallery_albums() as $slug=>$al) {
+    for ($i=1;$i<=$al['count'];$i++) {
+        $catalogue_media['gallery/'.$slug.'-'.$i]=['file'=>'gallery/'.$slug.'-'.$i.'.jpg','title'=>$al['title'][0].' '.$i,
+            'alt'=>$al['alt'][0].' ('.$i.' of '.$al['count'].').','credit'=>$al['credit'].' Confirm photo consent before launch.','folder'=>'Gallery'];
+    }
+}
 $M=[];
-foreach (pa_media_catalogue() as $key=>$m) {
+foreach ($catalogue_media as $key=>$m) {
     $M[$key]=pa_media($m['file'],$m['title'],$m['alt'],$m['credit']);
     // Site Features Media folders (optional module): file each image in a named library folder.
     if (!empty($m['folder']) && function_exists('ecs_media_assign_folder') && taxonomy_exists('elco_media_folder')) {
