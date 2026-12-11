@@ -67,6 +67,8 @@ foreach ($C['pages'] as $key=>$page) {
         if (is_wp_error($id)) { throw new RuntimeException($key.': '.$id->get_error_message()); }
         update_post_meta($id,'_pa_key',$lang.'.'.$key);
         update_post_meta($id,'_wp_page_template',$page['template']??'preset-page');
+        // Site Features matches its native enquiry form to this stored identity (a language suffix is allowed).
+        if (!empty($page['form_id'])) { update_post_meta($id,'_ecs_catalogue_id',$page['form_id'].($lang==='pl'?'-pl':'')); }
         if (!empty($page['image'])) { set_post_thumbnail($id,$M[$page['image']]); }
         $ids[$lang][$key]=(int)$id;
         $r=ecs_localization_assign($id,$lang,$lang==='pl'?$ids['en'][$key]:null);
@@ -76,6 +78,8 @@ foreach ($C['pages'] as $key=>$page) {
 update_option('show_on_front','page');
 update_option('page_on_front',$ids['en']['home']);
 update_option('wp_page_for_privacy_policy',$ids['en']['privacy']);
+// Local enquiry intake for the contact and volunteer forms (private WordPress inbox, spam trap, 30-day retention).
+update_option('ecs_site_contact_requests_v1',['harbour-contact'=>1],false);
 
 /* ---------- 5. News and events: one category per language so lists never mix languages ---------- */
 function pa_term(string $slug,string $name): int {
