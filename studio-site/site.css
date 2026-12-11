@@ -151,11 +151,13 @@ header.wp-block-template-part > .ec-language-picker a{min-block-size:44px;paddin
 header.wp-block-template-part > .ec-language-picker a:hover{color:var(--ec-highlight,#ff8f99)}
 header.wp-block-template-part > .ec-language-picker a[aria-current=page]{box-shadow:inset 0 -3px #ff8f99}
 header.wp-block-template-part > .ec-language-picker a:focus-visible{outline:2px solid #ff8f99;outline-offset:-4px}
-header.wp-block-template-part > .ec-language-picker li:first-child a::before{content:"";width:16px;height:16px;margin-right:6px;background:currentColor;
+header.wp-block-template-part > .ec-language-picker:not(.ec-language-picker--disclosure) li:first-child a::before{content:"";width:16px;height:16px;margin-right:6px;background:currentColor;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z'/%3E%3C/svg%3E") center/contain no-repeat;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z'/%3E%3C/svg%3E") center/contain no-repeat}
 .ec-mast.ec-preset--youth .ec-utility-links{margin-right:200px}
 @media (max-width:781px){.ec-mast.ec-preset--youth .ec-utility-links{margin-right:0}}
+header.wp-block-template-part:has(> .ec-language-picker--disclosure) .ec-utility-links{margin-right:150px}
+@media (max-width:781px){header.wp-block-template-part:has(> .ec-language-picker--disclosure) .ec-utility-links{margin-right:0}}
 
 /* Newsletter sign-up: under the three link columns on desktop, full width on tablet and phone. */
 .pa-newsletter{grid-column:2/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px 40px;align-items:start;padding:28px;border:1px solid #ffffff24;border-top:3px solid var(--ec-highlight,#ff8f99);border-radius:6px;background:#ffffff0a}
@@ -176,3 +178,18 @@ header.wp-block-template-part > .ec-language-picker li:first-child a::before{con
 .pa-newsletter-consent a{text-decoration:underline}
 @media (max-width:980px){.pa-newsletter{grid-column:1/-1;grid-template-columns:1fr}}
 @media (max-width:560px){.pa-newsletter{padding:22px 18px}.pa-newsletter-form{grid-template-columns:1fr}.pa-newsletter-form button{width:100%}}
+
+/* Language dropdown (Base disclosure markup): ready for French and Spanish. */
+header.wp-block-template-part > .ec-language-picker--disclosure details{position:relative}
+header.wp-block-template-part > .ec-language-picker--disclosure summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;color:#fff;font-size:14px;font-weight:600;letter-spacing:.04em;cursor:pointer;list-style:none}
+header.wp-block-template-part > .ec-language-picker--disclosure summary::-webkit-details-marker{display:none}
+header.wp-block-template-part > .ec-language-picker--disclosure summary::after{content:"";width:7px;height:7px;margin-left:2px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+header.wp-block-template-part > .ec-language-picker--disclosure details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+header.wp-block-template-part > .ec-language-picker--disclosure summary:hover{color:#ff8f99}
+header.wp-block-template-part > .ec-language-picker--disclosure summary:focus-visible{outline:2px solid #ff8f99;outline-offset:-4px}
+header.wp-block-template-part > .ec-language-picker--disclosure ul{position:absolute;top:100%;right:0;min-width:180px;display:block;margin:0;padding:6px;list-style:none;background:#fff;border-radius:6px;border-top:3px solid #c8102e;box-shadow:0 12px 32px #0b2a4f33}
+header.wp-block-template-part > .ec-language-picker--disclosure li+li{border-left:0;border-top:1px solid #dde1e8}
+header.wp-block-template-part > .ec-language-picker--disclosure ul a{display:flex;width:100%;box-sizing:border-box;padding:0 12px;color:#0b2a4f;font-size:15px}
+header.wp-block-template-part > .ec-language-picker--disclosure ul a:hover{background:#e9f0f8;color:#0b2a4f}
+header.wp-block-template-part > .ec-language-picker--disclosure ul a[aria-current=page]{box-shadow:inset 3px 0 #c8102e;font-weight:700}
+header.wp-block-template-part > .ec-language-picker--disclosure ul a:focus-visible{outline:2px solid #0055a5;outline-offset:-2px}
