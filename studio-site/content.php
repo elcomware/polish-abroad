@@ -162,6 +162,18 @@ function pa_posts(array $ctx,string $kind,int $limit=6): string {
     $empty=get_comment_delimited_block_content('core/query-no-results',[],ecs_youth_group(ecs_youth_text(pa_t($kind==='past'?['No past events yet.','Brak minionych wydarzeń.']:($kind==='events'?['No upcoming events are published yet. Check back soon or follow us on Facebook.','Nie ma jeszcze opublikowanych wydarzeń. Zajrzyj wkrótce lub obserwuj nas na Facebooku.']:['No news yet.','Brak aktualności.']),$l)),'ec-empty'));
     return get_comment_delimited_block_content('core/query',['queryId'=>['events'=>32,'latest'=>33,'past'=>34][$kind]??31,'query'=>$query,'className'=>'ec-query ec-query-stories'],'<div class="wp-block-query ec-query ec-query-stories">'.$template.$empty.'</div>');
 }
+/** Policy documents shown through Site Features Publications. Placeholders until Polish Abroad uploads the real PDFs. */
+function pa_policy_docs(): array {
+    return [
+        'safeguarding'=>[['Safeguarding children and young people policy','Polityka ochrony dzieci i młodzieży'],['How we keep children and young people safe at the Saturday School and at events.','Jak dbamy o bezpieczeństwo dzieci i młodzieży w szkole sobotniej i podczas wydarzeń.']],
+        'adults'=>[['Safeguarding adults at risk policy','Polityka ochrony dorosłych w grupie ryzyka'],['How we respond to concerns about adults who take part in our activities.','Jak reagujemy na obawy dotyczące dorosłych uczestniczących w naszych działaniach.']],
+        'conduct'=>[['Volunteer code of conduct','Kodeks postępowania wolontariusza'],['What we expect of everyone who volunteers with Polish Abroad.','Czego oczekujemy od wszystkich wolontariuszy Polish Abroad.']],
+        'data'=>[['Data protection policy','Polityka ochrony danych'],['How we collect, store and protect personal information.','Jak zbieramy, przechowujemy i chronimy dane osobowe.']],
+        'complaints'=>[['Complaints procedure','Procedura składania skarg'],['How to raise a concern or complaint and what happens next.','Jak zgłosić uwagę lub skargę i co dzieje się dalej.']],
+        'health'=>[['Health and safety policy','Polityka BHP'],['How we keep our venues and activities safe.','Jak dbamy o bezpieczeństwo miejsc i zajęć.']],
+    ];
+}
+
 /** Saturday School key dates as an editable table. DEMO dates until Polish Abroad confirms them. */
 function pa_dates(array $ctx): string {
     $l=$ctx['lang']; $rows=[
@@ -401,7 +413,8 @@ function pa_render_page(string $key,array $page,array $ctx): string {
             .ecs_youth_section($t(['01 / Safeguarding','01 / Ochrona dzieci']),$t(['Everyone’s responsibility.','Odpowiedzialność nas wszystkich.']),
                 ecs_youth_text($t(['Polish Abroad is committed to safeguarding the children, young people and adults who take part in our activities. If you have a concern, please speak to a member of the team. If someone is in immediate danger, call 999.','Polish Abroad dba o bezpieczeństwo dzieci, młodzieży i dorosłych uczestniczących w naszych działaniach. Jeśli masz wątpliwości, porozmawiaj z członkiem zespołu. Jeśli komuś grozi bezpośrednie niebezpieczeństwo, dzwoń pod 999.'])))
             .ecs_youth_section($t(['02 / Documents','02 / Dokumenty']),$t(['Our policies and procedures.','Nasze zasady i procedury.']),
-                pa_note($ctx,['The current policy documents will be moved here from Polish Abroad’s existing policies page.','Aktualne dokumenty zostaną przeniesione z obecnej strony z zasadami Polish Abroad.']),'ec-sage'));
+                get_comment_delimited_block_content('elcomware/publications',['limit'=>12,'layout'=>'list'],'')
+                .pa_note($ctx,['Placeholder list for review. Polish Abroad will upload the approved PDF for each policy; until then each entry shows its summary only.','Lista przykładowa do przeglądu. Polish Abroad doda zatwierdzony plik PDF każdej polityki; do tego czasu widoczne jest tylko streszczenie.']),'ec-sage'));
 
     case 'privacy':
         return pa_wrap('privacy',ecs_youth_intro($t(['Your information','Twoje dane']),$t(['Privacy and cookies','Prywatność i pliki cookie']),$t(['How Polish Abroad handles the information you share through this website.','Jak Polish Abroad przetwarza dane przekazane przez tę stronę.']))

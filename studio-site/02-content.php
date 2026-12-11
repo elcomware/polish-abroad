@@ -103,6 +103,25 @@ update_option('wp_page_for_privacy_policy',$ids['en']['privacy']);
 // Local enquiry intake for the contact and volunteer forms (private WordPress inbox, spam trap, 30-day retention).
 update_option('ecs_site_contact_requests_v1',['harbour-contact'=>1],false);
 
+/* ---------- 5b. Policy documents (Publications): placeholders until the real PDFs are uploaded ---------- */
+$pubs=['en'=>[],'pl'=>[]]; $n=0;
+foreach (pa_policy_docs() as $key=>$doc) {
+    $when=gmdate('Y-m-d H:i:s',strtotime('2026-12-01 10:00:00')-60*$n++);
+    foreach ($langs as $lang) {
+        $i=$lang==='pl'?1:0;
+        $existing=get_posts(['post_type'=>'elco_publication','post_status'=>'any','numberposts'=>1,'meta_key'=>'_pa_key','meta_value'=>$lang.'.policy.'.$key]);
+        $args=['post_type'=>'elco_publication','post_status'=>'publish','post_title'=>$doc[0][$i],'post_date'=>$when,'post_excerpt'=>$doc[1][$i],
+            'post_content'=>'<!-- wp:paragraph --><p>'.esc_html($doc[1][$i]).'</p><!-- /wp:paragraph --><!-- wp:paragraph {"className":"ec-demo-note"} --><p class="ec-demo-note">'.esc_html($lang==='pl'?'Dokument zostanie dodany przez Polish Abroad.':'Document to be added by Polish Abroad.').'</p><!-- /wp:paragraph -->'];
+        if ($existing) { $args['ID']=$existing[0]->ID; }
+        $id=$existing?wp_update_post(wp_slash($args),true):wp_insert_post(wp_slash($args),true);
+        if (is_wp_error($id)) { throw new RuntimeException($id->get_error_message()); }
+        update_post_meta($id,'_pa_key',$lang.'.policy.'.$key);
+        $pubs[$lang][$key]=(int)$id;
+        $r=ecs_localization_assign($id,$lang,$lang==='pl'?$pubs['en'][$key]:null);
+        if (is_wp_error($r)) { throw new RuntimeException($r->get_error_message()); }
+    }
+}
+
 /* ---------- 5. News and events: one category per language so lists never mix languages ---------- */
 function pa_term(string $slug,string $name): int {
     $t=get_term_by('slug',$slug,'category');
