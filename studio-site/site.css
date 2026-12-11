@@ -31,8 +31,6 @@ html{scroll-behavior:smooth}
 .ec-mast .ec-nav-row{border-bottom:0}
 .ec-preset--youth .ec-panel,.ec-preset--youth .ec-path{border-color:color-mix(in srgb,var(--ec-line) 80%,transparent)}
 .ec-preset--youth .wp-block-button__link{border-radius:2px;letter-spacing:.04em}
-.ec-language-picker ul{gap:4px}
-.ec-language-picker a{letter-spacing:.06em}
 /* Full-screen hero: fill the viewport below the sticky masthead. */
 .ec-preset--youth .ec-hero-fullbleed{min-height:calc(100svh - 130px)}
 .ec-preset--youth .ec-hero-fullbleed .ec-hero-media img{object-position:50% 30%}
@@ -140,3 +138,21 @@ body .ec-preset--youth .ec-story-gallery .wp-block-read-more{background:transpar
 .ec-event-facts .ec-kicker{color:#ff8f99;margin:0 0 6px}
 .ec-event-facts p{margin:0}
 @media (max-width:640px){.ec-event-facts{grid-template-columns:1fr}.ec-event-facts .ec-signal-item{border-inline-start:0;border-top:1px solid #ffffff26}}
+
+/* Header: the whole header sticks (the inner masthead alone could not, as its parent is only as tall as itself).
+   Language switcher sits at the right end of the top utility bar, where visitors expect it. */
+header.wp-block-template-part:has(> .ec-mast.ec-preset--youth){position:sticky;top:0;z-index:30}
+.admin-bar header.wp-block-template-part:has(> .ec-mast.ec-preset--youth){top:32px}
+header.wp-block-template-part > .ec-mast.ec-preset--youth{position:relative;top:auto}
+header.wp-block-template-part > .ec-language-picker{position:absolute;top:0;right:max(18px,calc(50% - 640px));z-index:40;padding:0;background:none;color:#fff}
+header.wp-block-template-part > .ec-language-picker ul{gap:0;flex-wrap:nowrap}
+header.wp-block-template-part > .ec-language-picker li+li{border-left:1px solid #ffffff40}
+header.wp-block-template-part > .ec-language-picker a{min-block-size:44px;padding-inline:12px;color:#fff;font-size:14px;font-weight:600;letter-spacing:.04em;text-decoration:none}
+header.wp-block-template-part > .ec-language-picker a:hover{color:var(--ec-highlight,#ff8f99)}
+header.wp-block-template-part > .ec-language-picker a[aria-current=page]{box-shadow:inset 0 -3px #ff8f99}
+header.wp-block-template-part > .ec-language-picker a:focus-visible{outline:2px solid #ff8f99;outline-offset:-4px}
+header.wp-block-template-part > .ec-language-picker li:first-child a::before{content:"";width:16px;height:16px;margin-right:6px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z'/%3E%3C/svg%3E") center/contain no-repeat}
+.ec-mast.ec-preset--youth .ec-utility-links{margin-right:200px}
+@media (max-width:781px){.ec-mast.ec-preset--youth .ec-utility-links{margin-right:0}}
