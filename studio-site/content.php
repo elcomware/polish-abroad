@@ -10,15 +10,15 @@ defined('ABSPATH') || exit;
 function pa_media_catalogue(): array {
     $fb='Polish Abroad, public Facebook post (accessed 11 Dec 2026). Replace with approved original before launch.';
     return [
-        'logo'=>['file'=>'polish-abroad-logo.png','title'=>'Polish Abroad logo','alt'=>'Polish Abroad','credit'=>'Polish Abroad current logo.'],
+        'logo'=>['file'=>'polish-abroad-logo.png','title'=>'Polish Abroad logo','alt'=>'Polish Abroad','credit'=>'Polish Abroad current logo.','folder'=>'Brand'],
         'community'=>['file'=>'community-achievement.jpg','title'=>'Saturday School family at a Christmas card competition award',
-            'alt'=>'A Polish Abroad family holding an award certificate at the Polish Consulate Christmas card competition.','credit'=>$fb],
+            'alt'=>'A Polish Abroad family holding an award certificate at the Polish Consulate Christmas card competition.','credit'=>$fb,'folder'=>'Saturday School'],
         'hero-1'=>['file'=>'community-achievement.jpg','title'=>'Saturday School family at a Christmas card competition award',
-            'alt'=>'A Polish Abroad family holding an award certificate at the Polish Consulate Christmas card competition.','credit'=>$fb],
+            'alt'=>'A Polish Abroad family holding an award certificate at the Polish Consulate Christmas card competition.','credit'=>$fb,'folder'=>'Saturday School'],
         'hero-2'=>['file'=>'school-creative-work.jpg','title'=>'Saturday School pupil’s Christmas card',
-            'alt'=>'A colourful Christmas card made by a Polish Abroad Saturday School pupil.','credit'=>$fb],
+            'alt'=>'A colourful Christmas card made by a Polish Abroad Saturday School pupil.','credit'=>$fb,'folder'=>'Saturday School'],
         'school'=>['file'=>'school-creative-work.jpg','title'=>'Saturday School pupil’s Christmas card',
-            'alt'=>'A colourful Christmas card made by a Polish Abroad Saturday School pupil.','credit'=>$fb],
+            'alt'=>'A colourful Christmas card made by a Polish Abroad Saturday School pupil.','credit'=>$fb,'folder'=>'Saturday School'],
     ];
 }
 

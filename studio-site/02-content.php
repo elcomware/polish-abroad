@@ -32,7 +32,14 @@ function pa_media(string $file,string $title,string $alt,string $credit): int {
     return (int)$id;
 }
 $M=[];
-foreach (pa_media_catalogue() as $key=>$m) { $M[$key]=pa_media($m['file'],$m['title'],$m['alt'],$m['credit']); }
+foreach (pa_media_catalogue() as $key=>$m) {
+    $M[$key]=pa_media($m['file'],$m['title'],$m['alt'],$m['credit']);
+    // Site Features Media folders (optional module): file each image in a named library folder.
+    if (!empty($m['folder']) && function_exists('ecs_media_assign_folder') && taxonomy_exists('elco_media_folder')) {
+        $term=term_exists($m['folder'],'elco_media_folder') ?: wp_insert_term($m['folder'],'elco_media_folder');
+        if (!is_wp_error($term)) { ecs_media_assign_folder($M[$key],(int)$term['term_id']); }
+    }
+}
 set_theme_mod('custom_logo',$M['logo']);
 update_option('site_logo',$M['logo']);
 
@@ -42,6 +49,12 @@ foreach ($retire as $slug) { $p=get_page_by_path($slug); if ($p) { wp_trash_post
 foreach (['a-kitchen-a-team','a-first-step','finding-the-right-support','hello-world'] as $slug) {
     $p=get_page_by_path($slug,OBJECT,'post'); if ($p) { wp_trash_post($p->ID); }
 }
+
+/* ---------- 3b. Remove Harbour's sample photos, film and PDF: they are illustrative and not cleared for a client site ---------- */
+foreach (get_posts(['post_type'=>'attachment','post_status'=>'any','numberposts'=>-1,'meta_query'=>[['key'=>'_ecs_asset_id','value'=>'youth.','compare'=>'LIKE']]]) as $sample) {
+    wp_delete_attachment($sample->ID,true);
+}
+foreach (get_posts(['post_type'=>'elco_publication','post_status'=>'any','numberposts'=>-1,'meta_key'=>'_ecs_catalogue_id','meta_value'=>'youth.sample-publication']) as $sample) { wp_trash_post($sample->ID); }
 
 /* ---------- 4. Pages: reuse Harbour records for English, create linked Polish records ---------- */
 // Harbour records are found by Studio's stored catalogue identity, never by a path that this script renames.

@@ -1,7 +1,7 @@
 <?php
 /** Polish Abroad on Elcomware Studio: enable English (default) and Polish through the retained Localization module. */
 wp_set_current_user(1);
-$modules=array_unique(array_merge(ecs_features_modules(),['localization','navigation','icons']));
+$modules=array_unique(array_merge(ecs_features_modules(),['localization','navigation','icons','media']));
 if (!ecs_features_set_modules($modules)) { throw new RuntimeException('Could not enable Site Features modules.'); }
 if (!isset(ecs_locale_registry()['pl'])) {
     $row=ecs_locale_registry_register('pl',['label'=>'Polski','locale'=>'pl-PL','wp_locale'=>'pl_PL','direction'=>'ltr']);
