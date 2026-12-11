@@ -1,0 +1,43 @@
+{
+  "workspace_sha256": "94d57947287f31e843511119a7a8010a2a4a448d5b8062d7004413611592f1f4",
+  "workspace_bytes": 5002388,
+  "saved_sha256": "82d4539d5432f5a151b860d91e028a107042ce68a77138256b96d26f08bc4a04",
+  "saved_bytes": 5027363,
+  "pages": 15,
+  "text_identical_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "render_identical_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "saved_review_link": true,
+  "comparison_note": "Library retained PDF has a different byte serialization; all 15 page texts and rendered pixels match the reviewed local PDF."
+}

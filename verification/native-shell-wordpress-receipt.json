@@ -1,0 +1,502 @@
+{
+  "scope": "Focused native shell ownership, navigation, logo, language and unchanged role boundaries.",
+  "bundle": "/workspace/sites/polish-abroad-concept/dist/demo/wordpress-playground.zip",
+  "bundle_sha256": "a3916c8fe05dfd7b5048c38ed1b878a118634b2d0e3ad756bedcce155c7279c8",
+  "wordpress_requested": "7.2",
+  "php_requested": "8.3",
+  "checks": [
+    {
+      "check": "Read-only native export manifest available",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "check": "Export manifest identifies the 24 reviewed content records",
+      "passed": true,
+      "detail": 24
+    },
+    {
+      "check": "Public en home route",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "check": "Correct HTML language on en home",
+      "passed": true,
+      "detail": "en-GB"
+    },
+    {
+      "check": "One shared retained navigation tree on en home",
+      "passed": true
+    },
+    {
+      "check": "Native Site Logo image on en home",
+      "passed": true
+    },
+    {
+      "check": "One exact language counterpart on en home",
+      "passed": true,
+      "detail": "http://127.0.0.1:9451/pl/"
+    },
+    {
+      "check": "Public pl home route",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "check": "Correct HTML language on pl home",
+      "passed": true,
+      "detail": "pl-PL"
+    },
+    {
+      "check": "One shared retained navigation tree on pl home",
+      "passed": true
+    },
+    {
+      "check": "Native Site Logo image on pl home",
+      "passed": true
+    },
+    {
+      "check": "One exact language counterpart on pl home",
+      "passed": true,
+      "detail": "http://127.0.0.1:9451/en/"
+    },
+    {
+      "check": "Public en school route",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "check": "Correct HTML language on en school",
+      "passed": true,
+      "detail": "en-GB"
+    },
+    {
+      "check": "One shared retained navigation tree on en school",
+      "passed": true
+    },
+    {
+      "check": "Native Site Logo image on en school",
+      "passed": true
+    },
+    {
+      "check": "One exact language counterpart on en school",
+      "passed": true,
+      "detail": "http://127.0.0.1:9451/pl/szkola-sobotnia/"
+    },
+    {
+      "check": "Public pl school route",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "check": "Correct HTML language on pl school",
+      "passed": true,
+      "detail": "pl-PL"
+    },
+    {
+      "check": "One shared retained navigation tree on pl school",
+      "passed": true
+    },
+    {
+      "check": "Native Site Logo image on pl school",
+      "passed": true
+    },
+    {
+      "check": "One exact language counterpart on pl school",
+      "passed": true,
+      "detail": "http://127.0.0.1:9451/en/saturday-school/"
+    },
+    {
+      "check": "Native login screen for pa_admin",
+      "passed": true
+    },
+    {
+      "check": "Native password login for pa_admin",
+      "passed": true
+    },
+    {
+      "check": "Native login screen for pa_editor",
+      "passed": true
+    },
+    {
+      "check": "Native password login for pa_editor",
+      "passed": true
+    },
+    {
+      "check": "Public native page inventory",
+      "passed": true
+    },
+    {
+      "check": "Native cookie and REST nonce verified for pa_admin",
+      "passed": true
+    },
+    {
+      "check": "Native cookie and REST nonce verified for pa_editor",
+      "passed": true
+    },
+    {
+      "check": "Administrator retains settings access",
+      "passed": true
+    },
+    {
+      "check": "Editor remains denied /wp-admin/options-general.php",
+      "passed": true,
+      "detail": 403
+    },
+    {
+      "check": "Editor remains denied /wp-admin/plugins.php",
+      "passed": true,
+      "detail": 403
+    },
+    {
+      "check": "Editor remains denied /wp-admin/user-new.php",
+      "passed": true,
+      "detail": 403
+    },
+    {
+      "check": "Editor retains content access /wp-admin/edit.php?post_type=page",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "check": "Editor retains content access /wp-admin/edit.php?post_type=pa_event",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "check": "Read stored en Home block content",
+      "passed": true
+    },
+    {
+      "check": "Stored en Home icons have explicit native HTML child blocks",
+      "passed": true,
+      "detail": {
+        "icons": 3,
+        "wrapped": 3
+      }
+    },
+    {
+      "check": "Read stored pl Home block content",
+      "passed": true
+    },
+    {
+      "check": "Stored pl Home icons have explicit native HTML child blocks",
+      "passed": true,
+      "detail": {
+        "icons": 3,
+        "wrapped": 3
+      }
+    },
+    {
+      "check": "Administrator can read native editable template parts",
+      "passed": true
+    },
+    {
+      "check": "Both languages have native review-band, header and footer parts",
+      "passed": true,
+      "detail": [
+        "alderbridge-footer",
+        "alderbridge-header",
+        "architecture-engineering-footer",
+        "architecture-engineering-header",
+        "canopy-footer",
+        "canopy-header",
+        "footer",
+        "footer-en",
+        "footer-pl",
+        "header",
+        "header-en",
+        "header-pl",
+        "header-simple",
+        "header-utility",
+        "luxury-hotel-footer",
+        "luxury-hotel-header",
+        "preset-footer",
+        "preset-header",
+        "review-band-en",
+        "review-band-pl"
+      ]
+    },
+    {
+      "check": "Editor cannot write shared template parts",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "method": "POST",
+        "unchanged_content": true,
+        "code": "rest_cannot_manage_templates"
+      }
+    },
+    {
+      "check": "Native header owns the four-item editable menu",
+      "passed": true
+    },
+    {
+      "check": "School menu destinations retain native page IDs",
+      "passed": true
+    },
+    {
+      "check": "Parent-information anchor retains the original saved school page ID",
+      "passed": true
+    },
+    {
+      "check": "Frontend request after saved change",
+      "passed": true,
+      "detail": "/en/"
+    },
+    {
+      "check": "Native family-information link resolves the school URL and parents fragment",
+      "passed": true
+    },
+    {
+      "check": "Native save: English header menu label",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "check": "Header edit persists in native template-part storage",
+      "passed": true
+    },
+    {
+      "check": "Frontend request after saved change",
+      "passed": true,
+      "detail": "/en/"
+    },
+    {
+      "check": "Saved header menu edit appears on an anonymous frontend request",
+      "passed": true
+    },
+    {
+      "check": "Frontend request after saved change",
+      "passed": true,
+      "detail": "/pl/"
+    },
+    {
+      "check": "English header edit does not replace the Polish header",
+      "passed": true
+    },
+    {
+      "check": "Frontend request after saved change",
+      "passed": true,
+      "detail": "/en/"
+    },
+    {
+      "check": "Header edit restored",
+      "passed": true
+    },
+    {
+      "check": "Native save: English footer copy",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "check": "Footer copy persists in native template-part storage",
+      "passed": true
+    },
+    {
+      "check": "Frontend request after saved change",
+      "passed": true,
+      "detail": "/en/"
+    },
+    {
+      "check": "Saved footer copy appears on an anonymous frontend request",
+      "passed": true
+    },
+    {
+      "check": "Frontend request after saved change",
+      "passed": true,
+      "detail": "/en/"
+    },
+    {
+      "check": "Footer copy restored",
+      "passed": true
+    },
+    {
+      "check": "Native site settings are editable by Administrator",
+      "passed": true
+    },
+    {
+      "check": "Native site_logo setting identifies the seeded Media Library logo",
+      "passed": true,
+      "detail": 52
+    },
+    {
+      "check": "Administrator can read seeded Media Library images",
+      "passed": true
+    },
+    {
+      "check": "Native save: native Site Logo selection",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "check": "Site Logo selection persists through the native settings API",
+      "passed": true
+    },
+    {
+      "check": "Frontend request after saved change",
+      "passed": true,
+      "detail": "/en/"
+    },
+    {
+      "check": "Native Site Logo setting changes the rendered header image",
+      "passed": true,
+      "detail": "http://127.0.0.1:9451/wp-content/uploads/2026/12/school-creative-work.jpg"
+    },
+    {
+      "check": "Frontend request after saved change",
+      "passed": true,
+      "detail": "/en/"
+    },
+    {
+      "check": "Original organisation logo restored",
+      "passed": true,
+      "detail": "http://127.0.0.1:9451/wp-content/uploads/2026/12/polish-abroad-logo.png"
+    },
+    {
+      "check": "Administrator reads bound school page",
+      "passed": true
+    },
+    {
+      "check": "Native save: bound school page slug",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "check": "Native school permalink changed",
+      "passed": true
+    },
+    {
+      "check": "Frontend request after saved change",
+      "passed": true,
+      "detail": "/en/"
+    },
+    {
+      "check": "Page-ID menu link follows the edited school permalink",
+      "passed": true
+    },
+    {
+      "check": "Page-ID parent-information link follows the permalink and keeps its fragment",
+      "passed": true
+    },
+    {
+      "check": "Retained navigation contains no stale school permalink",
+      "passed": true
+    },
+    {
+      "check": "Frontend request after saved change",
+      "passed": true,
+      "detail": "/en/"
+    },
+    {
+      "check": "Original school menu permalink restored",
+      "passed": true
+    },
+    {
+      "check": "Native save: bound school publication status",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "check": "Frontend request after saved change",
+      "passed": true,
+      "detail": "/en/"
+    },
+    {
+      "check": "Unpublished school target is excluded from retained navigation, including its anchor link",
+      "passed": true
+    },
+    {
+      "check": "Frontend request after saved change",
+      "passed": true,
+      "detail": "/en/"
+    },
+    {
+      "check": "Published school links restored",
+      "passed": true
+    },
+    {
+      "check": "All isolated mutations restored before frontend export",
+      "passed": true
+    },
+    {
+      "check": "Original Site bundle remained unchanged throughout the focused run",
+      "passed": true
+    }
+  ],
+  "restorations": [
+    {
+      "change": "English header menu label",
+      "status": 200
+    },
+    {
+      "change": "English footer copy",
+      "status": 200
+    },
+    {
+      "change": "native Site Logo selection",
+      "status": 200
+    },
+    {
+      "change": "bound school page slug",
+      "status": 200
+    },
+    {
+      "change": "bound school publication status",
+      "status": 200
+    }
+  ],
+  "routes": [
+    {
+      "key": "home",
+      "lang": "en",
+      "url": "http://127.0.0.1:9451/en/",
+      "status": 200
+    },
+    {
+      "key": "home",
+      "lang": "pl",
+      "url": "http://127.0.0.1:9451/pl/",
+      "status": 200
+    },
+    {
+      "key": "school",
+      "lang": "en",
+      "url": "http://127.0.0.1:9451/en/saturday-school/",
+      "status": 200
+    },
+    {
+      "key": "school",
+      "lang": "pl",
+      "url": "http://127.0.0.1:9451/pl/szkola-sobotnia/",
+      "status": 200
+    }
+  ],
+  "installed_package_sha256": {
+    "elcomware-base-0.5.0.zip": "1690fa52a110cfb84d96c03fe555c926dca155385646cce247f35df3acdd8479",
+    "elcomware-site-features-0.5.0.zip": "4c3aac8469dc4d530b7e5b4a7be4ed3d8d2e7e88a9c4271a5a1e422826fdf368",
+    "polish-abroad-content.zip": "69c320893e6b8b30eb1ee4abdd242e57be7546fec71f199f4edeb34c0a6256a3",
+    "polish-abroad-demo.zip": "27d5bb5962f1ea0f974a3ba302d65fa037463a9fe7bb6dcdb26daa7df68b6ed6"
+  },
+  "fixture_bundle_sha256": "a6c0d5a66bcf383950d8937a977456a169120fae5fae2eb9ccec4f03a1beb309",
+  "fixture_boundary": "Only a final runPHP step writes read-only export metadata into the disposable instance. Installed package resource bytes are identical to the original bundle.",
+  "editor_template_write": {
+    "status": 403,
+    "method": "POST",
+    "unchanged_content": true,
+    "code": "rest_cannot_manage_templates"
+  },
+  "frontend_artifact": {
+    "file": "/workspace/scratch/5eee400842cb/research/native-rendered-pages.json",
+    "pages": 24,
+    "bytes": 1234245,
+    "sha256": "14f9e4dbda00eadf579db8bcd0752831c20fedfdb5f0575193a23f960084fff6",
+    "unique_stylesheet_links": 6,
+    "captured_stylesheets": 0,
+    "stylesheet_cache": "/workspace/scratch/5eee400842cb/research/native-static-assets",
+    "boundary": "24 restored anonymous frontend documents exported as artifacts, not 24 additional behavioral tests."
+  },
+  "status": "PASS",
+  "boundary": "Native HTTP/cookie/REST checks establish saved shell ownership and isolated mutation persistence. No browser layout, dropdown keyboard interaction, computed styling, accessibility certification, production hosting or mail delivery is inferred."
+}

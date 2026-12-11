@@ -11,10 +11,12 @@ This repository preserves the current Elcomware website proposal, native WordPre
 - [Complete project index](PROJECT-INDEX.md)
 - [Technical and financial proposal PDF](deliverables/Polish-Abroad-Technical-Financial-Proposal.pdf)
 - [Concept and sample review PDF](deliverables/Polish-Abroad-Concept-and-Samples.pdf)
-- [Ready-to-send submission pack](deliverables/Polish-Abroad-Client-Submission-Pack.zip)
+- [Complete submission pack and exact ZIP restoration](deliverables/RESTORE-SUBMISSION-PACK.md)
 - [Editable samples](samples/), [screenshots](screenshots/), [supplier working notes](notes/)
 
 The quotation and correspondence are proposal-stage materials. The email drafts remain unsent. Public repository access does not imply Polish Abroad has appointed Elcomware, accepted the proposal, approved the optional logo concept or granted an open licence to its photographs or mark. See [third-party notices](THIRD-PARTY-NOTICES.md).
+
+The largest submission ZIP is preserved intact inside a lossless `.zip.xz` wrapper to fit the connected upload limit. Run `python scripts/restore-submission-pack.py` to restore and SHA-256 verify the original ZIP. Individual PDFs, Office templates, screenshots and all website sources remain directly accessible.
 
 ## Review entry points
 

@@ -1,0 +1,151 @@
+{
+  "routes": 24,
+  "export_sha256": "14f9e4dbda00eadf579db8bcd0752831c20fedfdb5f0575193a23f960084fff6",
+  "native_bundle_sha256": "a3916c8fe05dfd7b5048c38ed1b878a118634b2d0e3ad756bedcce155c7279c8",
+  "pages": [
+    {
+      "route": "/",
+      "key": "home",
+      "language": "en",
+      "sha256": "89ba52563d3630372fac0ece5ffbe0fd07e9467a193bd5c2eecc39fd664eaaeb"
+    },
+    {
+      "route": "/about/",
+      "key": "about",
+      "language": "en",
+      "sha256": "4b8a1e89e4357a70d538a818ebdba59b87b8e94595c7f3a1dfb18089bdaa5aec"
+    },
+    {
+      "route": "/saturday-school/",
+      "key": "school",
+      "language": "en",
+      "sha256": "b7dfccf341a355c828df7ca990e90ecc926d983d33603afb61be47d7273e019c"
+    },
+    {
+      "route": "/our-work/",
+      "key": "projects",
+      "language": "en",
+      "sha256": "c4efad6f68e5f31f5bf1e7582863d2069d0ed14f7934ce4bfe6f0cc6b15d806a"
+    },
+    {
+      "route": "/news/",
+      "key": "news",
+      "language": "en",
+      "sha256": "8a049e09a3f232ba0693ab086446b651a753d4f0654117885283f449bd575430"
+    },
+    {
+      "route": "/events/",
+      "key": "events",
+      "language": "en",
+      "sha256": "924ed4673b3022b94983502035fbe0e332e537fc0cc8377c44ee68df78919d79"
+    },
+    {
+      "route": "/news/a-new-chapter/",
+      "key": "story",
+      "language": "en",
+      "sha256": "3ff9d65d32538f32082554a228c06f3dbe393131da2f1d149cf936273cbf75ec"
+    },
+    {
+      "route": "/events/community-meet-up/",
+      "key": "event",
+      "language": "en",
+      "sha256": "cbb4dd5a1de3f046d9fd5963453b5b2245ba9d7cc48df8a5d04af80d31bc001c"
+    },
+    {
+      "route": "/get-involved/",
+      "key": "involved",
+      "language": "en",
+      "sha256": "adef6b9c4e3178cdfc235b9067808817b1269b67416fd32b74d5b8e5e0fce8ae"
+    },
+    {
+      "route": "/contact/",
+      "key": "contact",
+      "language": "en",
+      "sha256": "bfa1dff93be0a7d8f8337e5375440cde83279a97ff86c64fb8da053cf6411561"
+    },
+    {
+      "route": "/privacy/",
+      "key": "privacy",
+      "language": "en",
+      "sha256": "db974d78003e0f2be6c002aacb8e2881b903ee7559cba4ef15e049dc2a717ff7"
+    },
+    {
+      "route": "/accessibility/",
+      "key": "accessibility",
+      "language": "en",
+      "sha256": "b8d5d5884454b6f9ec3ca34ad276a5558c15438a52c89dc4f74c8acc1dfc2646"
+    },
+    {
+      "route": "/pl/",
+      "key": "home",
+      "language": "pl",
+      "sha256": "bb3c1604c977ab7076210d3b13aa5f25a6b49e0196a12ad52189e5452d432fd5"
+    },
+    {
+      "route": "/pl/o-nas/",
+      "key": "about",
+      "language": "pl",
+      "sha256": "d53d992a7e2cf61f66190d1cb6a2710ba1837c4ba250355ae36edb6f7f3944f1"
+    },
+    {
+      "route": "/pl/szkola-sobotnia/",
+      "key": "school",
+      "language": "pl",
+      "sha256": "74d7d64f39d54fde83c7264d4b616f408602e9c2bc571a4f84ffb09fa5ff15fc"
+    },
+    {
+      "route": "/pl/nasze-dzialania/",
+      "key": "projects",
+      "language": "pl",
+      "sha256": "23a7a79f27bd059ebedef96e852ca6351613c6272dfd883e2e25435796f2e087"
+    },
+    {
+      "route": "/pl/aktualnosci/",
+      "key": "news",
+      "language": "pl",
+      "sha256": "5b642a2dbe4388d12f4e42807b7816003cec23532e397dabac7963ab9fff56d1"
+    },
+    {
+      "route": "/pl/wydarzenia/",
+      "key": "events",
+      "language": "pl",
+      "sha256": "4ff0caa32f5281818ac8f854689443d94cced97bd523293e4f41021d713023f2"
+    },
+    {
+      "route": "/pl/aktualnosci/nowy-rozdzial/",
+      "key": "story",
+      "language": "pl",
+      "sha256": "f81d95697d2974ba1bb23c921a26448bce62d111bc1a045ede47c8f8017fd178"
+    },
+    {
+      "route": "/pl/wydarzenia/spotkanie-spolecznosci/",
+      "key": "event",
+      "language": "pl",
+      "sha256": "17a041c580b603c4c2a4340bb941853b1b94b24d014d2b286bc8aaf78d7e4ccf"
+    },
+    {
+      "route": "/pl/dolacz-do-nas/",
+      "key": "involved",
+      "language": "pl",
+      "sha256": "4cbd00e244a3ecf66820b18eec099f1f89d7699ce9c8cd330be737bb776e03ed"
+    },
+    {
+      "route": "/pl/kontakt/",
+      "key": "contact",
+      "language": "pl",
+      "sha256": "39cca509f298f6dc066be8863d493f679230541d0ef5d106cc1c7527829449dc"
+    },
+    {
+      "route": "/pl/prywatnosc/",
+      "key": "privacy",
+      "language": "pl",
+      "sha256": "d8adde1d2e3cacead081e6e00669bc9eaa10e8921c9ba4dc93e2d075d3ab2628"
+    },
+    {
+      "route": "/pl/dostepnosc/",
+      "key": "accessibility",
+      "language": "pl",
+      "sha256": "b992f5d57b3c12d9a0e68ee8e080153c66c776e809796c5484db4d6a9255df65"
+    }
+  ]
+}

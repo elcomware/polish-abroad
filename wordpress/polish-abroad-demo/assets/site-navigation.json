@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "languages": {
+    "en": {
+      "label": "Main navigation",
+      "menu": [
+        {
+          "label": "Community", "mode": "panel", "page": "about", "caption": "Find your place in our community.",
+          "description": "Learn about Polish Abroad, explore our work and find ways to take part.", "linkLabel": "Meet Polish Abroad", "columns": 2,
+          "links": [
+            {"label": "About us", "page": "about", "description": "Our story, purpose and community.", "icon": "people", "group": "Discover"},
+            {"label": "Our work", "page": "projects", "description": "Culture, learning and community activities.", "icon": "globe", "group": "Discover"},
+            {"label": "Get involved", "page": "involved", "description": "Share your time and skills.", "icon": "hand", "group": "Take part"}
+          ]
+        },
+        {
+          "label": "School", "mode": "panel", "page": "school", "caption": "A place to learn and belong.",
+          "description": "Start with the Saturday School overview, useful information for families or a conversation with the team.", "linkLabel": "Explore Saturday School", "columns": 2,
+          "links": [
+            {"label": "Saturday School", "page": "school", "description": "Polish language, culture and shared learning.", "icon": "book", "group": "For families"},
+            {"label": "Parent information", "page": "school", "anchor": "parents", "description": "Helpful starting points for parents and carers.", "icon": "file", "group": "For families"},
+            {"label": "Ask the team", "page": "contact", "description": "Get in touch about the school.", "icon": "conversation", "group": "Stay in touch"}
+          ]
+        },
+        {
+          "label": "News & events", "mode": "panel", "page": "news", "caption": "Keep in touch with what’s happening.",
+          "description": "Read community updates and find upcoming activities.", "linkLabel": "Read the latest news", "columns": 2,
+          "links": [
+            {"label": "News", "page": "news", "description": "Stories and updates from the community.", "icon": "file", "group": "Updates"},
+            {"label": "Events", "page": "events", "description": "Activities and opportunities to meet.", "icon": "people", "group": "Dates for your diary"}
+          ]
+        },
+        {"label": "Contact", "mode": "link", "page": "contact"}
+      ]
+    },
+    "pl": {
+      "label": "Nawigacja główna",
+      "menu": [
+        {
+          "label": "Społeczność", "mode": "panel", "page": "about", "caption": "Znajdź swoje miejsce w naszej społeczności.",
+          "description": "Poznaj Polish Abroad, nasze działania i możliwości wspólnego zaangażowania.", "linkLabel": "Poznaj Polish Abroad", "columns": 2,
+          "links": [
+            {"label": "O nas", "page": "about", "description": "Nasza historia, cele i społeczność.", "icon": "people", "group": "Poznaj nas"},
+            {"label": "Nasze działania", "page": "projects", "description": "Kultura, edukacja i działania społeczne.", "icon": "globe", "group": "Poznaj nas"},
+            {"label": "Dołącz do nas", "page": "involved", "description": "Podziel się czasem i umiejętnościami.", "icon": "hand", "group": "Zaangażuj się"}
+          ]
+        },
+        {
+          "label": "Szkoła", "mode": "panel", "page": "school", "caption": "Miejsce do nauki i wspólnego rozwoju.",
+          "description": "Poznaj szkołę sobotnią, informacje dla rodzin lub skontaktuj się z zespołem.", "linkLabel": "Poznaj szkołę sobotnią", "columns": 2,
+          "links": [
+            {"label": "Szkoła sobotnia", "page": "school", "description": "Język polski, kultura i wspólna nauka.", "icon": "book", "group": "Dla rodzin"},
+            {"label": "Informacje dla rodziców", "page": "school", "anchor": "parents", "description": "Przydatne wskazówki dla rodziców i opiekunów.", "icon": "file", "group": "Dla rodzin"},
+            {"label": "Zapytaj zespół", "page": "contact", "description": "Porozmawiaj z nami o szkole.", "icon": "conversation", "group": "Bądźmy w kontakcie"}
+          ]
+        },
+        {
+          "label": "Aktualności", "mode": "panel", "page": "news", "caption": "Bądź na bieżąco z życiem społeczności.",
+          "description": "Przeczytaj najnowsze informacje i poznaj nadchodzące wydarzenia.", "linkLabel": "Czytaj aktualności", "columns": 2,
+          "links": [
+            {"label": "Aktualności", "page": "news", "description": "Historie i informacje z życia społeczności.", "icon": "file", "group": "Wiadomości"},
+            {"label": "Wydarzenia", "page": "events", "description": "Zajęcia i okazje do spotkań.", "icon": "people", "group": "Warto zaplanować"}
+          ]
+        },
+        {"label": "Kontakt", "mode": "link", "page": "contact"}
+      ]
+    }
+  }
+}

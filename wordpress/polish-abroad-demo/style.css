@@ -1,0 +1,12 @@
+/*
+Theme Name: Polish Abroad — Proposal Demonstration
+Template: elcomware-base
+Version: 0.2.0
+Author: Elcomware
+Description: A new bilingual proposal design on the retained Elcomware Base. Sample content, not an approved charity website.
+License: GPL-2.0-or-later
+Update URI: false
+*/
+.pa-wordpress .wp-site-blocks{padding:0}.pa-wordpress .wp-site-blocks>*{margin-block:0}.pa-wordpress main,.pa-wordpress .wp-block-post-content{margin:0;padding:0}.pa-wordpress .wp-block-post-content>.wp-block-group{margin-block:0}.pa-wordpress .wp-block-group:not(.wp-block-post-content)>:first-child{margin-top:0}.pa-wordpress .card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.pa-wordpress .content-card{padding:28px;background:var(--soft);border-top:2px solid var(--line);border-radius:var(--radius)}.pa-wordpress .content-card h3 a{text-decoration:none}.pa-wordpress .card-date,.pa-wordpress .card-venue{font-size:.875rem;color:var(--muted)}.pa-wordpress .content-card .text-link{display:inline-block;margin-top:20px}.pa-wordpress .event-detail-meta{margin-block:28px;padding:24px;background:var(--soft)}.pa-wordpress .demo-note{font-size:.875rem;color:var(--muted)}.pa-wordpress .wp-block-post-content .wp-block-image{margin-block:0}.pa-wordpress .form-panel form{margin:0}.pa-wordpress .form-panel .primary-button{margin-top:18px}.pa-wordpress .wp-block-post-content>.wp-block-group.callout{margin-block:15px 86px}.pa-wordpress .site-main>.wp-block-post-content{width:100%}.pa-wordpress .empty-state{padding:24px;background:var(--soft);border-radius:var(--radius)}.pa-wordpress .pa-404{padding:80px 0}.pa-wordpress .pa-404 h1{margin-bottom:24px}
+@media(max-width:900px){.pa-wordpress .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.pa-wordpress .card-grid{grid-template-columns:1fr}.pa-wordpress .wp-block-post-content>.wp-block-group.callout{margin-block:5px 52px}}
+

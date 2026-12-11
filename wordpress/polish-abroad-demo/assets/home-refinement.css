@@ -1,0 +1,294 @@
+/* Polish Abroad home composition. Load after site.css and in the block editor.
+ * Scope: .pa-home only. Colours and typography come from the PA theme.
+ * The shared frame owns header, navigation, language switch and footer styles.
+ */
+.pa-home {
+  --pa-space-1: 8px;
+  --pa-space-2: 16px;
+  --pa-space-3: 24px;
+  --pa-space-4: 32px;
+  --pa-space-6: 48px;
+  --pa-space-8: 64px;
+  color: var(--ink);
+}
+
+.pa-home > .wp-block-group {
+  margin-block: 0;
+}
+
+.pa-home .pa-home-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  align-items: center;
+  gap: var(--pa-space-8);
+  padding-block: var(--pa-space-8);
+}
+
+.pa-home .pa-home-intro-copy,
+.pa-home .path-card,
+.pa-home .story-copy,
+.pa-home .news-card {
+  min-width: 0;
+}
+
+.pa-home .pa-home-intro h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+
+.pa-home .pa-home-intro-copy > .eyebrow {
+  margin-block: 0 var(--pa-space-3);
+}
+
+.pa-home .pa-home-intro .lead {
+  max-width: 48ch;
+  margin-block-start: var(--pa-space-3);
+}
+
+.pa-home .wp-block-buttons {
+  gap: var(--pa-space-2);
+  margin-block-start: var(--pa-space-4);
+}
+
+.pa-home .wp-block-button__link {
+  min-height: var(--pa-space-6);
+  padding: var(--pa-space-2) var(--pa-space-3);
+}
+
+.pa-home .pa-home-photo-frame {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: var(--pa-space-2);
+  border-block-start: var(--pa-space-1) solid var(--red);
+  background: var(--soft);
+}
+
+.pa-home .pa-home-photo {
+  margin: 0;
+}
+
+.pa-home .pa-home-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: none;
+  object-fit: contain;
+  border-radius: 0;
+  margin: 0;
+}
+
+.pa-home .pa-home-photo .wp-element-caption {
+  margin-block-start: var(--pa-space-2);
+  color: var(--muted);
+}
+
+.pa-home .pa-home-journeys {
+  padding-block: var(--pa-space-8);
+  border-block: 1px solid var(--line);
+  background: var(--soft);
+}
+
+.pa-home .pa-home-journey-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+  column-gap: var(--pa-space-8);
+  align-items: end;
+  max-width: none;
+  margin-block: 0 var(--pa-space-4);
+}
+
+.pa-home .pa-home-journey-heading > .eyebrow {
+  grid-column: 1 / -1;
+  margin-block: 0 var(--pa-space-2);
+}
+
+.pa-home .pa-home-journey-heading > p:not(.eyebrow) {
+  max-width: 48ch;
+  margin: 0;
+}
+
+.pa-home .pa-home-paths {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--pa-space-3);
+  margin: 0;
+}
+
+.pa-home .path-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  padding: var(--pa-space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.pa-home .path-card .card-icon {
+  width: var(--pa-space-6);
+  height: var(--pa-space-6);
+  margin: 0;
+  color: var(--blue);
+}
+
+.pa-home .path-card .card-icon svg {
+  width: var(--pa-space-4);
+  height: var(--pa-space-4);
+}
+
+.pa-home .path-card .pa-home-path-label {
+  margin-block: var(--pa-space-2) var(--pa-space-1);
+  color: var(--red);
+}
+
+.pa-home .path-card > p:not(.eyebrow) {
+  margin-block: var(--pa-space-2) 0;
+}
+
+.pa-home .path-card > p:last-child {
+  margin-block: auto 0;
+  padding-block-start: var(--pa-space-3);
+}
+
+.pa-home .path-card .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--pa-space-6);
+}
+
+.pa-home .pa-home-story {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--pa-space-8);
+  padding-block: var(--pa-space-8);
+}
+
+.pa-home .story-copy > .eyebrow {
+  margin-block: 0 var(--pa-space-2);
+}
+
+.pa-home .story-copy > p:not(.eyebrow),
+.pa-home .pa-home-project > p:not(.eyebrow) {
+  margin-block-start: var(--pa-space-3);
+}
+
+.pa-home .pa-home-project {
+  padding: var(--pa-space-4);
+  border-block-start: var(--pa-space-1) solid var(--red);
+  color: var(--white);
+  background: var(--ink);
+}
+
+.pa-home .pa-home-project::before {
+  content: none;
+}
+
+.pa-home .pa-home-project > .eyebrow {
+  margin-block: 0 var(--pa-space-2);
+  color: var(--white);
+}
+
+.pa-home .pa-home-project > p:not(.eyebrow),
+.pa-home .pa-home-project .text-link {
+  color: var(--white);
+}
+
+.pa-home .pa-home-project a:focus-visible {
+  outline-color: var(--white);
+}
+
+.pa-home .pa-home-news {
+  padding-block: var(--pa-space-8);
+}
+
+.pa-home .pa-home-news .section-heading {
+  margin-block: 0 var(--pa-space-4);
+}
+
+.pa-home .pa-home-news .section-heading > .eyebrow {
+  margin-block: 0 var(--pa-space-2);
+}
+
+.pa-home .news-grid {
+  gap: var(--pa-space-4);
+}
+
+.pa-home .news-card {
+  padding: var(--pa-space-4) 0 var(--pa-space-2);
+}
+
+.pa-home .news-card > .eyebrow {
+  margin-block: 0 var(--pa-space-2);
+}
+
+.pa-home .news-card > p:not(.eyebrow) {
+  margin-block-start: var(--pa-space-2);
+}
+
+.pa-home .pa-home-callout {
+  gap: var(--pa-space-4);
+  padding: var(--pa-space-4) var(--pa-space-6);
+  border-block-start-width: var(--pa-space-1);
+  margin-block: 0 var(--pa-space-8);
+}
+
+.pa-home .pa-home-callout .wp-block-buttons {
+  margin: 0;
+}
+
+@media (max-width: 60rem) {
+  .pa-home .pa-home-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--pa-space-4);
+    padding-block: var(--pa-space-6);
+  }
+
+  .pa-home .pa-home-photo-frame {
+    max-width: calc(var(--pa-space-8) * 8);
+    justify-self: center;
+  }
+
+  .pa-home .pa-home-journey-heading {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--pa-space-2);
+  }
+
+  .pa-home .pa-home-journey-heading > .eyebrow {
+    margin: 0;
+  }
+
+  .pa-home .pa-home-paths {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--pa-space-2);
+  }
+
+  .pa-home .pa-home-story {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--pa-space-4);
+  }
+
+  .pa-home .pa-home-callout .wp-block-buttons {
+    margin-block-start: var(--pa-space-3);
+  }
+}
+
+@media (max-width: 43.75rem) {
+  .pa-home .pa-home-journeys,
+  .pa-home .pa-home-story,
+  .pa-home .pa-home-news {
+    padding-block: var(--pa-space-6);
+  }
+
+  .pa-home .path-card,
+  .pa-home .pa-home-project {
+    padding: var(--pa-space-3);
+  }
+
+  .pa-home .pa-home-callout {
+    padding: var(--pa-space-4) var(--pa-space-3);
+    margin-block-end: var(--pa-space-6);
+  }
+}

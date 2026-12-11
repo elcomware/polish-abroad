@@ -1,0 +1,55 @@
+{
+  "output/Polish-Abroad-Proposal.md": {
+    "bytes": 22843,
+    "sha256": "23cd4be2fe3864ce85e18d5e517f88ee74076124f693197ff3f61fe8ae1b86c7"
+  },
+  "output/Polish-Abroad-Technical-Financial-Proposal.docx": {
+    "bytes": 703109,
+    "sha256": "c393737f3ecf365e0b18f3d93ab52e7d4dc3e85fa31d027276b97e7c57f7f048"
+  },
+  "output/Polish-Abroad-Technical-Financial-Proposal.pdf": {
+    "bytes": 293852,
+    "sha256": "631904bd8442552762a3656172f9766e3422fa0dfb45e043dfe9638577fc4cab"
+  },
+  "pages": 9,
+  "body_word_count": 2848,
+  "native_source_body_preserved": true,
+  "changed_pages_visually_reviewed": [
+    2,
+    3
+  ],
+  "unchanged_pages_match_previous_review": [
+    1,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "update": "Architecture names retained Features navigation and Harbour/Canopy/Alderbridge influences; commercial scope, amounts and milestones unchanged.",
+  "library_serialization_normalization": {
+    "pre_normalization": {
+      "bytes": 268722,
+      "sha256": "a18fb291c85896cfe1821e1f6cab6dd4741a16b25d6fff8b4e211d74b120ea77"
+    },
+    "canonical_matches_saved_bytes": true,
+    "all_text_rendered_pixels_and_links_identical_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "library_file_id": "libfile_fde3_f-1f65c4bdb8008191812ec640f9f137b9_af15f6f097d88191962835064756b0fe",
+    "file_id": "file_00000000d31c820eacd05d967b13ebf8",
+    "version": 0,
+    "xattrs_applied_and_verified": true,
+    "library_write_performed": false,
+    "note": "Canonical local PDF aligned to the already saved version0 bytes; proposal content and visual appearance unchanged."
+  }
+}

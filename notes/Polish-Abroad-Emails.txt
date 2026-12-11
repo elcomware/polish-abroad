@@ -1,0 +1,85 @@
+POLISH ABROAD — EMAIL DRAFTS
+Prepared 11 December 2026. Neither email has been sent.
+Supplier display/contact confirmed: Elcomware — Frankline Sumelong, Lomé, Togo, elcomware@gmail.com. The quotation and access guide explain the conditional tax treatment and the real, browser-local WordPress demonstration. Final submission remains subject to the VAT/eligibility clarification below. Do not attach internal tax or commercial notes.
+
+============================================================
+1. CLARIFICATION / OVERSEAS ELIGIBILITY EMAIL
+============================================================
+
+To: info@polishabroad.co.uk
+Subject: Website Design & Development – Stronger for Tomorrow
+
+Dear Polish Abroad team,
+
+I am preparing a quotation through Elcomware for your Stronger for Tomorrow website project. I have read the full RFQ and understand the £3,500 design/development budget, the separate hosting/domain and photography allocations, and your anticipated January 2027 start.
+
+I work remotely from Lomé, Togo. Could you please confirm whether you can consider an overseas supplier delivering the website and volunteer training online?
+
+To keep the quotation accurate, it would also help to confirm:
+
+1. Will your team provide or review the Polish and English copy, including translations and form messages?
+2. Should the current Saturday School subdomain be brought into the new website, retained separately, or linked? Is enrolment information and an enquiry route sufficient, or do you require an enrolment system?
+3. Is there a preferred launch date, and which existing pages, news items and files are priorities for migration?
+4. Would two online training/handover sessions be suitable for your volunteers?
+5. Would you prefer to retain the current logo with a coordinated visual refresh and editable templates, or consider a light refinement?
+6. Will you appoint the local photographer directly and retain the hosting/domain accounts in your organisation’s name?
+7. For VAT budgeting, is Polish Abroad VAT registered or does it undertake any business activities? Would imported-service reverse-charge VAT be recoverable, and does the £3,500 ceiling include any irrecoverable UK VAT?
+
+My proposed approach is a bilingual WordPress website with straightforward volunteer editing, accessible reusable layouts, secure enquiry forms and a documented handover. I can include a coordinated starter set of editable communication templates within the website package.
+
+Thank you. I look forward to submitting the quotation by 15 December at 17:00 GMT.
+
+Kind regards,
+Frankline Sumelong
+Elcomware
+Lomé, Togo
+elcomware@gmail.com
+
+============================================================
+2. SUBMISSION EMAIL
+============================================================
+
+To: info@polishabroad.co.uk
+Subject: Website Design & Development – Stronger for Tomorrow
+
+Dear Polish Abroad team,
+
+Please find attached Elcomware’s technical and financial quotation for the Stronger for Tomorrow website project.
+
+We propose a Polish/English WordPress website with clear routes for families, community members and volunteers; manageable news and events; contact and volunteer enquiry forms; and structured training and handover. The proposed supplier price for the defined package is £3,500. The quotation shows Togolese TVA of £0 on the stated overseas-use basis and explains the separate UK reverse-charge question. It also provides a budget alternative for discussion if your ceiling must include irrecoverable UK VAT, and identifies optional services separately.
+
+The package includes a coordinated communication starter set: an A4 letterhead, email signature, event poster, social-media formats, presentation layouts and a quick style guide. The attached sample review shows the proposed visual direction. It also identifies any larger template concepts that are optional and outside the base price.
+
+Proposed delivery is 11 January–19 February 2027, subject to agreement, approved bilingual content and access. Hosting/domain and local photography are presented as separate pre-approved external costs, consistent with the allocations in your RFQ. Website, domain and hosting control will remain with Polish Abroad.
+
+Review materials:
+
+• Technical and financial proposal: Polish-Abroad-Technical-Financial-Proposal.pdf
+• Design and template sample review: Polish-Abroad-Concept-and-Samples.pdf
+• Website demonstration: https://polish-abroad-elcomware-concept.sumelong.chatgpt.site/review/
+• Demo access guide: Polish-Abroad-Demo-Access.md (or the role-access instructions at the review link)
+
+The hosted demonstration is the practical example supporting this proposal. It includes real WordPress Administrator/Editor roles, editable bilingual pages and events, plus a separate quick design preview. It contains sample content; the access guide explains that editing runs in an isolated browser instance and resets on a fresh launch. Selected photographs come from your public Facebook page and remain subject to your approval for production use.
+
+I am based in Lomé, Togo and propose remote delivery and online training. [IF ELIGIBILITY HAS BEEN CONFIRMED: Thank you for confirming that this arrangement is acceptable.]
+[IF NO ELIGIBILITY RESPONSE: Please confirm whether you are able to consider this remote delivery arrangement.]
+
+I would welcome the opportunity to discuss the proposal and answer any clarification questions.
+
+Kind regards,
+Frankline Sumelong
+Elcomware
+Lomé, Togo
+elcomware@gmail.com
+
+============================================================
+PRIVATE PRE-SEND CHECKS — REMOVE FROM EMAIL
+============================================================
+
+- Confirm the contractual supplier/NIF and applicable tax regime before invoicing; do not claim that a £0 territorial TVA line means the supplier is unregistered. Resolve Polish Abroad’s UK VAT/budget position before agreeing the final contract price.
+- Use exactly one of the two overseas-eligibility sentences, based on the actual reply.
+- Verify all attached filenames, demo links and both role logins. Do not say that a static mockup is a live WordPress CMS.
+- Make sure accessibility tests and portfolio/project status are described accurately.
+- The public review guide intentionally contains disposable demonstration credentials. Never reuse them for production or place real client records or live credentials in the demo.
+- Attach the quoted starter-scope inventory and state optional materials separately. Use the working Polish Abroad demo as the proposal example; do not imply a past client award or supplied testimonials.
+- Submit by Tuesday 15 December 2026 at 17:00 GMT, which is 17:00 in Lomé.

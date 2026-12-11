@@ -1,0 +1,1057 @@
+{
+  "prepared": "2026-12-11",
+  "website_source_commit": "b9fd69490261d9a5d698024a29e423683233ae90",
+  "published_site": "https://polish-abroad-elcomware-concept.sumelong.chatgpt.site",
+  "manifest_excludes": [
+    "PUBLICATION-MANIFEST.json",
+    "deliverables/Polish-Abroad-Client-Submission-Pack.zip"
+  ],
+  "file_count": 207,
+  "bytes": 41335844,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 217,
+      "sha256": "28f963d4621c2030473f946b655278caee36144a8f7b13049cd9cf303cd3d63e"
+    },
+    {
+      "path": ".openai/hosting.json",
+      "bytes": 106,
+      "sha256": "4738517bf9549e177b2d7533e8c5a4fdeef24e8c3947ebf6d6c78094437399ae"
+    },
+    {
+      "path": "PROJECT-INDEX.md",
+      "bytes": 5947,
+      "sha256": "92c71be156868708b23fdf2c5a1fd097f90b53e75e64c51bb9035573e167dc4a"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9305,
+      "sha256": "b8c2a7ce37ce7ec591d3d8a36e00eeda375859283321e9753457f44cd20b2c6a"
+    },
+    {
+      "path": "THIRD-PARTY-NOTICES.md",
+      "bytes": 4353,
+      "sha256": "8967f1ec90eafd199857cd71bc71119fc6b3832274c25858975a7ed76cf9028a"
+    },
+    {
+      "path": "VERIFICATION.md",
+      "bytes": 7629,
+      "sha256": "e56be103818df94d936e046eca96272b537fff89dc4f099509a53c093f74e937"
+    },
+    {
+      "path": "build_preview.py",
+      "bytes": 5851,
+      "sha256": "d2a6a1f1c1e8b0be6504c71e67d7e219531785a998ec1d26e245e4f7fee44418"
+    },
+    {
+      "path": "deliverables/Package-Checksums.json",
+      "bytes": 509,
+      "sha256": "088a1964f1546f1914b06c2ef2b4a834ab5bf1bc3d606b46d04e52195f99b9c0"
+    },
+    {
+      "path": "deliverables/Polish-Abroad-Client-Submission-Pack.zip.xz",
+      "bytes": 7565480,
+      "sha256": "510770e1106d352befa86f56b9c5dde0925883a55d975a62d100f7726f09b1d4"
+    },
+    {
+      "path": "deliverables/Polish-Abroad-Concept-and-Samples.pdf",
+      "bytes": 5027363,
+      "sha256": "82d4539d5432f5a151b860d91e028a107042ce68a77138256b96d26f08bc4a04"
+    },
+    {
+      "path": "deliverables/Polish-Abroad-Editable-Samples.zip",
+      "bytes": 7659585,
+      "sha256": "323331315e011a45b43435943eb1cb42a10cea7fee4500e3bed2b2fa093dc1c3"
+    },
+    {
+      "path": "deliverables/Polish-Abroad-Proposal.md",
+      "bytes": 22843,
+      "sha256": "23cd4be2fe3864ce85e18d5e517f88ee74076124f693197ff3f61fe8ae1b86c7"
+    },
+    {
+      "path": "deliverables/Polish-Abroad-Supplier-Notes.zip",
+      "bytes": 74363,
+      "sha256": "9bb637adc56a3427a8cd4d698e8336f8f543ad92a4c58181ec02f9890f525e47"
+    },
+    {
+      "path": "deliverables/Polish-Abroad-Technical-Financial-Proposal.docx",
+      "bytes": 703109,
+      "sha256": "c393737f3ecf365e0b18f3d93ab52e7d4dc3e85fa31d027276b97e7c57f7f048"
+    },
+    {
+      "path": "deliverables/Polish-Abroad-Technical-Financial-Proposal.pdf",
+      "bytes": 293852,
+      "sha256": "631904bd8442552762a3656172f9766e3422fa0dfb45e043dfe9638577fc4cab"
+    },
+    {
+      "path": "deliverables/Polish-Abroad-Website-Screenshots.zip",
+      "bytes": 838819,
+      "sha256": "4e2f42d042fd1384906d57ec2b7ac4286679af38157a8a6b17be811369cf935c"
+    },
+    {
+      "path": "deliverables/RESTORE-SUBMISSION-PACK.md",
+      "bytes": 1682,
+      "sha256": "c56aa0713098e9cb896afe2bc5956517fc6e40cb5c46e83357ada8d467c467de"
+    },
+    {
+      "path": "deliverables/Start-Here.txt",
+      "bytes": 1698,
+      "sha256": "c5b3b72456378d2a7543295c66265222620cf7ed826981b6d6e377f59482ed38"
+    },
+    {
+      "path": "dist/about/index.html",
+      "bytes": 43144,
+      "sha256": "4b8a1e89e4357a70d538a818ebdba59b87b8e94595c7f3a1dfb18089bdaa5aec"
+    },
+    {
+      "path": "dist/accessibility/index.html",
+      "bytes": 38508,
+      "sha256": "b8d5d5884454b6f9ec3ca34ad276a5558c15438a52c89dc4f74c8acc1dfc2646"
+    },
+    {
+      "path": "dist/assets/alderbridge-desk.js",
+      "bytes": 2601,
+      "sha256": "c28aa328bdc2d53963063347b5c65a6151daa67fec7671aa9dd6f6f1bc23d037"
+    },
+    {
+      "path": "dist/assets/community-achievement.jpg",
+      "bytes": 46467,
+      "sha256": "ea0f85cb32282d9e0c479b1462dd0fd38fc8c1ee9657c2b34c879e9fa4d977c5"
+    },
+    {
+      "path": "dist/assets/content-refinement.css",
+      "bytes": 4377,
+      "sha256": "2f25458fb03d9bf86bfb6bf29f861fb4f83df4981b812f5b8f3865474aa927fb"
+    },
+    {
+      "path": "dist/assets/demo-forms.js",
+      "bytes": 702,
+      "sha256": "8195ff833f83c5f600eede81885df58603398f6221ee74cdc390d59cddb0c489"
+    },
+    {
+      "path": "dist/assets/elcomware-back-to-top.js",
+      "bytes": 762,
+      "sha256": "b803e7c17c8d0967140b643ead09e96dbde853a20bee359173b2d2c1b0d8c18a"
+    },
+    {
+      "path": "dist/assets/elcomware-navigation.css",
+      "bytes": 10984,
+      "sha256": "c51371edbdc1dcb5b6a0d854791e595963d0183864194c49497e5612aeb3f77a"
+    },
+    {
+      "path": "dist/assets/elcomware-navigation.js",
+      "bytes": 4668,
+      "sha256": "c3ebc191ecfea01da5cff009cafcc0452caa720c77cc74ad457b8c43feb91687"
+    },
+    {
+      "path": "dist/assets/elcomware-runtime-LICENSE.txt",
+      "bytes": 17984,
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
+    },
+    {
+      "path": "dist/assets/home-refinement.css",
+      "bytes": 6157,
+      "sha256": "35dc9041f04ceeccf819eecdc33bc59705a66d2189f93e04101e94a2f2ba8ce3"
+    },
+    {
+      "path": "dist/assets/photo-provenance.json",
+      "bytes": 1816,
+      "sha256": "a05bcb507bcbdbf16e7b92f0acb494c10b9fbc55d15fca86afa5ebcb252f56c1"
+    },
+    {
+      "path": "dist/assets/polish-abroad-logo.png",
+      "bytes": 658939,
+      "sha256": "b23a0738afdfb7ea0c5f680517b021f34fdd21e4f582e701db52d86081daa7cf"
+    },
+    {
+      "path": "dist/assets/preset-shell.css",
+      "bytes": 9826,
+      "sha256": "fea9114e58876e3f7dd52270369fa7c677b0ed8b39dd14c7f6e863e50b483199"
+    },
+    {
+      "path": "dist/assets/preview-build.json",
+      "bytes": 4472,
+      "sha256": "22e50fe68eef35e8c4983db7319a8c1936a202a4490345fe9252b77d0fd04b19"
+    },
+    {
+      "path": "dist/assets/school-creative-work.jpg",
+      "bytes": 38621,
+      "sha256": "1cb67f7a76b8ce25702bf6a1aa40ead7fee64bd7805abf17fdf73dc2303591d9"
+    },
+    {
+      "path": "dist/assets/site-content.json",
+      "bytes": 72993,
+      "sha256": "50b47de5ff83603995322a792fff81d724e96b8126cde1eb5db4725b133a28f2"
+    },
+    {
+      "path": "dist/assets/site-navigation.json",
+      "bytes": 4864,
+      "sha256": "fcf6d9393c6267c93ccaccd4c40f9bb22b53305c7add9394cded6d8ab566c50c"
+    },
+    {
+      "path": "dist/assets/site.css",
+      "bytes": 12420,
+      "sha256": "70e151fae5db4224ff22bd6abbaf91ca1101cccfdc348fc404c496c81caca825"
+    },
+    {
+      "path": "dist/assets/site.js",
+      "bytes": 736,
+      "sha256": "e5394c127820359e4e9c6398e19ff9deeb2361527a4411da7ee5b16ecee49e0f"
+    },
+    {
+      "path": "dist/assets/wordpress-theme.css",
+      "bytes": 1925,
+      "sha256": "08be2c908ab451921428cbddef29970cb516cd87dc07f42041bf8cff754f9a49"
+    },
+    {
+      "path": "dist/contact/index.html",
+      "bytes": 39130,
+      "sha256": "bfa1dff93be0a7d8f8337e5375440cde83279a97ff86c64fb8da053cf6411561"
+    },
+    {
+      "path": "dist/demo/blueprint.json",
+      "bytes": 10663,
+      "sha256": "1559aa130633b4d211679b44bd4b40e64f3fc5765f396e027b46a218ae11e3e4"
+    },
+    {
+      "path": "dist/demo/build-manifest.json",
+      "bytes": 2285,
+      "sha256": "995a27bcde32fb12d129cb5118d8cc57a1b0471d38e2671bb1488408a8cd4945"
+    },
+    {
+      "path": "dist/demo/elcomware-base-0.5.0.zip",
+      "bytes": 280722,
+      "sha256": "1690fa52a110cfb84d96c03fe555c926dca155385646cce247f35df3acdd8479"
+    },
+    {
+      "path": "dist/demo/elcomware-site-features-0.5.0.zip",
+      "bytes": 290956,
+      "sha256": "4c3aac8469dc4d530b7e5b4a7be4ed3d8d2e7e88a9c4271a5a1e422826fdf368"
+    },
+    {
+      "path": "dist/demo/index.html",
+      "bytes": 1897,
+      "sha256": "757f3187d425aaf5de535ef52cd7b67a7f53f3ac9aaed89e9b5331c3b7c9b9c6"
+    },
+    {
+      "path": "dist/demo/launcher.js",
+      "bytes": 2920,
+      "sha256": "5178a74190d977589cc3ad1bc4e78824ab2f555974fa8d6fb7d9a3a6d93d4483"
+    },
+    {
+      "path": "dist/demo/polish-abroad-content.zip",
+      "bytes": 12659,
+      "sha256": "69c320893e6b8b30eb1ee4abdd242e57be7546fec71f199f4edeb34c0a6256a3"
+    },
+    {
+      "path": "dist/demo/polish-abroad-demo.zip",
+      "bytes": 786560,
+      "sha256": "27d5bb5962f1ea0f974a3ba302d65fa037463a9fe7bb6dcdb26daa7df68b6ed6"
+    },
+    {
+      "path": "dist/demo/wordpress-playground.zip",
+      "bytes": 1313270,
+      "sha256": "a3916c8fe05dfd7b5048c38ed1b878a118634b2d0e3ad756bedcce155c7279c8"
+    },
+    {
+      "path": "dist/events/community-meet-up/index.html",
+      "bytes": 38668,
+      "sha256": "cbb4dd5a1de3f046d9fd5963453b5b2245ba9d7cc48df8a5d04af80d31bc001c"
+    },
+    {
+      "path": "dist/events/index.html",
+      "bytes": 38163,
+      "sha256": "924ed4673b3022b94983502035fbe0e332e537fc0cc8377c44ee68df78919d79"
+    },
+    {
+      "path": "dist/get-involved/index.html",
+      "bytes": 39191,
+      "sha256": "adef6b9c4e3178cdfc235b9067808817b1269b67416fd32b74d5b8e5e0fce8ae"
+    },
+    {
+      "path": "dist/index.html",
+      "bytes": 58137,
+      "sha256": "89ba52563d3630372fac0ece5ffbe0fd07e9467a193bd5c2eecc39fd664eaaeb"
+    },
+    {
+      "path": "dist/news/a-new-chapter/index.html",
+      "bytes": 38567,
+      "sha256": "3ff9d65d32538f32082554a228c06f3dbe393131da2f1d149cf936273cbf75ec"
+    },
+    {
+      "path": "dist/news/index.html",
+      "bytes": 38095,
+      "sha256": "8a049e09a3f232ba0693ab086446b651a753d4f0654117885283f449bd575430"
+    },
+    {
+      "path": "dist/our-work/index.html",
+      "bytes": 39228,
+      "sha256": "c4efad6f68e5f31f5bf1e7582863d2069d0ed14f7934ce4bfe6f0cc6b15d806a"
+    },
+    {
+      "path": "dist/pl/aktualnosci/index.html",
+      "bytes": 38441,
+      "sha256": "5b642a2dbe4388d12f4e42807b7816003cec23532e397dabac7963ab9fff56d1"
+    },
+    {
+      "path": "dist/pl/aktualnosci/nowy-rozdzial/index.html",
+      "bytes": 38936,
+      "sha256": "f81d95697d2974ba1bb23c921a26448bce62d111bc1a045ede47c8f8017fd178"
+    },
+    {
+      "path": "dist/pl/dolacz-do-nas/index.html",
+      "bytes": 39486,
+      "sha256": "4cbd00e244a3ecf66820b18eec099f1f89d7699ce9c8cd330be737bb776e03ed"
+    },
+    {
+      "path": "dist/pl/dostepnosc/index.html",
+      "bytes": 38871,
+      "sha256": "b992f5d57b3c12d9a0e68ee8e080153c66c776e809796c5484db4d6a9255df65"
+    },
+    {
+      "path": "dist/pl/index.html",
+      "bytes": 58575,
+      "sha256": "bb3c1604c977ab7076210d3b13aa5f25a6b49e0196a12ad52189e5452d432fd5"
+    },
+    {
+      "path": "dist/pl/kontakt/index.html",
+      "bytes": 39429,
+      "sha256": "39cca509f298f6dc066be8863d493f679230541d0ef5d106cc1c7527829449dc"
+    },
+    {
+      "path": "dist/pl/nasze-dzialania/index.html",
+      "bytes": 39524,
+      "sha256": "23a7a79f27bd059ebedef96e852ca6351613c6272dfd883e2e25435796f2e087"
+    },
+    {
+      "path": "dist/pl/o-nas/index.html",
+      "bytes": 43467,
+      "sha256": "d53d992a7e2cf61f66190d1cb6a2710ba1837c4ba250355ae36edb6f7f3944f1"
+    },
+    {
+      "path": "dist/pl/prywatnosc/index.html",
+      "bytes": 38993,
+      "sha256": "d8adde1d2e3cacead081e6e00669bc9eaa10e8921c9ba4dc93e2d075d3ab2628"
+    },
+    {
+      "path": "dist/pl/szkola-sobotnia/index.html",
+      "bytes": 54799,
+      "sha256": "74d7d64f39d54fde83c7264d4b616f408602e9c2bc571a4f84ffb09fa5ff15fc"
+    },
+    {
+      "path": "dist/pl/wydarzenia/index.html",
+      "bytes": 38517,
+      "sha256": "4ff0caa32f5281818ac8f854689443d94cced97bd523293e4f41021d713023f2"
+    },
+    {
+      "path": "dist/pl/wydarzenia/spotkanie-spolecznosci/index.html",
+      "bytes": 39014,
+      "sha256": "17a041c580b603c4c2a4340bb941853b1b94b24d014d2b286bc8aaf78d7e4ccf"
+    },
+    {
+      "path": "dist/privacy/index.html",
+      "bytes": 38653,
+      "sha256": "db974d78003e0f2be6c002aacb8e2881b903ee7559cba4ef15e049dc2a717ff7"
+    },
+    {
+      "path": "dist/review/index.html",
+      "bytes": 3575,
+      "sha256": "088e2bdd58d6b117b2e4acabcb0f33a9be5784a10dcebce5121454c7eeed9c3e"
+    },
+    {
+      "path": "dist/review/mobile/index.html",
+      "bytes": 2263,
+      "sha256": "9c041daccc4a2e6620743f0b7ae76954823dc826f5dc5833a7123bdf88b9c5b1"
+    },
+    {
+      "path": "dist/robots.txt",
+      "bytes": 26,
+      "sha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1"
+    },
+    {
+      "path": "dist/saturday-school/index.html",
+      "bytes": 54406,
+      "sha256": "b7dfccf341a355c828df7ca990e90ecc926d983d33603afb61be47d7273e019c"
+    },
+    {
+      "path": "notes/Package-Guide.md",
+      "bytes": 9060,
+      "sha256": "4825831ef2857bacbaccffa2d68e5e8b3842c7fe16758c62a3e390c6d01d4e35"
+    },
+    {
+      "path": "notes/Polish-Abroad-Demo-Access.md",
+      "bytes": 7180,
+      "sha256": "8f43e9c96261509ff44eabd402e958b1823c67c461da48155f2a887412538e17"
+    },
+    {
+      "path": "notes/Polish-Abroad-Emails.txt",
+      "bytes": 6723,
+      "sha256": "305ffc3f355ac930d6def593676bf337cab1433cfdf0c0a6e8d30a411c253f59"
+    },
+    {
+      "path": "notes/Polish-Abroad-Internal-Decisions.md",
+      "bytes": 16488,
+      "sha256": "7f87d3a2984326217a4c2fa259e821062dd241105039732329c0319844d0500a"
+    },
+    {
+      "path": "notes/Polish-Abroad-Platform-and-Preset-Review.md",
+      "bytes": 7995,
+      "sha256": "734049918eb2947e814bb9f2ed54706d703640b908f5e23122e3fd8d48db2286"
+    },
+    {
+      "path": "notes/Polish-Abroad-Tax-and-Payment-Notes.md",
+      "bytes": 8248,
+      "sha256": "6946ba82372111af31a9ad95f871397a5dc5262561032d1ef5bec4655b00df51"
+    },
+    {
+      "path": "research/alderbridge-preset-learning-audit.md",
+      "bytes": 12099,
+      "sha256": "b038657eb6a0801d32c44d5b84f501ec317643e3c7322aab00a48596dd08cebe"
+    },
+    {
+      "path": "research/authoring/README.md",
+      "bytes": 4445,
+      "sha256": "b8ed8ccdb936ce9c520e7e92d347f92df31018e47eb17ebd91a2e423859a3d0c"
+    },
+    {
+      "path": "research/authoring/build-polish-proposal.py",
+      "bytes": 12941,
+      "sha256": "503ae4e9c8ed8b5800e81c10fe902fb8c350ad2a1d66bb894d8d24a4764e2a6e"
+    },
+    {
+      "path": "research/authoring/build-polish-samples.py",
+      "bytes": 16419,
+      "sha256": "442ae465223125d92472491537687d5e6e39f4c79381ed40db6a9be4b008161b"
+    },
+    {
+      "path": "research/authoring/build-samples.mjs",
+      "bytes": 17843,
+      "sha256": "943b94a1025865c968d14cdad10eed6d5f59ea1ea2784029eca4843b068426d5"
+    },
+    {
+      "path": "research/authoring/build_lookbook.py",
+      "bytes": 19081,
+      "sha256": "acb99c1f5a607f39620cb3ba5441c5451f56dc081995ecb5a21e40e36e17b951"
+    },
+    {
+      "path": "research/authoring/historical/build-native-parts.py",
+      "bytes": 4431,
+      "sha256": "c768648701b81e35024f5f07af0859f07014d0f6cb9fd35405865bbac3bfdf27"
+    },
+    {
+      "path": "research/authoring/historical/compile-native-preview.py",
+      "bytes": 5760,
+      "sha256": "6c6c251e3508f3bdcbbd95a60083b2288e31f2ec2506fa9895e7452c8388efed"
+    },
+    {
+      "path": "research/authoring/historical/content-snapshots/home-refined-en.html",
+      "bytes": 9659,
+      "sha256": "cbb6a8de5dbc438a487896511e849b8833d0020b7a5111e223860b89fc332b4a"
+    },
+    {
+      "path": "research/authoring/historical/content-snapshots/home-refined-pl.html",
+      "bytes": 9901,
+      "sha256": "ed0b28d3942d1a645f244907260a8912763340f2d8dd91cb620457d966048c9c"
+    },
+    {
+      "path": "research/authoring/historical/content-snapshots/school-refined-en.html",
+      "bytes": 6017,
+      "sha256": "3acd67dd49f95a0ea8f5c139c40127b7d4821984ef2484175a3da963c0169bd1"
+    },
+    {
+      "path": "research/authoring/historical/content-snapshots/school-refined-pl.html",
+      "bytes": 6131,
+      "sha256": "09b9226f0f61566f39dc43fb30c0f2cafadb91965238ab3be04f64cf8f37982b"
+    },
+    {
+      "path": "research/authoring/historical/refine-school.py",
+      "bytes": 6422,
+      "sha256": "28c13270d51f596fd5ff65deb08d78a2e3b9d9ddbbb597d8706e8498903a82d8"
+    },
+    {
+      "path": "research/authoring/historical/update-pa-photos.py",
+      "bytes": 8157,
+      "sha256": "f0c197f042ff8dbd8d9173503087af6900132f14e752e1c468009ea44ec5e907"
+    },
+    {
+      "path": "research/authoring/sample-renders/Community-Report/page-1.png",
+      "bytes": 200973,
+      "sha256": "af332c145e9011577a949933cd84d9149752d803e41daa4de6e6724302108fcf"
+    },
+    {
+      "path": "research/authoring/sample-renders/Community-Report/page-2.png",
+      "bytes": 253523,
+      "sha256": "8eadfa87897d6536c47d71244869f0dfcf55c7b4386b23125e16248b0a972cd1"
+    },
+    {
+      "path": "research/authoring/sample-renders/Community-Report/page-3.png",
+      "bytes": 247209,
+      "sha256": "5d953946df646372a178324221c9bd81c264910085325deb903807be8ff3fec3"
+    },
+    {
+      "path": "research/authoring/sample-renders/Event-Poster/slide-1.png",
+      "bytes": 54929,
+      "sha256": "8bbbc2fbeb930025eef801925be6d509626119f329cce89fa6baff7caf06c074"
+    },
+    {
+      "path": "research/authoring/sample-renders/Letterhead/page-1.png",
+      "bytes": 188883,
+      "sha256": "f8304b5794b74ad1c5dce228e3d22b782a41dbd34855386e8551cb9b6b044da8"
+    },
+    {
+      "path": "research/authoring/sample-renders/Participation-Certificate/page-1.png",
+      "bytes": 144150,
+      "sha256": "6a78bb30985b28a7e10be53a63de069c8d430c288c1a61e8c7a39c4e13a3bd45"
+    },
+    {
+      "path": "research/authoring/sample-renders/Presentation/slide-1.png",
+      "bytes": 37861,
+      "sha256": "2fdab2768daf658ae2ee5828b4d0534911541c85106db8e35b73f84dec826393"
+    },
+    {
+      "path": "research/authoring/sample-renders/Presentation/slide-2.png",
+      "bytes": 45921,
+      "sha256": "ed94adb8961569f90be6b0374a08c956bfb39c373b507e6d8e7167b4aafa0bbd"
+    },
+    {
+      "path": "research/authoring/sample-renders/Presentation/slide-3.png",
+      "bytes": 310637,
+      "sha256": "40e46e65686eb37b177d361b69e925e1f1fb31e3c500942ed39e32f7a4e5111f"
+    },
+    {
+      "path": "research/authoring/sample-renders/Presentation/slide-4.png",
+      "bytes": 53402,
+      "sha256": "73b576acb1296ca490efd0c7b253cb3ba1aab6acd5a7e031effe81919a2b0666"
+    },
+    {
+      "path": "research/authoring/sample-renders/Presentation/slide-5.png",
+      "bytes": 46792,
+      "sha256": "2d4acd9a3066f34bca336cf489e841bf940275b5000680c115c70285b4fc113a"
+    },
+    {
+      "path": "research/authoring/sample-renders/Presentation/slide-6.png",
+      "bytes": 44252,
+      "sha256": "482687dccef0c65e95021b41967a979a8218f2cce485c92b7dd9e21f690fadda"
+    },
+    {
+      "path": "research/authoring/sample-renders/Presentation/slide-7.png",
+      "bytes": 45702,
+      "sha256": "3a7a3ab90c1e52b82faef5553481d279c1088323400600c25b87c8d60ca5a99d"
+    },
+    {
+      "path": "research/authoring/sample-renders/Presentation/slide-8.png",
+      "bytes": 38681,
+      "sha256": "d79c0570b8a3e93b061ee99b1d935ae710cea13f11b6a57262b0f3e56675d4bc"
+    },
+    {
+      "path": "research/authoring/sample-renders/Social-Landscape/slide-1.png",
+      "bytes": 33236,
+      "sha256": "b858f6870766e54313c6fd1084e305bb9b178c0178132374149e61a26d158328"
+    },
+    {
+      "path": "research/authoring/sample-renders/Social-Landscape/slide-2.png",
+      "bytes": 38445,
+      "sha256": "e8650b053c8d334d496c9125845a33a08ae647e12e03d8cfa2ffa1b836266a51"
+    },
+    {
+      "path": "research/authoring/sample-renders/Social-Portrait/slide-1.png",
+      "bytes": 50317,
+      "sha256": "29b2a60ec554fedffeec5df219f6b474efc576aa256c36e9e793b4b71c3191bb"
+    },
+    {
+      "path": "research/authoring/sample-renders/Social-Portrait/slide-2.png",
+      "bytes": 502786,
+      "sha256": "bc9681e854de9e997616bf07d44f8ef2ff734c91a32f20e94ead9e816ee1d491"
+    },
+    {
+      "path": "research/authoring/sample-renders/Social-Square/slide-1.png",
+      "bytes": 43322,
+      "sha256": "ca87c99baae85accbcf90adce4d2eb9ae4b5afe851601ca3fb5c8c0cbdd35179"
+    },
+    {
+      "path": "research/authoring/sample-renders/Social-Square/slide-2.png",
+      "bytes": 52658,
+      "sha256": "a7073851577fa28be72aaaff72852b4e5d1eb2fe107b8e0d454dad217201bdab"
+    },
+    {
+      "path": "research/authoring/verify-final-wordpress.py",
+      "bytes": 10574,
+      "sha256": "742ebb5b4e1c7304be1bc8f423d83adba8c2871f788e81dbc4719dbe85394c3b"
+    },
+    {
+      "path": "research/authoring/verify-native-shell.py",
+      "bytes": 39728,
+      "sha256": "4a47769b531d6e1abef470493d5fd919c04c3ad5cfbc350b9bd5a89dc7bcbc18"
+    },
+    {
+      "path": "research/authoring/verify-photo-wordpress.py",
+      "bytes": 7123,
+      "sha256": "a0af7dd608fc8105fa47549184c87b12b4d2477efc14cb3bf9ed76b32d58c670"
+    },
+    {
+      "path": "research/authoring/verify-polish-proposal.py",
+      "bytes": 3506,
+      "sha256": "92998505da2a3cebbece0b92853fdd6b96dd091609fa1591c92b4c3bcf93099a"
+    },
+    {
+      "path": "research/brief-matrix.md",
+      "bytes": 16365,
+      "sha256": "66909cce39e97dec30c109c6cfe06c14570be2d4b7206e728b663919e8fb9814"
+    },
+    {
+      "path": "research/canopy-preset-learning-audit.md",
+      "bytes": 27501,
+      "sha256": "3cb15c299dfac91c3137718e44a895d73dddf8da466b48ae1ae5866cf8ae9175"
+    },
+    {
+      "path": "research/codesria-audit.md",
+      "bytes": 9289,
+      "sha256": "2a88720495f11e4b89984cf79931f109332c65e639699e29bfff250116215cea"
+    },
+    {
+      "path": "research/harbour-preset-learning-audit.md",
+      "bytes": 6663,
+      "sha256": "21920258454faef377205f22d4a263885e241aede198f904ee61f168ecba2055"
+    },
+    {
+      "path": "research/independent-ui-source-review.md",
+      "bytes": 8211,
+      "sha256": "7bcc5284a282fdf17f781c4f965602eba4388ddb936efbb933c8abcb7c35323f"
+    },
+    {
+      "path": "research/native-shell-handoff.md",
+      "bytes": 8477,
+      "sha256": "54050e0323ed2658899078bcf544ec6a172753ca24dac5a35f004bdc6338718b"
+    },
+    {
+      "path": "research/polish-abroad-header-editability-audit.md",
+      "bytes": 8577,
+      "sha256": "a0d3652a885ea81c4b093f2e8985a3961909038e768bdde0d565e2e8bb5b8726"
+    },
+    {
+      "path": "research/studio-audit.md",
+      "bytes": 12925,
+      "sha256": "e05122462de2305868aa00bf564597598012c06713a0e873471181720438f118"
+    },
+    {
+      "path": "research/studio-version-verification-2026-12-11.md",
+      "bytes": 4777,
+      "sha256": "ce3c423adbc5afbd5f7b1237c7457c0e245d303827022e318bc89ba5fb4c8c5b"
+    },
+    {
+      "path": "samples/Community-Report.docx",
+      "bytes": 693682,
+      "sha256": "3565d659e8a1d9e0e54052bdc011b486506e4ab5e02487250516d2ddfa516feb"
+    },
+    {
+      "path": "samples/Email-Signature.html",
+      "bytes": 2120,
+      "sha256": "8b0576fc993c717790dfddd709b8e2bf90313389d0ddc9432b332428adfc05ee"
+    },
+    {
+      "path": "samples/Event-Poster.pptx",
+      "bytes": 677408,
+      "sha256": "2f12d8b547a9b7219a7c427d379c7e6a3e5d573f1ee0310f37b37be02b9064ad"
+    },
+    {
+      "path": "samples/Letterhead.docx",
+      "bytes": 691747,
+      "sha256": "1ae707d267387b24ad501f140425b64a067a61491034fc2b92f163f2c25ce84c"
+    },
+    {
+      "path": "samples/Logo-Refinement-Concept.png",
+      "bytes": 806615,
+      "sha256": "c6ce17d320e6030cd0ea32a8b7ff27f390cd34306e983cdcda33acdd43d6ae78"
+    },
+    {
+      "path": "samples/Participation-Certificate.docx",
+      "bytes": 690927,
+      "sha256": "f940e8aeaee0ba15d27b7a041b8b9437e628e7446c79035b6ea169127315c3ad"
+    },
+    {
+      "path": "samples/Presentation.pptx",
+      "bytes": 1412849,
+      "sha256": "473b6cab51caf1f25bcbb849e06f07e484b1faf27171259fd3bbecc05d08157c"
+    },
+    {
+      "path": "samples/README.txt",
+      "bytes": 2711,
+      "sha256": "e1f1b626daab443992430f65bb08f6648a3f66f2afd5624f53e20718683a1f77"
+    },
+    {
+      "path": "samples/Social-Landscape.pptx",
+      "bytes": 681330,
+      "sha256": "81334ef87ad5a8e3b524c318296687e74a3001a5bead154b918a00a83fa67ecc"
+    },
+    {
+      "path": "samples/Social-Portrait.pptx",
+      "bytes": 721426,
+      "sha256": "5aeac1bfc8f21a12b2d095bbd75d7a0e3e3d97413104c5eac1d25b1049244aa3"
+    },
+    {
+      "path": "samples/Social-Square.pptx",
+      "bytes": 681935,
+      "sha256": "46be83ac4002caec798c77d4c6fad19a772cd495f466ab7e35c1a56081474c6a"
+    },
+    {
+      "path": "samples/assets/Community-Achievement.jpg",
+      "bytes": 46467,
+      "sha256": "ea0f85cb32282d9e0c479b1462dd0fd38fc8c1ee9657c2b34c879e9fa4d977c5"
+    },
+    {
+      "path": "samples/assets/Photo-Sources.json",
+      "bytes": 1240,
+      "sha256": "90222f17ce5c77eaea00b17de26c2bc435bced76c3c83f19b5afec62e7e67e6f"
+    },
+    {
+      "path": "samples/assets/Polish-Abroad-Existing-Logo.png",
+      "bytes": 658939,
+      "sha256": "b23a0738afdfb7ea0c5f680517b021f34fdd21e4f582e701db52d86081daa7cf"
+    },
+    {
+      "path": "samples/assets/School-Creative-Work.jpg",
+      "bytes": 38621,
+      "sha256": "1cb67f7a76b8ce25702bf6a1aa40ead7fee64bd7805abf17fdf73dc2303591d9"
+    },
+    {
+      "path": "screenshots/Home-English-Desktop.jpg",
+      "bytes": 104017,
+      "sha256": "9315f6278a248d785211f0838d11fd99649bd6ab852911705df30e933060e89d"
+    },
+    {
+      "path": "screenshots/Home-English-Mobile.jpg",
+      "bytes": 89442,
+      "sha256": "ebafc9869638cd8c91bf87bcc4d08cb922aa7a44a03117fca20f4b4d9093c13e"
+    },
+    {
+      "path": "screenshots/Home-Polish-Desktop.jpg",
+      "bytes": 114363,
+      "sha256": "11ba9b130b199a739ae429d3c2d31faf8b23eec9ab7b53712592d12147025379"
+    },
+    {
+      "path": "screenshots/Navigation-English-Desktop.jpg",
+      "bytes": 101447,
+      "sha256": "0631029f4b92a66095f5b5dbc5c98b0268422ec7ad444e33a1d1471d764b73ca"
+    },
+    {
+      "path": "screenshots/School-Polish-Desktop.jpg",
+      "bytes": 104496,
+      "sha256": "78828cfd7260584c0db092f450776c20ead61a288ecf96880944518a86e3cfc7"
+    },
+    {
+      "path": "screenshots/WordPress-Administrator.jpg",
+      "bytes": 110558,
+      "sha256": "7e548ff231ada933bfc5e5969d3e50322f08994cdd6904bafce007a30fdc8d15"
+    },
+    {
+      "path": "screenshots/WordPress-Block-Editor.jpg",
+      "bytes": 120263,
+      "sha256": "acad26d531f5ced1f372bbc62a17d5e8761e16e2340e47c7c3f466bb8de8cf33"
+    },
+    {
+      "path": "screenshots/WordPress-Editor-Published.jpg",
+      "bytes": 96599,
+      "sha256": "f8f01a3a59b342b10662d66d70817cd3d0a169fc951bdcd0bc76f2f007c940f2"
+    },
+    {
+      "path": "screenshots/WordPress-Editor.jpg",
+      "bytes": 96602,
+      "sha256": "ce4544827f15fab2ba3067d57c348259363abbf6b5c0a26e23b9d48c4a10528a"
+    },
+    {
+      "path": "screenshots/WordPress-Site-Editor.jpg",
+      "bytes": 88414,
+      "sha256": "cfdd58ec988656dcb2d35656d697c02246d993ffa2cfa3877d9b14ccc47cc686"
+    },
+    {
+      "path": "scripts/restore-submission-pack.py",
+      "bytes": 2348,
+      "sha256": "d56486420be297438d8b04750257c87849db05a9384ce1700c39722968f7f7a5"
+    },
+    {
+      "path": "verification/documents/Event-Poster.validation.json",
+      "bytes": 4721,
+      "sha256": "902e98779b02364245562bb1f1b7eb458167c34751929068b074bc40130cc344"
+    },
+    {
+      "path": "verification/documents/Presentation.validation.json",
+      "bytes": 5002,
+      "sha256": "6799e218759089d000d8ba9430160e8db54ddb36556950d399fa1ea0dd338dde"
+    },
+    {
+      "path": "verification/documents/Social-Landscape.validation.json",
+      "bytes": 4732,
+      "sha256": "9f08a85fbd8d9f9a39d1d8c95d382f2f88369718499cbe89ee5159d01c7ef4c8"
+    },
+    {
+      "path": "verification/documents/Social-Portrait.validation.json",
+      "bytes": 4633,
+      "sha256": "280c2d535b8b920c0575ab2eb2bad4f0777994520f7385633164eb84a097f6a8"
+    },
+    {
+      "path": "verification/documents/Social-Square.validation.json",
+      "bytes": 4733,
+      "sha256": "38ffa9a15467d12bfc5ffe015d307e82e707b4a22f23f523ec89bcb714d94423"
+    },
+    {
+      "path": "verification/documents/final-pdf-review.json",
+      "bytes": 1391,
+      "sha256": "e788bc5206352dc300389e188b7744eae85fde8cc0ac38b57ed6e6be03e84fb9"
+    },
+    {
+      "path": "verification/documents/layout-records.json",
+      "bytes": 22355,
+      "sha256": "10b65628502611c0fa394457ab1dc8045824c16d4517e40e1fd6890aa28bd0d9"
+    },
+    {
+      "path": "verification/documents/library-byte-verification.json",
+      "bytes": 715,
+      "sha256": "00b8baf404a9c901080e5b9122ab54ce8dd65ae7f658b33be8c3ce228fd5a8e0"
+    },
+    {
+      "path": "verification/final-browser-visual-receipt.json",
+      "bytes": 2444,
+      "sha256": "0bd249e6b0c0531a49efcc21358aab292101fa1214a9894e50219421ba09f716"
+    },
+    {
+      "path": "verification/independent-ui-source-review.md",
+      "bytes": 8211,
+      "sha256": "7bcc5284a282fdf17f781c4f965602eba4388ddb936efbb933c8abcb7c35323f"
+    },
+    {
+      "path": "verification/native-final-wordpress-receipt.json",
+      "bytes": 9162,
+      "sha256": "07baa08434dfd4a8e239d054b84f259a75d2c4938b8522ead2fc37b3bca4023a"
+    },
+    {
+      "path": "verification/native-photo-wordpress-receipt.json",
+      "bytes": 8623,
+      "sha256": "857e54fadabe803ede3dbb557034012ab68412b210998f8b9c7257498149828d"
+    },
+    {
+      "path": "verification/native-shell-wordpress-receipt.json",
+      "bytes": 13223,
+      "sha256": "daec3597ac97e814d2f1508379b22ea6f330441231cee6d1f13324904071a01a"
+    },
+    {
+      "path": "verification/proposal-final-qa.json",
+      "bytes": 1646,
+      "sha256": "bf37435e075779318c3903158c275221d56dc248754aa8ade2f1884663ab6b55"
+    },
+    {
+      "path": "verification/static-final-link-receipt.json",
+      "bytes": 64,
+      "sha256": "70c4a83ddccfce6fada647952ba7761e89efa7be2adb6ab2bb3ede13b09e922d"
+    },
+    {
+      "path": "wordpress/build-demo.py",
+      "bytes": 6078,
+      "sha256": "3b5a6e4a708dfd444e4c1abc6ba58c6a9dc3c309d1af55e961f63461125847e6"
+    },
+    {
+      "path": "wordpress/polish-abroad-content/LICENSE.txt",
+      "bytes": 17984,
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
+    },
+    {
+      "path": "wordpress/polish-abroad-content/editor.js",
+      "bytes": 3143,
+      "sha256": "1a67cc28a9788afb648512353302a799566bd4f759bf0c1e19ee2f24dd483439"
+    },
+    {
+      "path": "wordpress/polish-abroad-content/polish-abroad-content.php",
+      "bytes": 12196,
+      "sha256": "e8d4f611d49a20bde0284cfab4639cae9a756d0c64d6f2f1b8a552896ffbf70c"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/LICENSE.txt",
+      "bytes": 17984,
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/assets/community-achievement.jpg",
+      "bytes": 46467,
+      "sha256": "ea0f85cb32282d9e0c479b1462dd0fd38fc8c1ee9657c2b34c879e9fa4d977c5"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/assets/content-refinement.css",
+      "bytes": 4377,
+      "sha256": "2f25458fb03d9bf86bfb6bf29f861fb4f83df4981b812f5b8f3865474aa927fb"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/assets/demo-forms.js",
+      "bytes": 702,
+      "sha256": "8195ff833f83c5f600eede81885df58603398f6221ee74cdc390d59cddb0c489"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/assets/editor.css",
+      "bytes": 604,
+      "sha256": "3283f124a4b77d351afac099d7c661597aeeef7a3667638c255da70f38696f60"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/assets/home-refinement.css",
+      "bytes": 6157,
+      "sha256": "35dc9041f04ceeccf819eecdc33bc59705a66d2189f93e04101e94a2f2ba8ce3"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/assets/photo-provenance.json",
+      "bytes": 1816,
+      "sha256": "a05bcb507bcbdbf16e7b92f0acb494c10b9fbc55d15fca86afa5ebcb252f56c1"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/assets/polish-abroad-logo.png",
+      "bytes": 658939,
+      "sha256": "b23a0738afdfb7ea0c5f680517b021f34fdd21e4f582e701db52d86081daa7cf"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/assets/preset-shell.css",
+      "bytes": 9826,
+      "sha256": "fea9114e58876e3f7dd52270369fa7c677b0ed8b39dd14c7f6e863e50b483199"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/assets/school-creative-work.jpg",
+      "bytes": 38621,
+      "sha256": "1cb67f7a76b8ce25702bf6a1aa40ead7fee64bd7805abf17fdf73dc2303591d9"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/assets/site-content.json",
+      "bytes": 72993,
+      "sha256": "50b47de5ff83603995322a792fff81d724e96b8126cde1eb5db4725b133a28f2"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/assets/site-navigation.json",
+      "bytes": 4864,
+      "sha256": "fcf6d9393c6267c93ccaccd4c40f9bb22b53305c7add9394cded6d8ab566c50c"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/assets/site.css",
+      "bytes": 12420,
+      "sha256": "70e151fae5db4224ff22bd6abbaf91ca1101cccfdc348fc404c496c81caca825"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/assets/site.js",
+      "bytes": 736,
+      "sha256": "e5394c127820359e4e9c6398e19ff9deeb2361527a4411da7ee5b16ecee49e0f"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/functions.php",
+      "bytes": 6033,
+      "sha256": "a570323476ebbf116a66875a96a5604de6783f477ad54a0cb5d083f4aefc127b"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/inc/seed-shell.php",
+      "bytes": 5893,
+      "sha256": "7941d6c1d6e63356ef92e455f14b8528b012d77f1db7e64f8048fc3919941724"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/inc/shared-shell.php",
+      "bytes": 7330,
+      "sha256": "60967436bd1d504cc51b1310e8300d7b677e74b86bd3f784c43b6d12ce365c90"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/parts/footer-en.html",
+      "bytes": 3569,
+      "sha256": "ed5b92d24469e330f723e68ffcdc30e8ece68e3e0ea415b32f26ed46bb837ad6"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/parts/footer-pl.html",
+      "bytes": 3684,
+      "sha256": "8a990a6f6b0f6ce0fc0b303ab0a603e57844878909ddd3f6f4918636436fdc62"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/parts/header-en.html",
+      "bytes": 2217,
+      "sha256": "694a12b249c04119cb1cf2562eea9ec5c533255230942171ee36f891a0daa4e5"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/parts/header-pl.html",
+      "bytes": 2374,
+      "sha256": "eb0d344cc98c48dee8a9ccef0eba0abade3b8b173b060a4f249075f9df1e1d40"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/parts/review-band-en.html",
+      "bytes": 513,
+      "sha256": "5e15093b90e8fa8da39a696668a843b2744ea92954752fa5c69d33035dbbdfaf"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/parts/review-band-pl.html",
+      "bytes": 522,
+      "sha256": "38332f74a123be443fb4bd211c9baec1cf9ee5160464182d1ab798443c147c55"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/style.css",
+      "bytes": 1925,
+      "sha256": "08be2c908ab451921428cbddef29970cb516cd87dc07f42041bf8cff754f9a49"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/templates/404.html",
+      "bytes": 940,
+      "sha256": "f316f86af28800933b13217dd71071cc2dff0340b0920c637839dff12e530b90"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/templates/front-page.html",
+      "bytes": 688,
+      "sha256": "7952e0dc938cf5487ade5c597b5ecdfe017b5f821ce8072db80a0b6103a5ef4a"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/templates/index.html",
+      "bytes": 688,
+      "sha256": "7952e0dc938cf5487ade5c597b5ecdfe017b5f821ce8072db80a0b6103a5ef4a"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/templates/page.html",
+      "bytes": 688,
+      "sha256": "7952e0dc938cf5487ade5c597b5ecdfe017b5f821ce8072db80a0b6103a5ef4a"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/templates/single-pa_event.html",
+      "bytes": 688,
+      "sha256": "7952e0dc938cf5487ade5c597b5ecdfe017b5f821ce8072db80a0b6103a5ef4a"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/templates/single.html",
+      "bytes": 688,
+      "sha256": "7952e0dc938cf5487ade5c597b5ecdfe017b5f821ce8072db80a0b6103a5ef4a"
+    },
+    {
+      "path": "wordpress/polish-abroad-demo/theme.json",
+      "bytes": 2309,
+      "sha256": "fe81e1b635e2e7628a6c0a1d89622cd5966cd5a9243068e1a9c5e4e3ce909e88"
+    },
+    {
+      "path": "wordpress/preview-export.json",
+      "bytes": 1234245,
+      "sha256": "14f9e4dbda00eadf579db8bcd0752831c20fedfdb5f0575193a23f960084fff6"
+    },
+    {
+      "path": "wordpress/seed-demo.php",
+      "bytes": 4442,
+      "sha256": "2318e65cf95a368b2ec93ba4ac166e23b92a9007d65c0678053df395192949dc"
+    },
+    {
+      "path": "wordpress/setup-demo.php",
+      "bytes": 4444,
+      "sha256": "4b240466c0791ec926b3e90a83be53b93c97f57354f7edd370bb0fb28e474a95"
+    },
+    {
+      "path": "wordpress/vendor/elcomware-base-0.5.0.zip",
+      "bytes": 280722,
+      "sha256": "1690fa52a110cfb84d96c03fe555c926dca155385646cce247f35df3acdd8479"
+    },
+    {
+      "path": "wordpress/vendor/elcomware-site-features-0.5.0.zip",
+      "bytes": 290956,
+      "sha256": "4c3aac8469dc4d530b7e5b4a7be4ed3d8d2e7e88a9c4271a5a1e422826fdf368"
+    }
+  ],
+  "restorable_files": [
+    {
+      "path": "deliverables/Polish-Abroad-Client-Submission-Pack.zip",
+      "bytes": 13335834,
+      "sha256": "0bee56b505e65b604cd6d8002c7ad1982efa17eee32a4d1c0d0c96da42bc8def",
+      "lossless_source": "deliverables/Polish-Abroad-Client-Submission-Pack.zip.xz",
+      "restore_command": "python scripts/restore-submission-pack.py"
+    }
+  ]
+}

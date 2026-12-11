@@ -1,0 +1,71 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Polish Abroad — native WordPress demonstration",
+    "author": "elcomware",
+    "description": "A bilingual proposal sample with separate native administrator/editor accounts. No actual charity forms, email delivery or production data."
+  },
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "7.2"
+  },
+  "landingPage": "/wp-login.php",
+  "login": false,
+  "constants": {
+    "PA_DEMO_SANDBOX": true,
+    "WP_ENVIRONMENT_TYPE": "local",
+    "DISALLOW_FILE_EDIT": true,
+    "AUTOMATIC_UPDATER_DISABLED": true,
+    "DISABLE_WP_CRON": true
+  },
+  "steps": [
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "bundled",
+        "path": "/elcomware-base-0.5.0.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "bundled",
+        "path": "/elcomware-site-features-0.5.0.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "bundled",
+        "path": "/polish-abroad-content.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\n/** Polish Abroad disposable demonstration only. Replace credential placeholders before use. */\nrequire_once '/wordpress/wp-load.php';\n\nif (!defined('PA_DEMO_SANDBOX') || PA_DEMO_SANDBOX !== true) {\n    throw new RuntimeException('This setup is only for a marked disposable Polish Abroad demo.');\n}\n\nfunction pa_demo_expect($result, string $what) {\n    if (is_wp_error($result)) {\n        throw new RuntimeException($what.': '.$result->get_error_message());\n    }\n    if ($result === false || $result === null) {\n        throw new RuntimeException($what.' was not confirmed.');\n    }\n    return $result;\n}\n\n$admin_login = 'pa_admin';\n$admin_password = 'Demo-PA-Admin-2026!';\n$editor_login = 'pa_editor';\n$editor_password = 'Demo-PA-Editor-2026!';\nforeach ([$admin_login, $admin_password, $editor_login, $editor_password] as $value) {\n    if (str_starts_with($value, '__')) {\n        throw new RuntimeException('Replace the demo-account placeholders before running this setup.');\n    }\n}\n\n$admin = get_user_by('login', $admin_login);\n$admin_id = pa_demo_expect(wp_insert_user([\n    'ID' => $admin ? $admin->ID : 0,\n    'user_login' => $admin_login,\n    'user_pass' => $admin_password,\n    'user_email' => 'administrator@example.invalid',\n    'display_name' => 'Demonstration Administrator',\n    'role' => 'administrator',\n]), 'Create demonstration administrator');\n$editor = get_user_by('login', $editor_login);\n$editor_id = pa_demo_expect(wp_insert_user([\n    'ID' => $editor ? $editor->ID : 0,\n    'user_login' => $editor_login,\n    'user_pass' => $editor_password,\n    'user_email' => 'editor@example.invalid',\n    'display_name' => 'Demonstration Editor',\n    'role' => 'editor',\n]), 'Create demonstration editor');\n\n// The standard Playground admin is separate from the named demonstration account.\n// Replace its default password in this isolated installation without deleting a user.\n$stock_admin = get_user_by('login', 'admin');\nif ($stock_admin && (int)$stock_admin->ID !== (int)$admin_id) {\n    wp_set_password(wp_generate_password(40, true, true), $stock_admin->ID);\n}\n\nwp_set_current_user($admin_id);\nupdate_option('blogname', 'Polish Abroad');\nupdate_option('blogdescription', 'Independent website proposal demonstration');\nupdate_option('blog_public', '0');\nupdate_option('timezone_string', 'Europe/London');\nupdate_option('date_format', 'j F Y');\nupdate_option('time_format', 'H:i');\nupdate_option('start_of_week', 1);\nupdate_option('permalink_structure', '/%postname%/');\n\npa_demo_expect(ecs_features_set_modules(['localization', 'icons', 'navigation']), 'Enable selected client runtime modules');\nif (!isset(ecs_locale_registry()['pl'])) {\n    pa_demo_expect(ecs_locale_registry_register('pl', [\n        'label' => 'Polski',\n        'locale' => 'pl-PL',\n        'wp_locale' => 'pl_PL',\n        'direction' => 'ltr',\n    ]), 'Register Polish');\n}\n\n$regional = [\n    'timezone' => 'Europe/London',\n    'country' => 'GB',\n    'currency' => 'GBP',\n    'calendar' => 'gregory',\n    'first_day' => 1,\n    'units' => 'uk',\n    'numbering' => 'latn',\n];\npa_demo_expect(ecs_localization_set_profile_config([\n    'default' => 'en',\n    'profiles' => [\n        'en' => ['locale'=>'en-GB', 'wp_locale'=>'en_GB', 'direction'=>'ltr', 'regional'=>$regional],\n        'pl' => ['locale'=>'pl-PL', 'wp_locale'=>'pl_PL', 'direction'=>'ltr', 'regional'=>$regional],\n    ],\n    'missing' => 'unavailable',\n]), 'Configure English and Polish');\n\n$icons = pa_demo_expect(ecs_icons_settings_snapshot(), 'Read icon configuration');\npa_demo_expect(ecs_icons_settings_save([\n    'pack' => 'ngo-civil-society',\n    'overrides' => [],\n], $icons['signature']), 'Select NGO icon pack');\n\n// Content is intentionally supplied separately by the new Polish Abroad theme/seed.\n// Assign each English page with ecs_localization_assign($english_id, 'en'), then\n// link its Polish peer with ecs_localization_assign($polish_id, 'pl', $english_id).\n// Only insert approved demonstration copy; this does not generate translations.\nflush_rewrite_rules(false);\nwp_set_current_user(0);\necho wp_json_encode([\n    'demo' => true,\n    'modules' => ecs_features_modules(),\n    'languages' => array_keys(ecs_localization_config()['profiles']),\n    'default_language' => ecs_localization_config()['default'],\n    'administrator_id' => (int)$admin_id,\n    'editor_id' => (int)$editor_id,\n    'studio_installed' => is_dir(WP_PLUGIN_DIR.'/elcomware-studio'),\n]);\n\n"
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "bundled",
+        "path": "/polish-abroad-demo.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\n/** Seed only the marked disposable proposal site; content stays in native WordPress. */\nrequire_once '/wordpress/wp-load.php';\nif (!defined('PA_DEMO_SANDBOX')||PA_DEMO_SANDBOX!==true) { throw new RuntimeException('Disposable demo marker required.'); }\n$admin=get_user_by('login','pa_admin');\nif (!$admin||!in_array('administrator',$admin->roles,true)) { throw new RuntimeException('Named demo administrator missing.'); }\nwp_set_current_user($admin->ID);\n$data=json_decode((string)file_get_contents(get_stylesheet_directory().'/assets/site-content.json'),true);\nif (!is_array($data)||count($data['pages']??[])!==24) { throw new RuntimeException('Reviewed bilingual content catalogue is missing.'); }\n$ids=[];$source_paths=[];\nforeach ($data['pages'] as $row) {\n    $language=$row['lang'];$key=$row['key'];$type=$row['type'];\n    if (!in_array($language,['en','pl'],true)||!in_array($type,['page','post','pa_event'],true)) { throw new RuntimeException('Invalid demo record type or language.'); }\n    $slug=$key==='home'?($language==='en'?'home':'strona-glowna'):$row['slug'];\n    $content=$row['content'];\n    // Treat the original geometric inline SVG as an explicit native Custom HTML\n    // block. Its neighbours remain ordinary editable heading/paragraph blocks.\n    $content=preg_replace('/(<span class=\"card-icon\"[^>]*>.*?<\\/span>)/s','<!-- wp:html -->$1<!-- /wp:html -->',$content)??$content;\n    if ($type!=='page') {\n        $content=preg_replace('/<!-- wp:heading\\b[^>]*--><h1\\b[^>]*>.*?<\\/h1><!-- \\/wp:heading -->/s','<!-- wp:post-title {\"level\":1} /-->',$content,1)??$content;\n    }\n    if ($type==='pa_event') {\n        $content=preg_replace('/<!-- wp:paragraph\\b[^>]*--><p><strong>(?:Date|Data):<\\/strong>.*?<\\/p><!-- \\/wp:paragraph -->/s','<!-- wp:polish-abroad/event-details /-->',$content,1)??$content;\n        $content=preg_replace('/<!-- wp:paragraph\\b[^>]*--><p><strong>(?:Venue|Miejsce):<\\/strong>.*?<\\/p><!-- \\/wp:paragraph -->/s','',$content,1)??$content;\n    }\n    preg_match('/<p class=\"lead\">(.*?)<\\/p>/s',$content,$lead);\n    $excerpt=wp_strip_all_tags($lead[1]??'');\n    $post_id=wp_insert_post(wp_slash([\n        'post_type'=>$type,'post_status'=>'publish','post_title'=>$row['title'],\n        'post_name'=>$slug,'post_content'=>$content,'post_excerpt'=>$excerpt,\n        'post_author'=>$admin->ID,'comment_status'=>'closed','ping_status'=>'closed',\n        'meta_input'=>['_pa_demo_key'=>$key,'_pa_demo_language'=>$language,'_pa_demo_source_path'=>$row['path']],\n    ]),true);\n    if (is_wp_error($post_id)) { throw new RuntimeException($post_id->get_error_message()); }\n    $ids[$language][$key]=(int)$post_id;$source_paths[$row['path']]=(int)$post_id;\n    $assignment=ecs_localization_assign($post_id,$language,$language==='pl'?($ids['en'][$key]??null):null);\n    if (is_wp_error($assignment)) { throw new RuntimeException($assignment->get_error_message()); }\n    if ($type==='pa_event') {\n        update_post_meta($post_id,'_pa_event_start_utc',0);\n        update_post_meta($post_id,'_pa_event_end_utc',0);\n        update_post_meta($post_id,'_pa_event_venue',$language==='pl'?'Do potwierdzenia':'To be confirmed');\n    }\n}\nupdate_option('show_on_front','page');\nupdate_option('page_on_front',$ids['en']['home']);\nupdate_option('page_for_posts',0);\nupdate_option('wp_page_for_privacy_policy',$ids['en']['privacy']);\nupdate_option('pa_demo_route_map',$source_paths,false);\nupdate_option('pa_demo_ids',$ids,false);\nforeach ($ids as $language=>$records) {\n    foreach ($records as $id) {\n        $post=get_post($id);\n        $changed=pa_demo_rewrite_markup($post->post_content);\n        $result=wp_update_post(wp_slash(['ID'=>$id,'post_content'=>$changed]),true);\n        if (is_wp_error($result)) { throw new RuntimeException($result->get_error_message()); }\n    }\n}\n// Remove only WordPress's untouched stock records from this fresh demo.\nforeach (get_posts([\n    'post_type'=>['post','page'],'post_status'=>'any','numberposts'=>-1,\n    'meta_query'=>[['key'=>'_pa_demo_key','compare'=>'NOT EXISTS']],\n]) as $post) {\n    if (in_array($post->ID,$source_paths,true)) { continue; }\n    if (in_array($post->post_title,['Hello world!','Sample Page','Privacy Policy'],true)) { wp_delete_post($post->ID,true); }\n}\nupdate_option('default_comment_status','closed');\nrequire_once get_stylesheet_directory().'/inc/seed-shell.php';\npa_demo_seed_shared_parts($ids);\nflush_rewrite_rules(false);\nwp_set_current_user(0);\n\n"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "1240px",
+      "wideSize": "1320px"
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "fontFamily": "Arial, Helvetica, sans-serif",
+          "slug": "sans",
+          "name": "Sans"
+        },
+        {
+          "fontFamily": "Georgia, 'Times New Roman', serif",
+          "slug": "editorial",
+          "name": "Editorial"
+        }
+      ]
+    },
+    "color": {
+      "palette": [
+        {
+          "slug": "ink",
+          "color": "#18323b",
+          "name": "Ink"
+        },
+        {
+          "slug": "red",
+          "color": "#a82036",
+          "name": "Polish red"
+        },
+        {
+          "slug": "soft",
+          "color": "#f1f6f7",
+          "name": "Soft blue"
+        },
+        {
+          "slug": "white",
+          "color": "#ffffff",
+          "name": "White"
+        }
+      ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "#ffffff",
+      "text": "#18323b"
+    },
+    "spacing": {
+      "blockGap": "0",
+      "padding": {
+        "top": "0",
+        "bottom": "0",
+        "left": "0",
+        "right": "0"
+      }
+    },
+    "typography": {
+      "fontFamily": "Arial, Helvetica, sans-serif",
+      "fontSize": "16px",
+      "lineHeight": "1.65"
+    },
+    "elements": {
+      "heading": {
+        "typography": {
+          "fontFamily": "Georgia, 'Times New Roman', serif",
+          "fontWeight": "400"
+        }
+      },
+      "link": {
+        "color": {
+          "text": "#18323b"
+        }
+      }
+    }
+  },
+  "templateParts": [
+    {
+      "name": "review-band-en",
+      "title": "Proposal notice — English",
+      "area": "uncategorized"
+    },
+    {
+      "name": "header-en",
+      "title": "Header — English",
+      "area": "header"
+    },
+    {
+      "name": "footer-en",
+      "title": "Footer — English",
+      "area": "footer"
+    },
+    {
+      "name": "review-band-pl",
+      "title": "Proposal notice — Polski",
+      "area": "uncategorized"
+    },
+    {
+      "name": "header-pl",
+      "title": "Header — Polski",
+      "area": "header"
+    },
+    {
+      "name": "footer-pl",
+      "title": "Footer — Polski",
+      "area": "footer"
+    }
+  ]
+}

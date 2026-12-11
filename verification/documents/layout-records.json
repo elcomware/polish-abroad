@@ -1,0 +1,920 @@
+[
+  {
+    "page": 1,
+    "type": "text",
+    "x": 36,
+    "y": 43,
+    "w": 769.8897637795277,
+    "h": 29,
+    "text": "A familiar identity, thoughtfully refreshed."
+  },
+  {
+    "page": 1,
+    "type": "text",
+    "x": 36,
+    "y": 79,
+    "w": 769.8897637795277,
+    "h": 14.2,
+    "text": "Website and communication concepts for Stronger for Tomorrow. Prepared for review, not yet adopted."
+  },
+  {
+    "page": 1,
+    "type": "text",
+    "x": 52,
+    "y": 123,
+    "w": 737.8897637795277,
+    "h": 20,
+    "text": "A calm, readable visual system for community life."
+  },
+  {
+    "page": 1,
+    "type": "text",
+    "x": 52,
+    "y": 147,
+    "w": 737.8897637795277,
+    "h": 15,
+    "text": "Retain recognition. Make English and Polish equally usable. Give volunteers layouts they can reuse."
+  },
+  {
+    "page": 1,
+    "type": "image",
+    "path": "/workspace/scratch/5eee400842cb/research/polish-abroad-current-logo.png",
+    "x": 73.98990126234224,
+    "y": 214.0,
+    "w": 296.96507936507936,
+    "h": 132.0
+  },
+  {
+    "page": 1,
+    "type": "text",
+    "x": 36,
+    "y": 399,
+    "w": 372.94488188976385,
+    "h": 31.0,
+    "text": "The current logo is used throughout the website and editable sample templates."
+  },
+  {
+    "page": 1,
+    "type": "image",
+    "path": "/workspace/scratch/5eee400842cb/generated_images/exec-e48f61f0-2662-42de-a29a-9f0b13fa4c53.png",
+    "x": 470.9173228346458,
+    "y": 214.0,
+    "w": 297.0,
+    "h": 132.0
+  },
+  {
+    "page": 1,
+    "type": "text",
+    "x": 432.94488188976385,
+    "y": 399,
+    "w": 372.94488188976385,
+    "h": 31.0,
+    "text": "An AI-generated raster refinement for discussion. Vector finishing, small-size checks and approval remain pending."
+  },
+  {
+    "page": 1,
+    "type": "text",
+    "x": 73,
+    "y": 473,
+    "w": 110,
+    "h": 14,
+    "text": "Ink"
+  },
+  {
+    "page": 1,
+    "type": "text",
+    "x": 223,
+    "y": 473,
+    "w": 110,
+    "h": 14,
+    "text": "Community red"
+  },
+  {
+    "page": 1,
+    "type": "text",
+    "x": 373,
+    "y": 473,
+    "w": 110,
+    "h": 14,
+    "text": "Warm white"
+  },
+  {
+    "page": 1,
+    "type": "text",
+    "x": 36,
+    "y": 510,
+    "w": 769.8897637795277,
+    "h": 14,
+    "text": "Proposed website palette. Original logo colours remain intact."
+  },
+  {
+    "page": 1,
+    "type": "text",
+    "x": 36,
+    "y": 534,
+    "w": 769.8897637795277,
+    "h": 12.3,
+    "text": "Review: <link href='https://polish-abroad-elcomware-concept.sumelong.chatgpt.site/review/'>https://polish-abroad-elcomware-concept.sumelong.chatgpt.site/review/</link>"
+  },
+  {
+    "page": 2,
+    "type": "text",
+    "x": 36,
+    "y": 43,
+    "w": 769.8897637795277,
+    "h": 29,
+    "text": "A clear welcome, with practical next steps."
+  },
+  {
+    "page": 2,
+    "type": "text",
+    "x": 36,
+    "y": 79,
+    "w": 769.8897637795277,
+    "h": 14.2,
+    "text": "Actual browser capture of the proposed English homepage."
+  },
+  {
+    "page": 2,
+    "type": "image",
+    "path": "/workspace/shared/polish-abroad-screenshots/Home-English-Desktop.jpg",
+    "x": 131.98375877961263,
+    "y": 108.0,
+    "w": 577.9222462203024,
+    "h": 397.0
+  },
+  {
+    "page": 2,
+    "type": "text",
+    "x": 36,
+    "y": 520,
+    "w": 769.8897637795277,
+    "h": 28.4,
+    "text": "Retained identity and direct routes to community activities and Saturday School. Photos are from <link href='https://www.facebook.com/polishabroadNI/'>Polish Abroad's public Facebook page</link> for proposal review; original files and publication/consent approval are required for production."
+  },
+  {
+    "page": 3,
+    "type": "text",
+    "x": 36,
+    "y": 43,
+    "w": 769.8897637795277,
+    "h": 29,
+    "text": "The same experience in Polish."
+  },
+  {
+    "page": 3,
+    "type": "text",
+    "x": 36,
+    "y": 79,
+    "w": 769.8897637795277,
+    "h": 14.2,
+    "text": "Actual browser capture of the proposed Polish homepage."
+  },
+  {
+    "page": 3,
+    "type": "image",
+    "path": "/workspace/shared/polish-abroad-screenshots/Home-Polish-Desktop.jpg",
+    "x": 131.98375877961263,
+    "y": 108.0,
+    "w": 577.9222462203024,
+    "h": 397.0
+  },
+  {
+    "page": 3,
+    "type": "text",
+    "x": 36,
+    "y": 520,
+    "w": 769.8897637795277,
+    "h": 28.4,
+    "text": "A paired language experience with translated navigation and calls to action. Polish wording is a draft for a fluent reviewer; production language and content acceptance remain part of delivery."
+  },
+  {
+    "page": 4,
+    "type": "text",
+    "x": 36,
+    "y": 43,
+    "w": 769.8897637795277,
+    "h": 29,
+    "text": "Put family information within easy reach."
+  },
+  {
+    "page": 4,
+    "type": "text",
+    "x": 36,
+    "y": 79,
+    "w": 769.8897637795277,
+    "h": 14.2,
+    "text": "Actual browser capture of the proposed Polish Saturday School page."
+  },
+  {
+    "page": 4,
+    "type": "image",
+    "path": "/workspace/shared/polish-abroad-screenshots/School-Polish-Desktop.jpg",
+    "x": 131.98375877961263,
+    "y": 108.0,
+    "w": 577.9222462203024,
+    "h": 397.0
+  },
+  {
+    "page": 4,
+    "type": "text",
+    "x": 36,
+    "y": 520,
+    "w": 769.8897637795277,
+    "h": 28.4,
+    "text": "Alderbridge's family starting-point desk is adapted for new and current families, using the existing information and enquiry routes. Classes, ages, fees and enrolment details require Polish Abroad's approval. The agreed scope remains school information and enquiries."
+  },
+  {
+    "page": 5,
+    "type": "text",
+    "x": 36,
+    "y": 43,
+    "w": 769.8897637795277,
+    "h": 29,
+    "text": "Clear groups, useful routes."
+  },
+  {
+    "page": 5,
+    "type": "text",
+    "x": 36,
+    "y": 79,
+    "w": 769.8897637795277,
+    "h": 14.2,
+    "text": "Actual browser capture of the English navigation, with an expanded menu."
+  },
+  {
+    "page": 5,
+    "type": "image",
+    "path": "/workspace/shared/polish-abroad-screenshots/Navigation-English-Desktop.jpg",
+    "x": 131.98375877961263,
+    "y": 108.0,
+    "w": 577.9222462203024,
+    "h": 397.0
+  },
+  {
+    "page": 5,
+    "type": "text",
+    "x": 36,
+    "y": 520,
+    "w": 769.8897637795277,
+    "h": 28.4,
+    "text": "The retained Elcomware navigation block provides editable groups, brief destination descriptions and ordinary links. The approach draws on Harbour, Canopy and Alderbridge, adapted to Polish Abroad's existing pages and bilingual routes."
+  },
+  {
+    "page": 6,
+    "type": "text",
+    "x": 36,
+    "y": 43,
+    "w": 769.8897637795277,
+    "h": 29,
+    "text": "Everyday correspondence, consistently presented."
+  },
+  {
+    "page": 6,
+    "type": "text",
+    "x": 36,
+    "y": 79,
+    "w": 769.8897637795277,
+    "h": 14.2,
+    "text": "Editable source files accompany the review pack. Replace bracketed fields with approved information."
+  },
+  {
+    "page": 6,
+    "type": "image",
+    "path": "/workspace/scratch/5eee400842cb/research/sample-renders/Letterhead/page-1.png",
+    "x": 40.76250000000002,
+    "y": 111.0,
+    "w": 300.47499999999997,
+    "h": 425.0
+  },
+  {
+    "page": 6,
+    "type": "text",
+    "x": 385,
+    "y": 119,
+    "w": 420.8897637795277,
+    "h": 23,
+    "text": "A4 letterhead"
+  },
+  {
+    "page": 6,
+    "type": "text",
+    "x": 385,
+    "y": 154,
+    "w": 420.8897637795277,
+    "h": 36,
+    "text": "Clear sender details, generous writing space and an understated red rule. The body, recipient and address fields remain editable in Word."
+  },
+  {
+    "page": 6,
+    "type": "text",
+    "x": 385,
+    "y": 250,
+    "w": 420.8897637795277,
+    "h": 23,
+    "text": "Email signature"
+  },
+  {
+    "page": 6,
+    "type": "text",
+    "x": 385,
+    "y": 286,
+    "w": 420.8897637795277,
+    "h": 36,
+    "text": "The supplied HTML signature uses live text and clickable contact links, with a restrained layout up to approximately 600 pixels wide."
+  },
+  {
+    "page": 6,
+    "type": "text",
+    "x": 385,
+    "y": 361,
+    "w": 420.8897637795277,
+    "h": 36,
+    "text": "Name, role and full postal address are editable. The logo must be hosted at an approved HTTPS address for installed email use."
+  },
+  {
+    "page": 6,
+    "type": "text",
+    "x": 385,
+    "y": 474,
+    "w": 420.8897637795277,
+    "h": 30,
+    "text": "Letterhead + HTML email signature. Review the installed signature in Outlook and Gmail before rollout."
+  },
+  {
+    "page": 7,
+    "type": "text",
+    "x": 36,
+    "y": 43,
+    "w": 769.8897637795277,
+    "h": 29,
+    "text": "Report the work with room for the evidence."
+  },
+  {
+    "page": 7,
+    "type": "text",
+    "x": 36,
+    "y": 79,
+    "w": 769.8897637795277,
+    "h": 14.2,
+    "text": "A report cover and inside-page example. The optional extension sits outside the base website price."
+  },
+  {
+    "page": 7,
+    "type": "image",
+    "path": "/workspace/scratch/5eee400842cb/research/sample-renders/Community-Report/page-1.png",
+    "x": 69.0,
+    "y": 111.94413012729845,
+    "w": 285.0,
+    "h": 403.1117397454031
+  },
+  {
+    "page": 7,
+    "type": "image",
+    "path": "/workspace/scratch/5eee400842cb/research/sample-renders/Community-Report/page-3.png",
+    "x": 487.8897637795277,
+    "y": 111.94413012729845,
+    "w": 285.0,
+    "h": 403.1117397454031
+  },
+  {
+    "page": 7,
+    "type": "text",
+    "x": 69,
+    "y": 525,
+    "w": 285,
+    "h": 14.5,
+    "text": "Cover and publication details"
+  },
+  {
+    "page": 7,
+    "type": "text",
+    "x": 487.8897637795277,
+    "y": 525,
+    "w": 285,
+    "h": 14.5,
+    "text": "Evidence and impact table"
+  },
+  {
+    "page": 8,
+    "type": "text",
+    "x": 36,
+    "y": 43,
+    "w": 769.8897637795277,
+    "h": 29,
+    "text": "Useful materials for community activities."
+  },
+  {
+    "page": 8,
+    "type": "text",
+    "x": 36,
+    "y": 79,
+    "w": 769.8897637795277,
+    "h": 14.2,
+    "text": "The event poster is included in the starter set. The participation certificate is an optional extension sample."
+  },
+  {
+    "page": 8,
+    "type": "image",
+    "path": "/workspace/scratch/5eee400842cb/research/sample-renders/Participation-Certificate/page-1.png",
+    "x": 36.05957634598411,
+    "y": 139.0,
+    "w": 494.8808473080318,
+    "h": 350.0
+  },
+  {
+    "page": 8,
+    "type": "image",
+    "path": "/workspace/scratch/5eee400842cb/research/sample-renders/Event-Poster/slide-1.png",
+    "x": 584.8897637795277,
+    "y": 156.21347607052897,
+    "w": 221.0,
+    "h": 312.57304785894206
+  },
+  {
+    "page": 8,
+    "type": "text",
+    "x": 36,
+    "y": 511,
+    "w": 495,
+    "h": 14.5,
+    "text": "Recognition of participation only. No accredited qualification or official seal is asserted."
+  },
+  {
+    "page": 8,
+    "type": "text",
+    "x": 584.8897637795277,
+    "y": 522,
+    "w": 221,
+    "h": 14.5,
+    "text": "Included: editable event poster"
+  },
+  {
+    "page": 9,
+    "type": "text",
+    "x": 36,
+    "y": 43,
+    "w": 769.8897637795277,
+    "h": 29,
+    "text": "Bring community activity into the story."
+  },
+  {
+    "page": 9,
+    "type": "text",
+    "x": 36,
+    "y": 79,
+    "w": 769.8897637795277,
+    "h": 14.2,
+    "text": "Selected editable PowerPoint examples. The proposal includes a six-layout presentation template."
+  },
+  {
+    "page": 9,
+    "type": "image",
+    "path": "/workspace/scratch/5eee400842cb/research/sample-renders/Presentation/slide-1.png",
+    "x": 35.99999999999997,
+    "y": 145.1092519685039,
+    "w": 372.9448818897639,
+    "h": 209.78149606299218
+  },
+  {
+    "page": 9,
+    "type": "image",
+    "path": "/workspace/scratch/5eee400842cb/research/sample-renders/Presentation/slide-3.png",
+    "x": 432.9448818897638,
+    "y": 145.1092519685039,
+    "w": 372.9448818897639,
+    "h": 209.78149606299218
+  },
+  {
+    "page": 9,
+    "type": "text",
+    "x": 36,
+    "y": 389,
+    "w": 372.94488188976385,
+    "h": 20,
+    "text": "A consistent opening"
+  },
+  {
+    "page": 9,
+    "type": "text",
+    "x": 36,
+    "y": 424,
+    "w": 372.94488188976385,
+    "h": 34,
+    "text": "A recognisable title layout that volunteers can adapt for meetings, community sessions and partner briefings."
+  },
+  {
+    "page": 9,
+    "type": "text",
+    "x": 432.94488188976385,
+    "y": 389,
+    "w": 372.94488188976385,
+    "h": 20,
+    "text": "A place for real community stories"
+  },
+  {
+    "page": 9,
+    "type": "text",
+    "x": 432.94488188976385,
+    "y": 424,
+    "w": 372.94488188976385,
+    "h": 51,
+    "text": "An editable activity layout uses a publicly shared Polish Abroad photograph. Obtain the original file and confirm publication/consent approval before production use."
+  },
+  {
+    "page": 10,
+    "type": "text",
+    "x": 36,
+    "y": 43,
+    "w": 769.8897637795277,
+    "h": 29,
+    "text": "Reusable formats for invitations and updates."
+  },
+  {
+    "page": 10,
+    "type": "text",
+    "x": 36,
+    "y": 79,
+    "w": 769.8897637795277,
+    "h": 14.2,
+    "text": "Editable social artwork with clear space for approved messages and accessible contact details."
+  },
+  {
+    "page": 10,
+    "type": "image",
+    "path": "/workspace/scratch/5eee400842cb/research/sample-renders/Social-Square/slide-1.png",
+    "x": 36.0,
+    "y": 177.01837270341207,
+    "w": 243.9632545931759,
+    "h": 243.9632545931759
+  },
+  {
+    "page": 10,
+    "type": "image",
+    "path": "/workspace/scratch/5eee400842cb/research/sample-renders/Social-Portrait/slide-2.png",
+    "x": 298.96325459317586,
+    "y": 146.5229658792651,
+    "w": 243.9632545931759,
+    "h": 304.9540682414698
+  },
+  {
+    "page": 10,
+    "type": "image",
+    "path": "/workspace/scratch/5eee400842cb/research/sample-renders/Social-Landscape/slide-1.png",
+    "x": 561.9265091863517,
+    "y": 234.95964566929132,
+    "w": 243.96325459317592,
+    "h": 128.08070866141736
+  },
+  {
+    "page": 10,
+    "type": "text",
+    "x": 36,
+    "y": 482,
+    "w": 769.8897637795277,
+    "h": 31.0,
+    "text": "Sample formats for invitations and community updates. The portrait uses pupil-created artwork publicly shared by Polish Abroad; production requires the original image and approval. Confirm fields and both languages before export."
+  },
+  {
+    "page": 10,
+    "type": "text",
+    "x": 36,
+    "y": 526,
+    "w": 769.8897637795277,
+    "h": 14.5,
+    "text": "The contracted starter set includes square, portrait and landscape adaptations."
+  },
+  {
+    "page": 11,
+    "type": "text",
+    "x": 36,
+    "y": 43,
+    "w": 769.8897637795277,
+    "h": 29,
+    "text": "Designed to work on a smaller screen."
+  },
+  {
+    "page": 11,
+    "type": "text",
+    "x": 36,
+    "y": 79,
+    "w": 769.8897637795277,
+    "h": 14.2,
+    "text": "Actual browser capture of the concept at a 390-pixel preview width; not a physical-device test."
+  },
+  {
+    "page": 11,
+    "type": "image",
+    "path": "/workspace/shared/polish-abroad-screenshots/Home-English-Mobile.jpg",
+    "x": 131.8898605222425,
+    "y": 108.0,
+    "w": 578.1100427350427,
+    "h": 397.0
+  },
+  {
+    "page": 11,
+    "type": "text",
+    "x": 36,
+    "y": 520,
+    "w": 769.8897637795277,
+    "h": 28.4,
+    "text": "Review navigation access, readable type, image proportions and touch targets. This preview covers one width; mobile, tablet, keyboard and zoom checks remain part of production acceptance."
+  },
+  {
+    "page": 12,
+    "type": "text",
+    "x": 36,
+    "y": 43,
+    "w": 769.8897637795277,
+    "h": 29,
+    "text": "Familiar editing, with appropriate access."
+  },
+  {
+    "page": 12,
+    "type": "text",
+    "x": 36,
+    "y": 79,
+    "w": 769.8897637795277,
+    "h": 14.2,
+    "text": "Actual browser captures. Demo access is supplied separately; no credentials are printed in this public review PDF."
+  },
+  {
+    "page": 12,
+    "type": "image",
+    "path": "/workspace/shared/polish-abroad-screenshots/WordPress-Administrator.jpg",
+    "x": 36.0,
+    "y": 128.44555779573773,
+    "w": 372.94488188976385,
+    "h": 256.10888440852455
+  },
+  {
+    "page": 12,
+    "type": "image",
+    "path": "/workspace/shared/polish-abroad-screenshots/WordPress-Editor.jpg",
+    "x": 432.94488188976385,
+    "y": 128.44555779573773,
+    "w": 372.94488188976385,
+    "h": 256.10888440852455
+  },
+  {
+    "page": 12,
+    "type": "text",
+    "x": 36,
+    "y": 411,
+    "w": 372.94488188976385,
+    "h": 20,
+    "text": "Administrator"
+  },
+  {
+    "page": 12,
+    "type": "text",
+    "x": 36,
+    "y": 445,
+    "w": 372.94488188976385,
+    "h": 32.8,
+    "text": "Organisation control of settings and users. Production access will be owned by Polish Abroad."
+  },
+  {
+    "page": 12,
+    "type": "text",
+    "x": 432.94488188976385,
+    "y": 411,
+    "w": 372.94488188976385,
+    "h": 20,
+    "text": "Editor"
+  },
+  {
+    "page": 12,
+    "type": "text",
+    "x": 432.94488188976385,
+    "y": 445,
+    "w": 372.94488188976385,
+    "h": 32.8,
+    "text": "A focused route for everyday page, news and event work. The demonstration is separate from live hosting."
+  },
+  {
+    "page": 12,
+    "type": "text",
+    "x": 36,
+    "y": 522,
+    "w": 769.8897637795277,
+    "h": 14.5,
+    "text": "Browser WordPress can reset and is not a persistent shared production server. Demo forms do not send real enquiries."
+  },
+  {
+    "page": 13,
+    "type": "text",
+    "x": 36,
+    "y": 43,
+    "w": 769.8897637795277,
+    "h": 29,
+    "text": "Update the content in native WordPress."
+  },
+  {
+    "page": 13,
+    "type": "text",
+    "x": 36,
+    "y": 79,
+    "w": 769.8897637795277,
+    "h": 14.2,
+    "text": "Actual browser capture of the Home page in the WordPress block editor, using the demonstration Administrator account."
+  },
+  {
+    "page": 13,
+    "type": "image",
+    "path": "/workspace/shared/polish-abroad-screenshots/WordPress-Block-Editor.jpg",
+    "x": 131.8898605222425,
+    "y": 108.0,
+    "w": 578.1100427350427,
+    "h": 397.0
+  },
+  {
+    "page": 13,
+    "type": "text",
+    "x": 36,
+    "y": 520,
+    "w": 769.8897637795277,
+    "h": 28.4,
+    "text": "Groups, headings, images and buttons are editable blocks; three icons use Custom HTML. The editing canvas is not a typography proof of the public page. Changes remain in this isolated browser session."
+  },
+  {
+    "page": 14,
+    "type": "text",
+    "x": 36,
+    "y": 43,
+    "w": 769.8897637795277,
+    "h": 29,
+    "text": "Keep the shared header editable."
+  },
+  {
+    "page": 14,
+    "type": "text",
+    "x": 36,
+    "y": 79,
+    "w": 769.8897637795277,
+    "h": 14.2,
+    "text": "Actual browser capture of the WordPress Site Editor using the demonstration Administrator account."
+  },
+  {
+    "page": 14,
+    "type": "image",
+    "path": "/workspace/shared/polish-abroad-screenshots/WordPress-Site-Editor.jpg",
+    "x": 131.8898605222425,
+    "y": 108.0,
+    "w": 578.1100427350427,
+    "h": 397.0
+  },
+  {
+    "page": 14,
+    "type": "text",
+    "x": 36,
+    "y": 520,
+    "w": 769.8897637795277,
+    "h": 28.4,
+    "text": "An Administrator edits the shared header through native WordPress template parts. Ordinary Editors manage page, news and event content. This isolated browser demonstration is separate from persistent production hosting and the charity's live website."
+  },
+  {
+    "page": 15,
+    "type": "text",
+    "x": 36,
+    "y": 43,
+    "w": 769.8897637795277,
+    "h": 29,
+    "text": "A practical website, with a coordinated starter set."
+  },
+  {
+    "page": 15,
+    "type": "text",
+    "x": 36,
+    "y": 79,
+    "w": 769.8897637795277,
+    "h": 14.2,
+    "text": "Read alongside the technical and financial proposal, which defines the detailed allowances and acceptance process."
+  },
+  {
+    "page": 15,
+    "type": "text",
+    "x": 55,
+    "y": 139,
+    "w": 227,
+    "h": 13,
+    "text": "BASE SUPPLIER FEE"
+  },
+  {
+    "page": 15,
+    "type": "text",
+    "x": 55,
+    "y": 171,
+    "w": 227,
+    "h": 44,
+    "text": "\u00a33,500"
+  },
+  {
+    "page": 15,
+    "type": "text",
+    "x": 55,
+    "y": 232,
+    "w": 227,
+    "h": 51,
+    "text": "Bilingual WordPress website, agreed migration, enquiry forms, testing, training and communication starter set."
+  },
+  {
+    "page": 15,
+    "type": "text",
+    "x": 55,
+    "y": 309,
+    "w": 227,
+    "h": 23.0,
+    "text": "Togo TVA \u00a30: outside scope on the stated UK-use assumption."
+  },
+  {
+    "page": 15,
+    "type": "text",
+    "x": 328,
+    "y": 121,
+    "w": 477.8897637795277,
+    "h": 21,
+    "text": "Included starter materials"
+  },
+  {
+    "page": 15,
+    "type": "text",
+    "x": 328,
+    "y": 154,
+    "w": 477.8897637795277,
+    "h": 34,
+    "text": "Existing-logo cleanup/export by agreement; letterhead; email signature; event poster; three social formats; six-layout presentation; two-page quick style guide."
+  },
+  {
+    "page": 15,
+    "type": "text",
+    "x": 328,
+    "y": 251,
+    "w": 477.8897637795277,
+    "h": 20,
+    "text": "Optional extended kit: \u00a3950"
+  },
+  {
+    "page": 15,
+    "type": "text",
+    "x": 328,
+    "y": 283,
+    "w": 477.8897637795277,
+    "h": 32,
+    "text": "Reports, publication cover, participation certificate, stationery, signage and three merchandise graphics. Additional to the base price; no printing, photography or video."
+  },
+  {
+    "page": 15,
+    "type": "text",
+    "x": 36,
+    "y": 382,
+    "w": 348,
+    "h": 20,
+    "text": "Training and review"
+  },
+  {
+    "page": 15,
+    "type": "text",
+    "x": 36,
+    "y": 414,
+    "w": 348,
+    "h": 48,
+    "text": "Two 90-minute online sessions for up to six volunteers, an English/Polish quick guide and 60 days of defect support. Polish wording requires client review."
+  },
+  {
+    "page": 15,
+    "type": "text",
+    "x": 423,
+    "y": 382,
+    "w": 383,
+    "h": 20,
+    "text": "Separate costs, clearly identified"
+  },
+  {
+    "page": 15,
+    "type": "text",
+    "x": 423,
+    "y": 414,
+    "w": 383,
+    "h": 48,
+    "text": "Hosting/domain: up to \u00a3300 over two years. Local photography: up to \u00a3300. Optional maintenance: \u00a360/month. Vendor allowances require approval; details and tax treatment are in the quotation."
+  },
+  {
+    "page": 15,
+    "type": "text",
+    "x": 36,
+    "y": 493,
+    "w": 769.8897637795277,
+    "h": 28,
+    "text": "UK reverse charge may affect the client\u2019s total cost. See the proposal\u2019s conditional alternative where \u00a33,500 must include irrecoverable UK VAT. These figures are not a guaranteed all-in client total."
+  },
+  {
+    "page": 15,
+    "type": "text",
+    "x": 36,
+    "y": 535,
+    "w": 769.8897637795277,
+    "h": 13,
+    "text": "RFQ source: polishabroad.co.uk/were-looking-for-a-web-designer/"
+  }
+]

@@ -1,0 +1,425 @@
+{
+  "bundle_sha256": "93e1b8885324d2a6e28c07314cad7ed2e8fc794a8fed337090b81b07bc44c0c5",
+  "checks": [
+    {
+      "check": "Public route /en/",
+      "passed": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "check": "Correct HTML language /en/",
+      "passed": true,
+      "detail": "en-GB"
+    },
+    {
+      "check": "Expected native content /en/",
+      "passed": true,
+      "detail": "A place to belong."
+    },
+    {
+      "check": "No PHP fatal /en/",
+      "passed": true
+    },
+    {
+      "check": "No Harbour presentation /en/",
+      "passed": true
+    },
+    {
+      "check": "Public route /pl/",
+      "passed": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "check": "Correct HTML language /pl/",
+      "passed": true,
+      "detail": "pl-PL"
+    },
+    {
+      "check": "Expected native content /pl/",
+      "passed": true,
+      "detail": "Miejsce"
+    },
+    {
+      "check": "No PHP fatal /pl/",
+      "passed": true
+    },
+    {
+      "check": "No Harbour presentation /pl/",
+      "passed": true
+    },
+    {
+      "check": "Public route /en/about/",
+      "passed": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "check": "Correct HTML language /en/about/",
+      "passed": true,
+      "detail": "en-GB"
+    },
+    {
+      "check": "No PHP fatal /en/about/",
+      "passed": true
+    },
+    {
+      "check": "No Harbour presentation /en/about/",
+      "passed": true
+    },
+    {
+      "check": "Public route /pl/o-nas/",
+      "passed": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "check": "Correct HTML language /pl/o-nas/",
+      "passed": true,
+      "detail": "pl-PL"
+    },
+    {
+      "check": "No PHP fatal /pl/o-nas/",
+      "passed": true
+    },
+    {
+      "check": "No Harbour presentation /pl/o-nas/",
+      "passed": true
+    },
+    {
+      "check": "Public route /en/news/",
+      "passed": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "check": "Correct HTML language /en/news/",
+      "passed": true,
+      "detail": "en-GB"
+    },
+    {
+      "check": "Expected native content /en/news/",
+      "passed": true,
+      "detail": "A new chapter online"
+    },
+    {
+      "check": "No PHP fatal /en/news/",
+      "passed": true
+    },
+    {
+      "check": "No Harbour presentation /en/news/",
+      "passed": true
+    },
+    {
+      "check": "Public route /pl/aktualnosci/",
+      "passed": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "check": "Correct HTML language /pl/aktualnosci/",
+      "passed": true,
+      "detail": "pl-PL"
+    },
+    {
+      "check": "Expected native content /pl/aktualnosci/",
+      "passed": true,
+      "detail": "Nowy rozdział"
+    },
+    {
+      "check": "No PHP fatal /pl/aktualnosci/",
+      "passed": true
+    },
+    {
+      "check": "No Harbour presentation /pl/aktualnosci/",
+      "passed": true
+    },
+    {
+      "check": "Public route /en/events/",
+      "passed": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "check": "Correct HTML language /en/events/",
+      "passed": true,
+      "detail": "en-GB"
+    },
+    {
+      "check": "Expected native content /en/events/",
+      "passed": true,
+      "detail": "Community meet-up"
+    },
+    {
+      "check": "No PHP fatal /en/events/",
+      "passed": true
+    },
+    {
+      "check": "No Harbour presentation /en/events/",
+      "passed": true
+    },
+    {
+      "check": "Public route /pl/wydarzenia/",
+      "passed": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "check": "Correct HTML language /pl/wydarzenia/",
+      "passed": true,
+      "detail": "pl-PL"
+    },
+    {
+      "check": "Expected native content /pl/wydarzenia/",
+      "passed": true,
+      "detail": "Spotkanie społeczności"
+    },
+    {
+      "check": "No PHP fatal /pl/wydarzenia/",
+      "passed": true
+    },
+    {
+      "check": "No Harbour presentation /pl/wydarzenia/",
+      "passed": true
+    },
+    {
+      "check": "Public route /en/contact/",
+      "passed": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "check": "Correct HTML language /en/contact/",
+      "passed": true,
+      "detail": "en-GB"
+    },
+    {
+      "check": "Expected native content /en/contact/",
+      "passed": true,
+      "detail": "Demonstration form"
+    },
+    {
+      "check": "No PHP fatal /en/contact/",
+      "passed": true
+    },
+    {
+      "check": "No Harbour presentation /en/contact/",
+      "passed": true
+    },
+    {
+      "check": "Public route /pl/kontakt/",
+      "passed": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "check": "Correct HTML language /pl/kontakt/",
+      "passed": true,
+      "detail": "pl-PL"
+    },
+    {
+      "check": "Expected native content /pl/kontakt/",
+      "passed": true,
+      "detail": "Formularz demonstracyjny"
+    },
+    {
+      "check": "No PHP fatal /pl/kontakt/",
+      "passed": true
+    },
+    {
+      "check": "No Harbour presentation /pl/kontakt/",
+      "passed": true
+    },
+    {
+      "check": "English About switches to exact Polish About",
+      "passed": true
+    },
+    {
+      "check": "Contact test has no submit action",
+      "passed": true
+    },
+    {
+      "check": "Demo inputs have no submitted names",
+      "passed": true
+    },
+    {
+      "check": "Native login screen pa_admin",
+      "passed": true
+    },
+    {
+      "check": "Native password login pa_admin",
+      "passed": true
+    },
+    {
+      "check": "Native login screen pa_editor",
+      "passed": true
+    },
+    {
+      "check": "Native password login pa_editor",
+      "passed": true
+    },
+    {
+      "check": "External WordPress RSS dashboard widget removed",
+      "passed": true
+    },
+    {
+      "check": "Client getting-started dashboard widget present",
+      "passed": true
+    },
+    {
+      "check": "Named demo login guidance present",
+      "passed": true
+    },
+    {
+      "check": "Administrator can open settings",
+      "passed": true
+    },
+    {
+      "check": "Editor denied /wp-admin/options-general.php",
+      "passed": true,
+      "detail": 403
+    },
+    {
+      "check": "Editor denied /wp-admin/plugins.php",
+      "passed": true,
+      "detail": 403
+    },
+    {
+      "check": "Editor denied /wp-admin/user-new.php",
+      "passed": true,
+      "detail": 403
+    },
+    {
+      "check": "Editor can open native Pages",
+      "passed": true
+    },
+    {
+      "check": "Editor can open native Events",
+      "passed": true
+    },
+    {
+      "check": "Only reviewed bilingual Pages remain",
+      "passed": true,
+      "detail": 20
+    },
+    {
+      "check": "Only reviewed bilingual News posts remain",
+      "passed": true,
+      "detail": 2
+    },
+    {
+      "check": "Untouched default WordPress comment removed with its stock post",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "check": "Native editor REST nonce available",
+      "passed": true
+    },
+    {
+      "check": "Editor REST read with native cookie and nonce",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "check": "Editor saves native block content",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "check": "Content edit persists in separate public request",
+      "passed": true
+    },
+    {
+      "check": "Native content restored after check",
+      "passed": true
+    },
+    {
+      "check": "Editor creates native Event draft with structured metadata",
+      "passed": true,
+      "detail": 201
+    },
+    {
+      "check": "Event venue persists",
+      "passed": true
+    },
+    {
+      "check": "Event UTC timestamp persists",
+      "passed": true
+    },
+    {
+      "check": "Unpublished event inaccessible anonymously",
+      "passed": true,
+      "detail": 401
+    },
+    {
+      "check": "Editor can trash own synthetic Event",
+      "passed": true
+    }
+  ],
+  "routes": [
+    {
+      "path": "/en/",
+      "status": 200,
+      "language": "en-GB"
+    },
+    {
+      "path": "/pl/",
+      "status": 200,
+      "language": "pl-PL"
+    },
+    {
+      "path": "/en/about/",
+      "status": 200,
+      "language": "en-GB"
+    },
+    {
+      "path": "/pl/o-nas/",
+      "status": 200,
+      "language": "pl-PL"
+    },
+    {
+      "path": "/en/news/",
+      "status": 200,
+      "language": "en-GB"
+    },
+    {
+      "path": "/pl/aktualnosci/",
+      "status": 200,
+      "language": "pl-PL"
+    },
+    {
+      "path": "/en/events/",
+      "status": 200,
+      "language": "en-GB"
+    },
+    {
+      "path": "/pl/wydarzenia/",
+      "status": 200,
+      "language": "pl-PL"
+    },
+    {
+      "path": "/en/contact/",
+      "status": 200,
+      "language": "en-GB"
+    },
+    {
+      "path": "/pl/kontakt/",
+      "status": 200,
+      "language": "pl-PL"
+    }
+  ],
+  "status": "PASS",
+  "boundary": "Native HTTP, WordPress cookie/password, REST nonce, roles, EN/PL routes, real content persistence and structured event draft verified. Browser visual/Gutenberg validity/accessibility testing belongs to the managed browser session. No production mail, host, forms or client translation approval inferred."
+}

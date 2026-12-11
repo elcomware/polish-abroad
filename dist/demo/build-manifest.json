@@ -1,0 +1,62 @@
+{
+  "source_commit": "9c268a9c4f448c6b89cc03110a240ba5cfc83870",
+  "wordpress": "7.2",
+  "php": "8.3",
+  "studio_included": false,
+  "shared_runtime_assets": {
+    "elcomware-navigation.css": {
+      "bytes": 10984,
+      "sha256": "c51371edbdc1dcb5b6a0d854791e595963d0183864194c49497e5612aeb3f77a",
+      "source_package": "elcomware-site-features-0.5.0.zip",
+      "source_path": "elcomware-site-features/modules/navigation/style.css"
+    },
+    "elcomware-navigation.js": {
+      "bytes": 4668,
+      "sha256": "c3ebc191ecfea01da5cff009cafcc0452caa720c77cc74ad457b8c43feb91687",
+      "source_package": "elcomware-site-features-0.5.0.zip",
+      "source_path": "elcomware-site-features/modules/navigation/view.js"
+    },
+    "elcomware-back-to-top.js": {
+      "bytes": 762,
+      "sha256": "b803e7c17c8d0967140b643ead09e96dbde853a20bee359173b2d2c1b0d8c18a",
+      "source_package": "elcomware-base-0.5.0.zip",
+      "source_path": "elcomware-base/assets/back-to-top.js"
+    },
+    "alderbridge-desk.js": {
+      "bytes": 2601,
+      "sha256": "c28aa328bdc2d53963063347b5c65a6151daa67fec7671aa9dd6f6f1bc23d037",
+      "source_package": "elcomware-base-0.5.0.zip",
+      "source_path": "elcomware-base/assets/alderbridge-desk.js"
+    }
+  },
+  "files": {
+    "elcomware-base-0.5.0.zip": {
+      "bytes": 280722,
+      "sha256": "1690fa52a110cfb84d96c03fe555c926dca155385646cce247f35df3acdd8479"
+    },
+    "elcomware-site-features-0.5.0.zip": {
+      "bytes": 290956,
+      "sha256": "4c3aac8469dc4d530b7e5b4a7be4ed3d8d2e7e88a9c4271a5a1e422826fdf368"
+    },
+    "polish-abroad-content.zip": {
+      "bytes": 12659,
+      "sha256": "69c320893e6b8b30eb1ee4abdd242e57be7546fec71f199f4edeb34c0a6256a3"
+    },
+    "polish-abroad-demo.zip": {
+      "bytes": 786560,
+      "sha256": "27d5bb5962f1ea0f974a3ba302d65fa037463a9fe7bb6dcdb26daa7df68b6ed6"
+    }
+  },
+  "content_records": 24,
+  "photo_assets": {
+    "community-achievement.jpg": {
+      "bytes": 46467,
+      "sha256": "ea0f85cb32282d9e0c479b1462dd0fd38fc8c1ee9657c2b34c879e9fa4d977c5"
+    },
+    "school-creative-work.jpg": {
+      "bytes": 38621,
+      "sha256": "1cb67f7a76b8ce25702bf6a1aa40ead7fee64bd7805abf17fdf73dc2303591d9"
+    }
+  },
+  "bundle_sha256": "a3916c8fe05dfd7b5048c38ed1b878a118634b2d0e3ad756bedcce155c7279c8"
+}

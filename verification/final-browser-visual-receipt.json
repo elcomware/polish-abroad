@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-11",
+  "native_bundle_sha256": "a3916c8fe05dfd7b5048c38ed1b878a118634b2d0e3ad756bedcce155c7279c8",
+  "observations": [
+    "Native Administrator dashboard and English header template part opened in real Site Editor; Mega Navigation settings expose editable labels, descriptions, groups, destinations and icons.",
+    "Native HTML compiled into 24 static review routes; all15inline Home CSSblocks and sixlinkedstylesheets retained in sourceorder.",
+    "Desktop English and Polish Home and Polish School visually inspected. No document overflow observed.",
+    "Expanded Community navigation inspected; Escape closes panel and restores Community focus.",
+    "Polish School ArrowRight switches to Current families; exactly one tabpanel remains visible.",
+    "School anchor moves within page; header sticks at top0. Back to top returns focus to canopy-top.",
+    "Useful-links panel computed ink rgb(24,50,59) on white. H1weight400 verified.",
+    "390px narrow frame EN/PL and mobile menu open/nested disclosure/Escape inspected. One navigation tree, no horizontal overflow.",
+    "700px mobile button shown;701px desktop rowshown, no open stale panels or horizontal overflow. Polish tablet row visually inspected.",
+    "Real WordPress frontend was visually compared with static preview; same shared shell, hero/photo and body layouts, with native admin toolbar when signed in.",
+    "Native Home block editor opened; three Custom HTML icon blocks and native headings, paragraphs, image, buttons and Groups appeared without an invalid-block/recovery prompt.",
+    "Published public review and updated Home/rich menu confirmed. Fresh public Editor runtime reached Demonstration Editor dashboard, with Pages/Posts/Media/Events and no Plugins/Users/Settings/Appearance menus."
+  ],
+  "boundaries": [
+    "Narrow frame is not a physicalphone test.",
+    "Complete accessibility acceptance, fluent Polish review, maildelivery andproductionhosting remain commissionedwork.",
+    "Specific600/782px authenticatedtoolbar boundary behavior not independently browserverified."
+  ],
+  "publication": {
+    "commit": "b9fd69490261d9a5d698024a29e423683233ae90",
+    "version": 2,
+    "deployment": "appgdep_6b1be5e825648191b6c8871bc5fdf84e",
+    "status": "succeeded",
+    "url": "https://polish-abroad-elcomware-concept.sumelong.chatgpt.site",
+    "public_review_verified": true,
+    "published_editor_dashboard_verified": true
+  }
+}

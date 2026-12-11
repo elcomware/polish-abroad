@@ -1,0 +1,35 @@
+/* Polish Abroad school composition; native Alderbridge front-desk behaviour. */
+.pa-school{--pa-space-1:8px;--pa-space-2:16px;--pa-space-3:24px;--pa-space-4:32px;--pa-space-6:48px;--pa-space-8:64px}
+.pa-school .school-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:var(--pa-space-8);padding-block:var(--pa-space-6) var(--pa-space-8);align-items:center}
+.pa-school .school-hero-copy{min-width:0}
+.pa-school .school-hero h1{font-size:clamp(2.7rem,4.1vw,4.1rem);font-weight:400}
+.pa-school .school-hero .lead{max-width:38rem;margin-top:var(--pa-space-3)}
+.pa-school .school-art{position:relative;padding:var(--pa-space-3);background:var(--soft);border-radius:var(--radius);margin:0;isolation:isolate}
+.pa-school .school-art::before{content:"";position:absolute;inset:var(--pa-space-1);border:1px solid var(--line);border-radius:var(--radius);pointer-events:none;z-index:-1}
+.pa-school .school-art img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin-inline:auto;border-radius:0}
+.pa-school .school-art figcaption{margin-top:var(--pa-space-2)}
+.pa-school-desk{margin-top:var(--pa-space-4)!important;padding:var(--pa-space-3);background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);max-width:38rem}
+.pa-school-desk .eyebrow{margin:0 0 var(--pa-space-1);font-size:.65rem;letter-spacing:.14em}
+.pa-school-desk h2{font-size:1.65rem;line-height:1.2;margin-bottom:var(--pa-space-2)}
+.pa-school-desk h3{font-size:1rem;margin-top:var(--pa-space-2)}
+.pa-school-desk .desk-intro{font-size:.9rem;line-height:1.5;color:var(--muted);margin:var(--pa-space-2) 0 var(--pa-space-1)}
+.pa-school-desk .alderbridge-desk-tabs{display:grid;grid-template-columns:1fr 1fr;gap:var(--pa-space-1);padding:0;border-bottom:1px solid var(--line)}
+.pa-school-desk .alderbridge-desk-tabs button{min-width:0;min-height:48px;padding:var(--pa-space-1);border:0;border-bottom:3px solid transparent;background:transparent;color:var(--muted);font:600 .9rem/1.35 Arial,Helvetica,sans-serif;cursor:pointer}
+.pa-school-desk .alderbridge-desk-tabs button[aria-selected="true"]{border-color:var(--red);color:var(--ink);background:var(--white)}
+.pa-school-desk .alderbridge-desk-tabs button:hover{color:var(--red)}
+.pa-school-desk .alderbridge-desk-audience[hidden],.pa-school-desk h3[hidden]{display:none!important}
+.pa-school-desk .alderbridge-desk-route{margin:0!important;border-bottom:1px solid var(--line)}
+.pa-school-desk .alderbridge-desk-route:last-child{border:0}
+.pa-school-desk .alderbridge-desk-route a{display:flex;align-items:center;min-height:48px;padding:var(--pa-space-1) 0;font-size:.9rem;line-height:1.45;font-weight:600;text-decoration:none}
+.pa-school-desk .alderbridge-desk-route a:hover{text-decoration:underline;text-underline-offset:4px}
+.pa-school .school-information{padding-block:0 var(--pa-space-8)}
+.pa-school .school-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--pa-space-6);padding-top:var(--pa-space-6);border-top:1px solid var(--line)}
+.pa-school .school-info-card{min-width:0}
+.pa-school .school-info-card h2{font-size:2rem;line-height:1.2}
+.pa-school .school-info-card p:not(.eyebrow),.pa-school .school-parent-note p{color:var(--muted)}
+.pa-school .school-info-card .eyebrow{margin-bottom:var(--pa-space-2)}
+.pa-school .school-parent-note{margin-top:var(--pa-space-6);padding:var(--pa-space-4);border-left:3px solid var(--red);background:var(--soft)}
+.pa-school .school-parent-note h2{font-size:1.75rem}
+.pa-school :is(#learning,#joining,#parents){scroll-margin-top:160px}
+@media(max-width:1050px){.pa-school .school-hero{gap:var(--pa-space-4)}.pa-school .school-hero h1{font-size:3rem}.pa-school .school-art{padding:var(--pa-space-2)}}
+@media(max-width:700px){.pa-school .school-hero{grid-template-columns:1fr;gap:var(--pa-space-4);padding-block:var(--pa-space-4) var(--pa-space-6)}.pa-school .school-hero h1{font-size:2.7rem}.pa-school .school-hero .lead{font-size:1rem}.pa-school-desk{padding:var(--pa-space-2);max-width:none;margin-top:var(--pa-space-3)!important}.pa-school .school-art img{max-height:430px}.pa-school .school-info-grid{grid-template-columns:1fr;gap:var(--pa-space-4);padding-top:var(--pa-space-4)}.pa-school .school-information{padding-bottom:var(--pa-space-6)}.pa-school .school-parent-note{padding:var(--pa-space-3);margin-top:var(--pa-space-4)}}

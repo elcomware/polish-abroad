@@ -1,0 +1,12 @@
+node_modules/
+*.log
+.env*
+.openai/credentials*
+
+# Reconstructed exact copy of the tracked lossless submission archive.
+/deliverables/Polish-Abroad-Client-Submission-Pack.zip
+__pycache__/
+
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,51 @@
+{
+  "output": "/workspace/scratch/5eee400842cb/output/Polish-Abroad-Concept-and-Samples.pdf",
+  "pages": 15,
+  "bytes": 5027363,
+  "sha256": "82d4539d5432f5a151b860d91e028a107042ce68a77138256b96d26f08bc4a04",
+  "visual_review_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "unchanged_sample_pages": [
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "caption_correction": "New Home block-editor screenshot shows Administrator, not Editor; subtitle corrected.",
+  "cover_review_link_verified": true,
+  "all_text_bounds_within_pages": true,
+  "scope": "PDF layout and screenshot-caption accuracy; independent UI/browser receipt is research/final-browser-visual-receipt.json.",
+  "pre_upload_sha256": "94d57947287f31e843511119a7a8010a2a4a448d5b8062d7004413611592f1f4",
+  "library_file_id": "libfile_fde3_f-14094b5687208191bb6e9b6c7ffd77fe_af15f6f097d88191962835064756b0fe",
+  "file_id": "file_000000004a90820e9d71cbf0751687f6",
+  "library_version": 0,
+  "post_upload_visual_match_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "xattrs_verified": {
+    "user.library-file-version": "0",
+    "user.library-file-id": "libfile_fde3_f-14094b5687208191bb6e9b6c7ffd77fe_af15f6f097d88191962835064756b0fe"
+  },
+  "canonical_output_matches_saved_bytes": true,
+  "saved_pdf_page_text_and_pixels_match_reviewed_build": true
+}

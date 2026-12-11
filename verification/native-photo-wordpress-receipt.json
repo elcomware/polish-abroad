@@ -1,0 +1,290 @@
+{
+  "scope": "Photo-only v2 change; original 77-check native receipt retained separately. No role, editing, mail or hosting claims added.",
+  "bundle_sha256": "1b5215018bdd560a5c91deb80aa25c7348f4767e6c750b31eee20d7ad576928c",
+  "bundle_bytes": 1299737,
+  "checks": [
+    {
+      "check": "Theme contains unaltered source JPEG community-achievement.jpg",
+      "passed": true,
+      "detail": {
+        "bytes": 46467,
+        "sha256": "ea0f85cb32282d9e0c479b1462dd0fd38fc8c1ee9657c2b34c879e9fa4d977c5",
+        "dimensions": [
+          514,
+          590
+        ]
+      }
+    },
+    {
+      "check": "Static and native image bytes match community-achievement.jpg",
+      "passed": true
+    },
+    {
+      "check": "Supplied photograph bytes preserved community-achievement.jpg",
+      "passed": true
+    },
+    {
+      "check": "Theme contains unaltered source JPEG school-creative-work.jpg",
+      "passed": true,
+      "detail": {
+        "bytes": 38621,
+        "sha256": "1cb67f7a76b8ce25702bf6a1aa40ead7fee64bd7805abf17fdf73dc2303591d9",
+        "dimensions": [
+          448,
+          590
+        ]
+      }
+    },
+    {
+      "check": "Static and native image bytes match school-creative-work.jpg",
+      "passed": true
+    },
+    {
+      "check": "Supplied photograph bytes preserved school-creative-work.jpg",
+      "passed": true
+    },
+    {
+      "check": "Generated illustration absent from theme archive",
+      "passed": true
+    },
+    {
+      "check": "Generated illustration references absent from native archive",
+      "passed": true
+    },
+    {
+      "check": "Native provenance matches static provenance",
+      "passed": true
+    },
+    {
+      "check": "Generated illustration removed from static assets",
+      "passed": true
+    },
+    {
+      "check": "Generated illustration removed from child theme source",
+      "passed": true
+    },
+    {
+      "check": "Photo provenance contains stable source URLs only",
+      "passed": true
+    },
+    {
+      "check": "Manifest identifies exact tested bundle",
+      "passed": true
+    },
+    {
+      "check": "Native photograph route /en/",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "check": "Correct HTML language /en/",
+      "passed": true,
+      "detail": "en-GB"
+    },
+    {
+      "check": "Native photograph tag /en/",
+      "passed": true,
+      "detail": "community-achievement.jpg"
+    },
+    {
+      "check": "Translated photograph alt /en/",
+      "passed": true,
+      "detail": "A family celebrating a pupil’s achievement, in a photograph shared by Polish Abroad."
+    },
+    {
+      "check": "Context caption and Facebook credit /en/",
+      "passed": true
+    },
+    {
+      "check": "Native theme asset URL /en/",
+      "passed": true,
+      "detail": "http://127.0.0.1:9449/wp-content/themes/polish-abroad-demo/assets/community-achievement.jpg"
+    },
+    {
+      "check": "Native JPEG delivered /en/",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "content_type": "image/jpeg"
+      }
+    },
+    {
+      "check": "Native response preserves original image bytes /en/",
+      "passed": true,
+      "detail": "ea0f85cb32282d9e0c479b1462dd0fd38fc8c1ee9657c2b34c879e9fa4d977c5"
+    },
+    {
+      "check": "No generated artwork on updated native route /en/",
+      "passed": true
+    },
+    {
+      "check": "Native photograph route /pl/",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "check": "Correct HTML language /pl/",
+      "passed": true,
+      "detail": "pl-PL"
+    },
+    {
+      "check": "Native photograph tag /pl/",
+      "passed": true,
+      "detail": "community-achievement.jpg"
+    },
+    {
+      "check": "Translated photograph alt /pl/",
+      "passed": true,
+      "detail": "Rodzina świętująca sukces ucznia na zdjęciu udostępnionym przez Polish Abroad."
+    },
+    {
+      "check": "Context caption and Facebook credit /pl/",
+      "passed": true
+    },
+    {
+      "check": "Native theme asset URL /pl/",
+      "passed": true,
+      "detail": "http://127.0.0.1:9449/wp-content/themes/polish-abroad-demo/assets/community-achievement.jpg"
+    },
+    {
+      "check": "Native JPEG delivered /pl/",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "content_type": "image/jpeg"
+      }
+    },
+    {
+      "check": "Native response preserves original image bytes /pl/",
+      "passed": true,
+      "detail": "ea0f85cb32282d9e0c479b1462dd0fd38fc8c1ee9657c2b34c879e9fa4d977c5"
+    },
+    {
+      "check": "No generated artwork on updated native route /pl/",
+      "passed": true
+    },
+    {
+      "check": "Native photograph route /en/saturday-school/",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "check": "Correct HTML language /en/saturday-school/",
+      "passed": true,
+      "detail": "en-GB"
+    },
+    {
+      "check": "Native photograph tag /en/saturday-school/",
+      "passed": true,
+      "detail": "school-creative-work.jpg"
+    },
+    {
+      "check": "Translated photograph alt /en/saturday-school/",
+      "passed": true,
+      "detail": "A handmade Christmas card shared by Polish Abroad Saturday School."
+    },
+    {
+      "check": "Context caption and Facebook credit /en/saturday-school/",
+      "passed": true
+    },
+    {
+      "check": "Native theme asset URL /en/saturday-school/",
+      "passed": true,
+      "detail": "http://127.0.0.1:9449/wp-content/themes/polish-abroad-demo/assets/school-creative-work.jpg"
+    },
+    {
+      "check": "Native JPEG delivered /en/saturday-school/",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "content_type": "image/jpeg"
+      }
+    },
+    {
+      "check": "Native response preserves original image bytes /en/saturday-school/",
+      "passed": true,
+      "detail": "1cb67f7a76b8ce25702bf6a1aa40ead7fee64bd7805abf17fdf73dc2303591d9"
+    },
+    {
+      "check": "No generated artwork on updated native route /en/saturday-school/",
+      "passed": true
+    },
+    {
+      "check": "Native photograph route /pl/szkola-sobotnia/",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "check": "Correct HTML language /pl/szkola-sobotnia/",
+      "passed": true,
+      "detail": "pl-PL"
+    },
+    {
+      "check": "Native photograph tag /pl/szkola-sobotnia/",
+      "passed": true,
+      "detail": "school-creative-work.jpg"
+    },
+    {
+      "check": "Translated photograph alt /pl/szkola-sobotnia/",
+      "passed": true,
+      "detail": "Ręcznie wykonana kartka bożonarodzeniowa udostępniona przez szkołę sobotnią Polish Abroad."
+    },
+    {
+      "check": "Context caption and Facebook credit /pl/szkola-sobotnia/",
+      "passed": true
+    },
+    {
+      "check": "Native theme asset URL /pl/szkola-sobotnia/",
+      "passed": true,
+      "detail": "http://127.0.0.1:9449/wp-content/themes/polish-abroad-demo/assets/school-creative-work.jpg"
+    },
+    {
+      "check": "Native JPEG delivered /pl/szkola-sobotnia/",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "content_type": "image/jpeg"
+      }
+    },
+    {
+      "check": "Native response preserves original image bytes /pl/szkola-sobotnia/",
+      "passed": true,
+      "detail": "1cb67f7a76b8ce25702bf6a1aa40ead7fee64bd7805abf17fdf73dc2303591d9"
+    },
+    {
+      "check": "No generated artwork on updated native route /pl/szkola-sobotnia/",
+      "passed": true
+    }
+  ],
+  "routes": [
+    {
+      "path": "/en/",
+      "language": "en-GB",
+      "image": "community-achievement.jpg",
+      "image_sha256": "ea0f85cb32282d9e0c479b1462dd0fd38fc8c1ee9657c2b34c879e9fa4d977c5",
+      "alt": "A family celebrating a pupil’s achievement, in a photograph shared by Polish Abroad."
+    },
+    {
+      "path": "/pl/",
+      "language": "pl-PL",
+      "image": "community-achievement.jpg",
+      "image_sha256": "ea0f85cb32282d9e0c479b1462dd0fd38fc8c1ee9657c2b34c879e9fa4d977c5",
+      "alt": "Rodzina świętująca sukces ucznia na zdjęciu udostępnionym przez Polish Abroad."
+    },
+    {
+      "path": "/en/saturday-school/",
+      "language": "en-GB",
+      "image": "school-creative-work.jpg",
+      "image_sha256": "1cb67f7a76b8ce25702bf6a1aa40ead7fee64bd7805abf17fdf73dc2303591d9",
+      "alt": "A handmade Christmas card shared by Polish Abroad Saturday School."
+    },
+    {
+      "path": "/pl/szkola-sobotnia/",
+      "language": "pl-PL",
+      "image": "school-creative-work.jpg",
+      "image_sha256": "1cb67f7a76b8ce25702bf6a1aa40ead7fee64bd7805abf17fdf73dc2303591d9",
+      "alt": "Ręcznie wykonana kartka bożonarodzeniowa udostępniona przez szkołę sobotnią Polish Abroad."
+    }
+  ],
+  "status": "PASS"
+}
