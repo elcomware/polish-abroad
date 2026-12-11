@@ -14,9 +14,11 @@ On Windows with Laragon, follow [LARAGON.md](LARAGON.md).
 3. `wp eval-file studio-site/01-languages.php` turns on English (default) and Polish through Site Features Localization, plus the Media folders module.
 4. `wp eval-file studio-site/02-content.php` loads the bilingual content, real photos, logo, and the EN/PL header and footer. You can run it again safely: it updates the records it created.
 
-## Home hero film (optional)
+## Home hero: film and cinematic slideshow
 
-The home hero is ready for a background film. Save it as `media/hero/hero-loop.mp4` (H.264, silent, 10–20 second loop, 1920×1080, under about 8 MB) and run `02-content.php` again. The hero then plays the film with a Pause button, and uses the first hero photograph as its poster and fallback. Without the file, the hero shows the photographs. Admins can switch between photographs and film in the hero block's settings.
+- **Slideshow** (default when there is no film): six scene photographs (performance, story time, folk costume, chess, workshop, community) with slow zoom and pan, crossfades and a short scene caption. The Pause button also stops the zoom; it stays still when the visitor's device asks for reduced motion. Change the style with `PA_HERO_STYLE` in `content.php` (`kenburns`, `fade` or `still`), or later with the hero block's Additional CSS class `pa-cine--kenburns`, `pa-cine--fade` or `pa-cine--still`.
+- **Film**: put `hero-loop.mp4` (wide), `hero-loop-mobile.mp4` (portrait, used on phones) and `hero-poster.jpg` in `media/hero/` and run `02-content.php` again. The hero then plays the film, silent and looping, with a Pause button. `PA_HERO_MODE` (`auto`, `video`, `images`) forces one or the other; admins can also switch in the hero block's settings.
+- `media/hero/` is git-ignored on purpose: the film shows identifiable pupils and this repository is public. Add it to the live site only after Polish Abroad confirms photo consent.
 
 ## What is still needed from Polish Abroad
 

@@ -842,3 +842,33 @@ body .ec-breadcrumb:has(+ .pa-head),body .ec-wrap.ec-breadcrumb:empty{display:no
 body .pa-head>.pa-head-media{padding:0 !important;border:0 !important}body .pa-head>.pa-head-media img{position:absolute !important;inset:0 !important;margin:0 !important}
 body .ec-section.ec-stories>.ec-wrap{background:transparent !important;padding-inline:0 !important;box-shadow:none !important;border:0 !important}
 .pa-foot .pa-newsletter-form{margin-top:24px}
+
+/* ===== CINEMATIC PHOTO SLIDESHOW: crossfade, slow zoom/pan, scene captions =====
+   Style classes on the hero: pa-cine--kenburns (default), pa-cine--fade, pa-cine--still. */
+body .pa-cine .ec-hero-track>.ec-hero-slide{display:block !important;opacity:0;transition:opacity 1.6s ease}
+body .pa-cine .ec-hero-track>.ec-hero-slide[data-active=true]{opacity:1;z-index:1}
+body .pa-cine .ec-hero-track:not(:has([data-active])) >.ec-hero-slide:first-child{opacity:1}
+body .pa-cine .ec-hero-slide .ec-photo{overflow:hidden}
+body .pa-cine .ec-hero-slide .ec-photo img{object-position:50% 45% !important;transform-origin:50% 50%;will-change:transform}
+body .pa-cine .ec-hero-slide .ec-photo figcaption{display:none}
+@keyframes pa-kb-in{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-1.5%,-1%,0)}}
+@keyframes pa-kb-out{from{transform:scale(1.12) translate3d(1.5%,1%,0)}to{transform:scale(1.03) translate3d(0,0,0)}}
+body .pa-cine--kenburns .ec-hero-slide[data-active=true] .ec-photo img{animation:pa-kb-in 9s ease-out both}
+body .pa-cine--kenburns .ec-hero-slide:nth-child(even)[data-active=true] .ec-photo img{animation-name:pa-kb-out}
+/* the slideshow's Pause button also stops the zoom (the counter goes "polite" when paused) */
+body .pa-cine:has(.ec-hero-count[aria-live=polite]) .ec-hero-slide .ec-photo img{animation-play-state:paused}
+body .pa-cine--still .ec-hero-track>.ec-hero-slide{transition:none}
+/* scene caption, like a film title card, bottom right above the slide controls */
+body .pa-cine .pa-scene{position:absolute;right:max(40px,calc(50% - 640px));bottom:236px;z-index:2;margin:0 !important;padding:0 0 0 16px;border-left:1px solid var(--pa-cream);text-align:left;max-width:300px;opacity:0;transform:translateY(8px);transition:opacity .9s ease .6s,transform .9s ease .6s}
+body .pa-cine .ec-hero-slide[data-active=true] .pa-scene,body .pa-cine .ec-hero-track:not(:has([data-active])) .ec-hero-slide:first-child .pa-scene{opacity:1;transform:none}
+body .pa-cine .pa-scene p{margin:0}
+body .pa-cine .pa-scene-tag{font:700 11px/1.3 var(--ec-sans);letter-spacing:.18em;text-transform:uppercase;color:var(--pa-cream)}
+body .pa-cine .pa-scene-line{margin-top:6px !important;font:italic 400 20px/1.3 var(--ec-serif);color:#fff;text-shadow:0 1px 12px #08203d99}
+body .pa-cine .ec-hero-overlay{background:linear-gradient(90deg,#08203de6 0%,#08203da6 34%,#08203d33 66%,#08203d66 100%),linear-gradient(0deg,#08203dcc 0%,#08203d00 40%) !important}
+@media (max-width:980px){body .pa-cine .pa-scene{display:none}}
+@media (prefers-reduced-motion:reduce){
+  body .pa-cine .ec-hero-slide .ec-photo img{animation:none !important}
+  body .pa-cine .ec-hero-track>.ec-hero-slide,body .pa-cine .pa-scene{transition:none !important}
+}
+body .pa-cine .pa-scene{padding:12px 18px;border-left:2px solid var(--pa-cream);background:linear-gradient(90deg,#08203dd9,#08203d8c)}
+body .pa-cine .pa-scene-line{text-shadow:none}

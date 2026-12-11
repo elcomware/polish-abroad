@@ -10,3 +10,6 @@ __pycache__/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Hero film files stay local until Polish Abroad clears the pupils' photos (repo is public).
+studio-site/media/hero/

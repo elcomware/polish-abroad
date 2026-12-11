@@ -54,8 +54,11 @@ function pa_media_catalogue(): array {
         'card'=>['file'=>'school-creative-work.jpg','title'=>'Saturday School pupil’s Christmas card',
             'alt'=>'A colourful Christmas card made by a Polish Abroad Saturday School pupil.','credit'=>$fb,'folder'=>'Saturday School'],
     ];
-    if (is_file(__DIR__.'/media/hero/hero-loop.mp4')) {
-        $c['hero-video']=['file'=>'hero/hero-loop.mp4','title'=>'Polish Abroad hero film','alt'=>'','credit'=>'Polish Abroad hero film. Confirm consent for everyone shown before launch.','folder'=>'Brand'];
+    // Optional hero film files (kept out of the public repo until photo consent is confirmed):
+    // hero-loop.mp4 (wide), hero-loop-mobile.mp4 (portrait, phones), hero-poster.jpg (first frame).
+    $film='Polish Abroad Saturday School story film, made from archive photographs. Confirm consent for every pupil shown before launch.';
+    foreach (['hero-video'=>'hero-loop.mp4','hero-video-mobile'=>'hero-loop-mobile.mp4','hero-poster'=>'hero-poster.jpg'] as $k=>$f) {
+        if (is_file(__DIR__.'/media/hero/'.$f)) { $c[$k]=['file'=>'hero/'.$f,'title'=>'Polish Abroad hero film','alt'=>'','credit'=>$film,'folder'=>'Brand']; }
     }
     return $c;
 }
@@ -328,22 +331,35 @@ function pa_render_page(string $key,array $page,array $ctx): string {
     case 'home':
         // Harbour's full-screen campaign hero: image slides with one editable message (Studio's Inspector can switch it to video).
         $slides='';
-        foreach (['hero-1','hero-2','hero-3'] as $k) { if (!empty($ctx['media'][$k])) { $slides.=ecs_youth_group(pa_img($ctx,$k,'ec-hero-media'),'ec-hero-slide'); } }
+        // Scene photographs that show what Polish Abroad does, each with a short scene caption (edit both in the editor).
+        foreach ([['gallery/independence-day-2022-5',['Heritage','Dziedzictwo'],['Independence Day on the school stage','Święto Niepodległości na szkolnej scenie']],
+                  ['school',['Saturday School','Szkoła sobotnia'],['Story time in Polish','Czytanie po polsku']],
+                  ['gallery/independence-day-2022-3',['Tradition','Tradycja'],['Folk costume for the celebration','Stroje ludowe na uroczystość']],
+                  ['gallery/reading-break-2022-5',['Learning together','Wspólna nauka'],['Chess at the reading break','Szachy podczas przerwy na czytanie']],
+                  ['arch/workshop-council',['Workshops','Warsztaty'],['Making things together','Wspólne tworzenie']],
+                  ['hero-1',['Community','Społeczność'],['Families and volunteers, together','Rodziny i wolontariusze razem']]] as [$k,$tag,$line]) {
+            if (empty($ctx['media'][$k])) { continue; }
+            $slides.=ecs_youth_group(pa_img($ctx,$k,'ec-hero-media').ecs_youth_group(ecs_youth_text($t($tag),'pa-scene-tag').ecs_youth_text($t($line),'pa-scene-line'),'pa-scene'),'ec-hero-slide');
+        }
         $title=get_comment_delimited_block_content('core/heading',['level'=>1,'className'=>'ec-campaign-title'],'<h1 class="wp-block-heading ec-campaign-title">'.$t(['A place to belong.<br><em>A community to grow with.</em>','Tu jest Twoje miejsce.<br><em>Rośnij razem z nami.</em>']).'</h1>');
         // Hero film (optional): when media/hero/hero-loop.mp4 exists the hero runs in video mode; the first photograph is its poster.
         // Admins can switch between photographs and film in the block's Inspector (Hero media), and replace the film in the Video block.
         $film='';
-        if (!empty($ctx['media']['hero-video']) && ($src=wp_get_attachment_url((int)$ctx['media']['hero-video'])) && ($poster=wp_get_attachment_url((int)$ctx['media']['hero-1']))) {
-            $film=get_comment_delimited_block_content('core/video',['id'=>(int)$ctx['media']['hero-video'],'className'=>'ec-hero-film','loop'=>true,'muted'=>true,'playsInline'=>true,'preload'=>'metadata','poster'=>$poster,'src'=>$src],
-                '<figure class="wp-block-video ec-hero-film"><video loop muted playsinline poster="'.esc_url($poster).'" preload="metadata" src="'.esc_url($src).'"></video></figure>');
+        $vid=static fn(string $k)=>!empty($ctx['media'][$k])?(string)wp_get_attachment_url((int)$ctx['media'][$k]):'';
+        $src=$vid('hero-video'); $mobile=$vid('hero-video-mobile'); $poster=$vid('hero-poster')?:$vid('hero-1');
+        if ($src!=='' && $poster!=='') {
+            // Phones get the portrait cut (4:5), wider screens the landscape cut. Silent, looping, with a Pause button (theme script).
+            $film=get_comment_delimited_block_content('core/html',[],'<figure class="wp-block-video ec-hero-film"><video loop muted playsinline preload="metadata" poster="'.esc_url($poster).'" aria-label="'.esc_attr($t(['Saturday School story: photographs of pupils reading, playing chess, making decorations and performing.','Historia szkoły sobotniej: zdjęcia uczniów czytających, grających w szachy, robiących ozdoby i występujących.'])).'">'
+                .($mobile!==''?'<source media="(max-width: 700px)" src="'.esc_url($mobile).'" type="video/mp4">':'')
+                .'<source src="'.esc_url($src).'" type="video/mp4"></video></figure>');
         }
-        $mode=$film!==''?'video':'images';
+        $mode=(PA_HERO_MODE==='images' || $film==='')?'images':'video';
         $hero=ecs_youth_group(ecs_youth_group(ecs_youth_group($slides,'ec-hero-track'),'ec-hero-images','div',['metadata'=>['name'=>'Hero photographs']])
             .ecs_youth_group($film,'ec-hero-video','div',['metadata'=>['name'=>'Hero film (optional)']])
             .ecs_youth_group(ecs_youth_group(ecs_youth_text($t(['Polish Abroad · Derry/Londonderry · since 2008','Polish Abroad · Derry/Londonderry · od 2008 roku']),'ec-kicker').$title
                 .ecs_youth_text($t(['Connecting Polish heritage with life in Northern Ireland, through our Saturday School, community support and shared celebrations.','Łączymy polskie dziedzictwo z życiem w Irlandii Północnej poprzez szkołę sobotnią, wsparcie społeczności i wspólne świętowanie.']),'ec-lede')
                 .pa_actions($ctx,['school'=>$t(['Our Saturday School','Nasza szkoła sobotnia']),'work'=>$t(['Discover our work','Poznaj nasze działania'])]),'ec-wrap ec-hero-copy'),'ec-hero-overlay'),
-            'ec-hero ec-hero-fullbleed pa-cine ec-hero-mode-'.$mode,'section',['ecHeroMode'=>$mode,'metadata'=>['name'=>'Polish Abroad hero — images or video']]);
+            'ec-hero ec-hero-fullbleed pa-cine pa-cine--'.PA_HERO_STYLE.' ec-hero-mode-'.$mode,'section',['ecHeroMode'=>$mode,'metadata'=>['name'=>'Polish Abroad hero — images or video']]);
         $paths=ecs_youth_group(ecs_youth_text($t(['Find your starting point','Od czego zacząć']),'ec-kicker').ecs_youth_heading($t(['There is a place for you here.','Tutaj jest miejsce dla Ciebie.'])),'ec-path ec-path-title');
         foreach ([['school',['01 / Families and learners','01 / Rodziny i uczniowie'],['Learn Polish at Saturday School','Nauka w szkole sobotniej'],'school'],
                   ['support',['02 / Information and support','02 / Informacja i wsparcie'],['Find help and information','Znajdź pomoc i informacje'],'support'],
@@ -695,6 +711,12 @@ function pa_header(array $ctx): string {
     return get_comment_delimited_block_content('core/group',['anchor'=>'ec-top','className'=>'ec-mast ec-preset--youth','layout'=>['type'=>'default']],'<div id="ec-top" class="wp-block-group ec-mast ec-preset--youth">'.$inner.'</div>');
 }
 
+// Home hero photo style: 'kenburns' (slow zoom and pan with crossfade), 'fade' (crossfade only) or 'still' (no motion).
+// Admins can also change it later: hero block → Advanced → Additional CSS class (pa-cine--kenburns / --fade / --still).
+// Home hero media: 'auto' (film when the files exist, otherwise the photo slideshow), 'video' or 'images'.
+// Admins can switch later in the hero block's settings (Hero media: Images / Video).
+if (!defined('PA_HERO_MODE')) { define('PA_HERO_MODE','auto'); }
+if (!defined('PA_HERO_STYLE')) { define('PA_HERO_STYLE','kenburns'); }
 if (!defined('PA_NEWSLETTER_ACTION')) { define('PA_NEWSLETTER_ACTION',''); }
 
 function pa_footer(array $ctx): string {
