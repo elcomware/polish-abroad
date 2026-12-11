@@ -611,7 +611,7 @@ function pa_render_post(array $post,string $lang): string {
 }
 
 /* ---------------- Header and footer ---------------- */
-/** Social channels shown in the top bar and footer. Admins edit them in Appearance → Editor → Header / Footer
+/** Social channels shown in the top bar. Admins edit them in Appearance → Editor → Header / Footer
  *  (the Social Icons block): add YouTube, Instagram etc. there when Polish Abroad has them. Verified 2026-12: Facebook only. */
 function pa_social_links(array $ctx,string $class): string {
     $l=$ctx['lang'];
@@ -736,7 +736,6 @@ function pa_footer(array $ctx): string {
         .$para('pa-foot-label',esc_html($t(['Registered charity NIC102361','Organizacja charytatywna nr NIC102361'])))
         .$para('pa-foot-contact pa-fi pa-fi--pin','Holywell DiverseCity, 10–14 Bishop Street<br>Derry/Londonderry BT48 6PW')
         .$para('pa-foot-contact pa-fi pa-fi--mail',$a('mailto:info@polishabroad.co.uk','info@polishabroad.co.uk'))
-        .pa_social_links($ctx,'pa-social pa-social--foot')
         .get_comment_delimited_block_content('core/html',[],$nl_form),'pa-foot-brand');
     $cols=$col('compass',$t(['Discover','Poznaj nas']),$t(['Who we are and what we do','Kim jesteśmy i co robimy']),[
             $row('people',$u['about'],$t(['About us','O nas'])),

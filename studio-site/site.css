@@ -841,3 +841,4 @@ body .ec-breadcrumb:has(+ .pa-head),body .ec-wrap.ec-breadcrumb:empty{display:no
 }
 body .pa-head>.pa-head-media{padding:0 !important;border:0 !important}body .pa-head>.pa-head-media img{position:absolute !important;inset:0 !important;margin:0 !important}
 body .ec-section.ec-stories>.ec-wrap{background:transparent !important;padding-inline:0 !important;box-shadow:none !important;border:0 !important}
+.pa-foot .pa-newsletter-form{margin-top:24px}
