@@ -9,15 +9,23 @@ defined('ABSPATH') || exit;
 
 function pa_media_catalogue(): array {
     $fb='Polish Abroad, public Facebook post (accessed 11 Dec 2026). Replace with approved original before launch.';
+    $web='Polish Abroad website photo library (photo-library/ in this repo). Confirm photo consent before launch.';
+    $pass='Polish Abroad Saturday School website (photo-library/saturday-school). Confirm photo consent before launch.';
     return [
         'logo'=>['file'=>'polish-abroad-logo.png','title'=>'Polish Abroad logo','alt'=>'Polish Abroad','credit'=>'Polish Abroad current logo.','folder'=>'Brand'],
-        'community'=>['file'=>'community-achievement.jpg','title'=>'Saturday School family at a Christmas card competition award',
+        'hero-1'=>['file'=>'community-day.jpg','title'=>'Polish Abroad community day',
+            'alt'=>'Families, children and volunteers gather outdoors with Polish Abroad and Saturday School banners and balloons.','credit'=>$web,'folder'=>'Community'],
+        'hero-2'=>['file'=>'end-of-year.jpg','title'=>'End of the Saturday School year',
+            'alt'=>'Saturday School pupils, parents and teachers together in the school hall at the end of the year.','credit'=>$web,'folder'=>'Saturday School'],
+        'hero-3'=>['file'=>'independence-day.jpg','title'=>'Polish Independence Day celebration',
+            'alt'=>'Pupils in traditional and historical costume perform on stage beneath the Polish flag.','credit'=>$pass.' Photo: Robert Posłuszny.','folder'=>'Events'],
+        'community'=>['file'=>'community-group.jpg','title'=>'Polish Abroad families and volunteers',
+            'alt'=>'A large group of Polish Abroad families, children and volunteers in front of the organisation’s banners.','credit'=>$web,'folder'=>'Community'],
+        'school'=>['file'=>'reading-break.jpg','title'=>'Reading break at Saturday School',
+            'alt'=>'Children and parents sit in a circle while a teacher reads a Polish picture book aloud.','credit'=>$pass,'folder'=>'Saturday School'],
+        'award'=>['file'=>'community-achievement.jpg','title'=>'Saturday School family at a Christmas card competition award',
             'alt'=>'A Polish Abroad family holding an award certificate at the Polish Consulate Christmas card competition.','credit'=>$fb,'folder'=>'Saturday School'],
-        'hero-1'=>['file'=>'community-achievement.jpg','title'=>'Saturday School family at a Christmas card competition award',
-            'alt'=>'A Polish Abroad family holding an award certificate at the Polish Consulate Christmas card competition.','credit'=>$fb,'folder'=>'Saturday School'],
-        'hero-2'=>['file'=>'school-creative-work.jpg','title'=>'Saturday School pupil’s Christmas card',
-            'alt'=>'A colourful Christmas card made by a Polish Abroad Saturday School pupil.','credit'=>$fb,'folder'=>'Saturday School'],
-        'school'=>['file'=>'school-creative-work.jpg','title'=>'Saturday School pupil’s Christmas card',
+        'card'=>['file'=>'school-creative-work.jpg','title'=>'Saturday School pupil’s Christmas card',
             'alt'=>'A colourful Christmas card made by a Polish Abroad Saturday School pupil.','credit'=>$fb,'folder'=>'Saturday School'],
     ];
 }
@@ -56,21 +64,21 @@ function pa_content(): array {
         'accessibility'=>$p(['Accessibility','Dostępność'],['accessibility','dostepnosc'],['How we make this website usable for more people.','Jak dbamy o dostępność tej strony.']),
     ],
     'posts'=>[
-        'card-competition'=>['kind'=>'news','date'=>'2026-12-05 10:00:00','image'=>'school',
+        'card-competition'=>['kind'=>'news','date'=>'2026-12-05 10:00:00','image'=>'award',
             'title'=>['en'=>'Saturday School pupils recognised in the Consulate’s Christmas card competition','pl'=>'Uczniowie szkoły sobotniej wyróżnieni w konkursie Konsulatu na kartkę świąteczną'],
             'slug'=>['en'=>'christmas-card-competition','pl'=>'konkurs-na-kartke-swiateczna'],
             'excerpt'=>['en'=>'Our pupils’ Christmas cards were recognised in a competition organised by the Polish Consulate in Belfast.','pl'=>'Kartki świąteczne naszych uczniów zostały docenione w konkursie zorganizowanym przez Konsulat RP w Belfaście.'],
             'body'=>['en'=>['Pupils from the Polish Abroad Saturday School took part in the Christmas card competition organised by the Polish Consulate in Belfast, and their work was recognised by the organisers.','Congratulations to every pupil who took part, and thank you to the families and teachers who encouraged them. Creative projects like this help children use Polish, share traditions and feel proud of what they make.'],
                      'pl'=>['Uczniowie Szkoły Sobotniej Polish Abroad wzięli udział w konkursie na kartkę świąteczną zorganizowanym przez Konsulat RP w Belfaście, a ich prace zostały docenione przez organizatorów.','Gratulujemy wszystkim uczestnikom i dziękujemy rodzinom oraz nauczycielom za wsparcie. Takie projekty pomagają dzieciom używać języka polskiego, dzielić się tradycjami i być dumnymi ze swojej pracy.']],
             'note'=>['Based on Polish Abroad’s public Facebook post. Final wording to be approved by Polish Abroad.','Na podstawie publicznego wpisu Polish Abroad na Facebooku. Ostateczną treść zatwierdzi Polish Abroad.']],
-        'new-website'=>['kind'=>'news','date'=>'2026-12-01 10:00:00',
+        'new-website'=>['kind'=>'news','date'=>'2026-12-01 10:00:00','image'=>'hero-1',
             'title'=>['en'=>'A new website for Polish Abroad','pl'=>'Nowa strona internetowa Polish Abroad'],
             'slug'=>['en'=>'a-new-website','pl'=>'nowa-strona'],
             'excerpt'=>['en'=>'As part of Stronger for Tomorrow, we are building a bilingual website our volunteers can keep up to date.','pl'=>'W ramach projektu Stronger for Tomorrow tworzymy dwujęzyczną stronę, którą nasi wolontariusze będą mogli łatwo aktualizować.'],
             'body'=>['en'=>['Stronger for Tomorrow is helping Polish Abroad strengthen its digital capacity. A new bilingual website is one of the first steps.','The site will make it easier for families to find Saturday School information, for the community to see what is happening, and for volunteers to publish news and events in English and Polish.'],
                      'pl'=>['Projekt Stronger for Tomorrow pomaga Polish Abroad rozwijać kompetencje cyfrowe. Nowa dwujęzyczna strona to jeden z pierwszych kroków.','Dzięki niej rodziny łatwiej znajdą informacje o szkole sobotniej, społeczność zobaczy, co się dzieje, a wolontariusze opublikują aktualności i wydarzenia po polsku i po angielsku.']],
             'note'=>['Sample article for review. Not yet published by Polish Abroad.','Przykładowy artykuł do przeglądu. Jeszcze nieopublikowany przez Polish Abroad.']],
-        'community-meet-up'=>['kind'=>'events','date'=>'2026-12-02 10:00:00',
+        'community-meet-up'=>['kind'=>'events','date'=>'2026-12-02 10:00:00','image'=>'community',
             'title'=>['en'=>'Community meet-up','pl'=>'Spotkanie społeczności'],
             'slug'=>['en'=>'community-meet-up','pl'=>'spotkanie-spolecznosci'],
             'excerpt'=>['en'=>'Date and venue to be confirmed.','pl'=>'Data i miejsce do potwierdzenia.'],
