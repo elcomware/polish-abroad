@@ -160,6 +160,15 @@ $tid=$found?wp_update_post(wp_slash($args),true):wp_insert_post(wp_slash($args),
 if (is_wp_error($tid)) { throw new RuntimeException($tid->get_error_message()); }
 wp_set_object_terms($tid,$theme,'wp_theme');
 
+
+/* ---------- 7c. Site styling additions as editable Additional CSS (no theme code) ---------- */
+$user_styles=WP_Theme_JSON_Resolver::get_user_data_from_wp_global_styles(wp_get_theme(),true);
+$data=json_decode($user_styles['post_content']??'{}',true)?:[];
+$data['version']=$data['version']??3; $data['isGlobalStylesUserThemeJSON']=true;
+$data['styles']['css']=file_get_contents(__DIR__.'/site.css');
+$r=wp_update_post(wp_slash(['ID'=>$user_styles['ID'],'post_content'=>wp_json_encode($data)]),true);
+if (is_wp_error($r)) { throw new RuntimeException($r->get_error_message()); }
+
 /* ---------- 8. Translated site name/description for Polish ---------- */
 if (function_exists('ecs_localization_set_site_text')) {
     ecs_localization_set_site_text('pl',['blogname'=>'Polish Abroad','blogdescription'=>'Polska społeczność, szkoła sobotnia i wsparcie w Derry/Londonderry']);
