@@ -638,7 +638,9 @@ function pa_render_post(array $post,string $lang): string {
  *  (the Social Icons block): add YouTube, Instagram etc. there when Polish Abroad has them. Verified 2026-12: Facebook only. */
 function pa_social_links(array $ctx,string $class): string {
     $l=$ctx['lang'];
-    $links=[['facebook','https://www.facebook.com/polishabroadNI/','Facebook']]; // social channels only (email lives in the footer)
+    // Social channels only (email lives in the footer). YouTube and LinkedIn are placeholders for the demo:
+    // replace the URLs with Polish Abroad's own channels, or remove them, in Appearance → Editor → Header → Social Icons.
+    $links=[['facebook','https://www.facebook.com/polishabroadNI/','Facebook'],['youtube','https://www.youtube.com/','YouTube'],['linkedin','https://www.linkedin.com/','LinkedIn']];
     $inner='';
     foreach ($links as [$service,$url,$label]) {
         $inner.=get_comment_delimited_block_content('core/social-link',['url'=>$url,'service'=>$service,'label'=>$label],'');

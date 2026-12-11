@@ -22,6 +22,8 @@ On Windows with Laragon, follow [LARAGON.md](LARAGON.md).
 
 ## What is still needed from Polish Abroad
 
+- YouTube and LinkedIn links in the top bar are placeholders (polishabroad.co.uk has none yet). Replace them with real channels or remove them.
+
 - Photo consent. The site now uses five photographs from `photo-library/` (the two Polish Abroad websites), resized to 2,000 px or less with EXIF removed, plus two Facebook images on the card competition story. Many show children, so Polish Abroad should confirm it is happy for each one to be used before launch.
 - Class times, venue, term dates and fees for the Saturday School.
 - Policy documents, team profiles, and the privacy policy details.
