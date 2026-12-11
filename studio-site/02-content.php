@@ -112,8 +112,8 @@ function pa_term(string $slug,string $name): int {
 }
 $stories=get_term_by('slug','harbour-stories','category');
 if ($stories) { wp_update_term($stories->term_id,'category',['name'=>'News','slug'=>'news']); }
-$terms=['en'=>['news'=>pa_term('news','News'),'events'=>pa_term('events','Events')],
-        'pl'=>['news'=>pa_term('aktualnosci','Aktualności'),'events'=>pa_term('wydarzenia','Wydarzenia')]];
+$terms=['en'=>['news'=>pa_term('news','News'),'events'=>pa_term('events','Upcoming events'),'past'=>pa_term('past-events','Past events')],
+        'pl'=>['news'=>pa_term('aktualnosci','Aktualności'),'events'=>pa_term('wydarzenia','Nadchodzące wydarzenia'),'past'=>pa_term('minione-wydarzenia','Minione wydarzenia')]];
 $posts=['en'=>[],'pl'=>[]];
 foreach ($C['posts'] as $key=>$post) {
     foreach ($langs as $lang) {

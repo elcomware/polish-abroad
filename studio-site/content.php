@@ -101,6 +101,22 @@ function pa_content(): array {
             'body'=>['en'=>['Meet other families and neighbours, hear about the Saturday School and find out how to get involved in Polish Abroad’s activities.'],
                      'pl'=>['Poznaj inne rodziny i sąsiadów, dowiedz się więcej o szkole sobotniej i o tym, jak włączyć się w działania Polish Abroad.']],
             'note'=>['Sample event showing the events layout. Real dates will be added by volunteers.','Przykładowe wydarzenie pokazujące układ. Prawdziwe terminy dodadzą wolontariusze.']],
+        'independence-day-2022'=>['kind'=>'past','date'=>'2022-11-12 10:00:00','image'=>'gallery/independence-day-2022-1',
+            'title'=>['en'=>'Polish Independence Day at the Saturday School','pl'=>'Narodowe Święto Niepodległości w szkole sobotniej'],
+            'slug'=>['en'=>'independence-day-2022','pl'=>'swieto-niepodleglosci-2022'],
+            'excerpt'=>['en'=>'Pupils, families and teachers marked Polish Independence Day with songs, poems and a school celebration.','pl'=>'Uczniowie, rodziny i nauczyciele uczcili Narodowe Święto Niepodległości piosenkami, wierszami i szkolną uroczystością.'],
+            'event'=>['en'=>['November 2022','Saturday School, Derry/Londonderry','Pupils and families'],'pl'=>['Listopad 2022','Szkoła sobotnia, Derry/Londonderry','Uczniowie i rodziny']],
+            'body'=>['en'=>['Every November the Saturday School marks Polish Independence Day. Pupils prepare songs and poems, and families join the celebration.','See the photographs in our gallery.'],
+                     'pl'=>['Co roku w listopadzie szkoła sobotnia obchodzi Narodowe Święto Niepodległości. Uczniowie przygotowują piosenki i wiersze, a rodziny dołączają do świętowania.','Zobacz zdjęcia w naszej galerii.']],
+            'note'=>['Past event, based on photographs from the Saturday School website. Wording to be approved by Polish Abroad.','Minione wydarzenie, na podstawie zdjęć ze strony szkoły sobotniej. Treść zatwierdzi Polish Abroad.']],
+        'school-year-2022'=>['kind'=>'past','date'=>'2022-09-10 10:00:00','image'=>'gallery/school-year-start-2022-1',
+            'title'=>['en'=>'Start of the Saturday School year','pl'=>'Rozpoczęcie roku w szkole sobotniej'],
+            'slug'=>['en'=>'school-year-start-2022','pl'=>'rozpoczecie-roku-2022'],
+            'excerpt'=>['en'=>'Families gathered to welcome pupils back for a new year of Polish lessons.','pl'=>'Rodziny spotkały się, aby powitać uczniów w nowym roku nauki języka polskiego.'],
+            'event'=>['en'=>['September 2022','Saturday School, Derry/Londonderry','Pupils and families'],'pl'=>['Wrzesień 2022','Szkoła sobotnia, Derry/Londonderry','Uczniowie i rodziny']],
+            'body'=>['en'=>['The school year began with a welcome for new and returning pupils and their families.','See the photographs in our gallery.'],
+                     'pl'=>['Rok szkolny rozpoczął się powitaniem nowych i powracających uczniów oraz ich rodzin.','Zobacz zdjęcia w naszej galerii.']],
+            'note'=>['Past event, based on photographs from the Saturday School website. Wording to be approved by Polish Abroad.','Minione wydarzenie, na podstawie zdjęć ze strony szkoły sobotniej. Treść zatwierdzi Polish Abroad.']],
     ],
     ];
 }
@@ -138,13 +154,29 @@ function pa_posts(array $ctx,string $kind,int $limit=6): string {
     $l=$ctx['lang']; $ids=$kind==='latest'?[(int)$ctx['terms']['news'],(int)$ctx['terms']['events']]:[(int)$ctx['terms'][$kind]];
     $query=['perPage'=>$limit,'pages'=>0,'offset'=>0,'postType'=>'post','order'=>'desc','orderBy'=>'date','inherit'=>false,'sticky'=>'','taxQuery'=>['category'=>$ids]];
     $card=get_comment_delimited_block_content('core/post-featured-image',['isLink'=>false,'aspectRatio'=>'4/3'],'')
-        .ecs_youth_group(get_comment_delimited_block_content('core/post-date',['format'=>'j F Y'],'')
+        .ecs_youth_group(get_comment_delimited_block_content('core/post-date',['format'=>$l==='pl'?'d.m.Y':'j F Y'],'')
         .get_comment_delimited_block_content('core/post-title',['level'=>3,'isLink'=>true],'')
         .get_comment_delimited_block_content('core/post-excerpt',['moreText'=>'','excerptLength'=>30],'')
-        .get_comment_delimited_block_content('core/read-more',['content'=>pa_t($kind==='events'?['See event details','Szczegóły wydarzenia']:['Read more','Czytaj dalej'],$l)],''),'ec-story-copy');
+        .get_comment_delimited_block_content('core/read-more',['content'=>pa_t(in_array($kind,['events','past'],true)?['See event details','Szczegóły wydarzenia']:['Read more','Czytaj dalej'],$l)],''),'ec-story-copy');
     $template=get_comment_delimited_block_content('core/post-template',['className'=>'ec-story-gallery','layout'=>['type'=>'default']],$card);
-    $empty=get_comment_delimited_block_content('core/query-no-results',[],ecs_youth_group(ecs_youth_text(pa_t($kind==='events'?['No upcoming events are published yet. Check back soon or follow us on Facebook.','Nie ma jeszcze opublikowanych wydarzeń. Zajrzyj wkrótce lub obserwuj nas na Facebooku.']:['No news yet.','Brak aktualności.'],$l)),'ec-empty'));
-    return get_comment_delimited_block_content('core/query',['queryId'=>$kind==='events'?32:($kind==='latest'?33:31),'query'=>$query,'className'=>'ec-query ec-query-stories'],'<div class="wp-block-query ec-query ec-query-stories">'.$template.$empty.'</div>');
+    $empty=get_comment_delimited_block_content('core/query-no-results',[],ecs_youth_group(ecs_youth_text(pa_t($kind==='past'?['No past events yet.','Brak minionych wydarzeń.']:($kind==='events'?['No upcoming events are published yet. Check back soon or follow us on Facebook.','Nie ma jeszcze opublikowanych wydarzeń. Zajrzyj wkrótce lub obserwuj nas na Facebooku.']:['No news yet.','Brak aktualności.']),$l)),'ec-empty'));
+    return get_comment_delimited_block_content('core/query',['queryId'=>['events'=>32,'latest'=>33,'past'=>34][$kind]??31,'query'=>$query,'className'=>'ec-query ec-query-stories'],'<div class="wp-block-query ec-query ec-query-stories">'.$template.$empty.'</div>');
+}
+/** Saturday School key dates as an editable table. DEMO dates until Polish Abroad confirms them. */
+function pa_dates(array $ctx): string {
+    $l=$ctx['lang']; $rows=[
+        ['2027-01-09',['Sat 9 January 2027','sob. 9 stycznia 2027'],['Spring term starts','Początek semestru wiosennego']],
+        ['2027-02-13',['Sat 13 February 2027','sob. 13 lutego 2027'],['Half-term: no school','Ferie: brak zajęć']],
+        ['2027-03-27',['27 March – 10 April 2027','27 marca – 10 kwietnia 2027'],['Easter break','Przerwa wielkanocna']],
+        ['2027-05-01',['Sat 1 May 2027','sob. 1 maja 2027'],['Constitution Day assembly','Akademia z okazji Święta Konstytucji 3 Maja']],
+        ['2027-06-19',['Sat 19 June 2027','sob. 19 czerwca 2027'],['End-of-year celebration and certificates','Zakończenie roku i świadectwa']],
+    ];
+    $body='';
+    foreach ($rows as $r) { $body.='<tr><td><time datetime="'.$r[0].'">'.esc_html(pa_t($r[1],$l)).'</time></td><td>'.esc_html(pa_t($r[2],$l)).'</td></tr>'; }
+    $head='<thead><tr><th scope="col">'.esc_html(pa_t(['Date','Data'],$l)).'</th><th scope="col">'.esc_html(pa_t(['What happens','Co się dzieje'],$l)).'</th></tr></thead>';
+    return get_comment_delimited_block_content('core/table',['className'=>'pa-dates','hasFixedLayout'=>false],
+        '<figure class="wp-block-table pa-dates"><table>'.$head.'<tbody>'.$body.'</tbody></table></figure>')
+        .pa_note($ctx,['Demo dates for review. Polish Abroad will confirm the real term dates before launch.','Przykładowe daty do przeglądu. Polish Abroad potwierdzi prawdziwe terminy przed uruchomieniem strony.']);
 }
 /** Child pages of "Our work" as Harbour programme cards. */
 function pa_work(array $ctx,int $limit=4): string {
@@ -319,7 +351,10 @@ function pa_render_page(string $key,array $page,array $ctx): string {
 
     case 'events':
         return pa_wrap('events',ecs_youth_intro($t(['Come together','Spotkajmy się']),$t(['Events','Wydarzenia']),$t(['Community events, celebrations and school dates, and how to take part.','Wydarzenia, święta i terminy szkolne oraz jak wziąć w nich udział.']),'ec-task-intro')
-            .ecs_youth_section($t(['What’s on','Co się dzieje']),$t(['Be part of it.','Bądź częścią wspólnoty.']),pa_posts($ctx,'events',12),'ec-stories')
+            .ecs_youth_section($t(['01 / Coming up','01 / Nadchodzące']),$t(['Be part of it.','Bądź częścią wspólnoty.']),pa_posts($ctx,'events',6),'ec-stories')
+            .ecs_youth_section($t(['02 / School calendar','02 / Kalendarz szkolny']),$t(['Saturday School dates, 2026–27.','Terminy szkoły sobotniej 2026–27.']),pa_dates($ctx),'ec-sage')
+            .ecs_youth_section($t(['03 / Past events','03 / Minione wydarzenia']),$t(['What we have shared.','Co już za nami.']),pa_posts($ctx,'past',6)
+                .pa_link($ctx,'gallery',$t(['See photographs in the gallery','Zobacz zdjęcia w galerii'])),'ec-stories pa-past')
             .pa_cta($ctx,['Organising something together?','Chcesz coś zorganizować razem z nami?'],['Partners and volunteers are always welcome.','Partnerzy i wolontariusze są zawsze mile widziani.'],'involved',['Get involved','Dołącz do nas']));
 
     case 'involved':
