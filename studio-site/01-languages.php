@@ -1,6 +1,6 @@
 <?php
 /** Polish Abroad on Elcomware Studio: enable English (default) and Polish through the retained Localization module. */
-wp_set_current_user(1);
+wp_set_current_user((int)(get_users(['role'=>'administrator','number'=>1,'fields'=>'ID'])[0]??1));
 $modules=array_unique(array_merge(ecs_features_modules(),['localization','navigation','icons','media']));
 if (!ecs_features_set_modules($modules)) { throw new RuntimeException('Could not enable Site Features modules.'); }
 if (!isset(ecs_locale_registry()['pl'])) {

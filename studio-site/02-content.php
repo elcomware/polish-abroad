@@ -6,7 +6,7 @@
  * Everything written here is ordinary editable WordPress content: no theme or plugin code.
  */
 defined('ABSPATH') || exit;
-wp_set_current_user(1);
+wp_set_current_user((int)(get_users(['role'=>'administrator','number'=>1,'fields'=>'ID'])[0]??1));
 require_once ABSPATH.'wp-admin/includes/file.php';
 require_once ABSPATH.'wp-admin/includes/media.php';
 require_once ABSPATH.'wp-admin/includes/image.php';
