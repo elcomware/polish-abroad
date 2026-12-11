@@ -272,7 +272,6 @@ body .pa-home-school .pa-feature-photo figcaption{color:#c9c5bb}
 .pa-album-head h2{font:400 clamp(28px,3vw,40px)/1.1 var(--ec-serif);color:#0b2a4f;margin:0}
 .pa-album-count{margin:0;font-size:14px;color:#4a5568}
 body .pa-album-grid.wp-block-gallery{gap:12px !important;margin:0}
-body .pa-album-grid.wp-block-gallery .wp-block-image img{aspect-ratio:4/3;object-fit:cover;height:100%}
 @media (max-width:781px){body .pa-album-grid.wp-block-gallery.columns-4 .wp-block-image{width:calc(50% - 6px) !important}}
 body .pa-album-grid.wp-block-gallery.has-nested-images figure.wp-block-image:not(#individual-image){flex-grow:0;width:calc(25% - 9px)}
 @media (max-width:781px){body .pa-album-grid.wp-block-gallery.has-nested-images figure.wp-block-image:not(#individual-image){width:calc(50% - 6px)}}
@@ -282,3 +281,28 @@ body .ec-mini-cta.ec-open-room .ec-cta-grid{background:#e9f0f8 !important;border
 body .ec-mini-cta.ec-open-room .ec-cta-grid::before,body .ec-mini-cta.ec-open-room .ec-cta-grid::after{display:none}
 body .ec-mini-cta.ec-open-room::before,body .ec-mini-cta.ec-open-room::after{display:none}
 .pa-gallery ~ .ec-status{max-width:min(1280px,calc(100% - 36px));margin-inline:auto !important;box-sizing:border-box}
+
+/* Gallery grid: a lead photo plus an even grid; clear hover and keyboard focus on every photo. */
+body .pa-album-grid.wp-block-gallery.has-nested-images{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:190px;gap:12px !important}
+body .pa-album-grid.wp-block-gallery.has-nested-images figure.wp-block-image:not(#individual-image){width:auto !important;margin:0 !important;position:relative;overflow:hidden;background:#dde1e8;height:100%}
+body .pa-album-grid.wp-block-gallery.has-nested-images figure.wp-block-image:first-child{grid-column:span 2;grid-row:span 2}
+body .pa-album-grid.wp-block-gallery .wp-block-image img{width:100% !important;height:100% !important;aspect-ratio:auto !important;object-fit:cover;transition:transform .35s ease}
+body .pa-album-grid .wp-block-image:hover img{transform:scale(1.04)}
+body .pa-album-grid .lightbox-trigger{opacity:1 !important;width:36px;height:36px;border-radius:2px !important;background:#071f3bcc !important;top:10px !important;right:10px !important}
+body .pa-album-grid .wp-block-image:has(button:focus-visible){outline:3px solid #c8102e;outline-offset:3px}
+@media (max-width:781px){body .pa-album-grid.wp-block-gallery.has-nested-images{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:130px}body .pa-album-grid.wp-block-gallery.has-nested-images figure.wp-block-image:not(#individual-image){width:auto !important}}
+/* Lightbox: dark stage, large previous/next/close controls usable by mouse, touch, keyboard and screen reader. */
+body .wp-lightbox-overlay .scrim{background-color:#071f3b !important}
+body .wp-lightbox-overlay :is(.wp-lightbox-close-button,.wp-lightbox-navigation-button){width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:#fff !important;border-radius:2px !important;fill:#0b2a4f !important;color:#0b2a4f;box-shadow:0 6px 20px #0006}
+body .wp-lightbox-overlay :is(.wp-lightbox-close-button,.wp-lightbox-navigation-button):hover{background:#ff8f99 !important}
+body .wp-lightbox-overlay :is(.wp-lightbox-close-button,.wp-lightbox-navigation-button):focus-visible{outline:3px solid #ff8f99;outline-offset:3px}
+body .wp-lightbox-overlay :is(.wp-lightbox-close-button,.wp-lightbox-navigation-button) svg{width:22px;height:22px}
+body .wp-lightbox-overlay .wp-lightbox-navigation-button-prev{left:24px !important}
+body .wp-lightbox-overlay .wp-lightbox-navigation-button-next{right:24px !important}
+body .wp-lightbox-overlay .wp-lightbox-close-button{top:20px !important;right:24px !important}
+@media (max-width:781px){body .wp-lightbox-overlay .wp-lightbox-navigation-button{top:auto !important;bottom:24px !important;transform:none !important}body .wp-lightbox-overlay .wp-lightbox-navigation-button-prev{left:calc(50% - 64px) !important}body .wp-lightbox-overlay .wp-lightbox-navigation-button-next{right:calc(50% - 64px) !important}}
+/* Fill every row: an 8-photo album widens its last photo; a 3-photo album has no lead photo. */
+body .pa-album-grid.wp-block-gallery.has-nested-images:has(> figure:first-child:nth-last-child(8)) > figure:last-child{grid-column:span 2}
+body .pa-album-grid.wp-block-gallery.has-nested-images:has(> figure:first-child:nth-last-child(3)){grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:240px}
+body .pa-album-grid.wp-block-gallery.has-nested-images > figure.wp-block-image:first-child:nth-last-child(3){grid-column:auto;grid-row:auto}
+@media (max-width:781px){body .pa-album-grid.wp-block-gallery.has-nested-images:has(> figure:first-child:nth-last-child(3)){grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:130px}body .pa-album-grid.wp-block-gallery.has-nested-images:has(> figure:first-child:nth-last-child(3)) > figure:first-child{grid-column:span 2;grid-row:span 2}}
