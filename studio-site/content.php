@@ -26,6 +26,15 @@ function pa_media_catalogue(): array {
     $web='Polish Abroad website photo library (photo-library/ in this repo). Confirm photo consent before launch.';
     $pass='Polish Abroad Saturday School website (photo-library/saturday-school). Confirm photo consent before launch.';
     return [
+        // Archive photographs for news and past events (old Polish Abroad sites and attributed partner publications).
+        'arch/new-address-holywell'=>['file'=>'archive/new-address-holywell.jpg','title'=>'Holywell building, Bishop Street','alt'=>'The Holywell DiverseCity building on Bishop Street, Derry/Londonderry.','credit'=>'Polish Abroad website, 2015.','folder'=>'News'],
+        'arch/end-of-year-2016'=>['file'=>'archive/end-of-year-2016.jpg','title'=>'End of the school year 2016','alt'=>'Saturday School pupils, teachers and families at the end-of-year celebration in a school hall.','credit'=>'Polish Abroad website, June 2016. Confirm photo consent before launch.','folder'=>'Events'],
+        'arch/lublin-krakow-2016'=>['file'=>'archive/lublin-krakow-2016.jpg','title'=>'Educational trip to Lublin and Kraków','alt'=>'Pupils and a teacher smiling together on the school trip to Poland.','credit'=>'Polish Abroad website, April 2016. Confirm photo consent before launch.','folder'=>'Events'],
+        'arch/glenveagh-2013'=>['file'=>'archive/glenveagh-2013.jpg','title'=>'Saturday School trip to Glenveagh','alt'=>'Children and adults in a rustic wooden shelter at Glenveagh National Park.','credit'=>'Polski Magazyn NI, issue 27, July 2013. Confirm reuse permission before launch.','folder'=>'Events'],
+        'arch/moorlough-angling-2013'=>['file'=>'archive/moorlough-angling-2013.jpg','title'=>'Angling day at Moorlough','alt'=>'An angler standing in the water at Moorlough lake.','credit'=>'Polski Magazyn NI, issue 25, May 2013. Confirm reuse permission before launch.','folder'=>'Events'],
+        'arch/wosp-2014'=>['file'=>'archive/wosp-2014.jpg','title'=>'School fundraiser for WOŚP','alt'=>'Volunteers and parents holding a sign with the amount raised for the Great Orchestra of Christmas Charity.','credit'=>'Polski Magazyn NI, issue 34, February 2014. Confirm reuse permission before launch.','folder'=>'Events'],
+        'arch/out-and-about-2025'=>['file'=>'archive/out-and-about-2025.jpg','title'=>'Out and About project residential','alt'=>'Participants from several community organisations at the Out and About residential, holding a thank-you sign for project funders.','credit'=>'Ireland Live / Derry Now, September 2025. Confirm reuse permission before launch.','folder'=>'News'],
+        'arch/workshop-council'=>['file'=>'archive/workshop-council.jpg','title'=>'Craft workshop','alt'=>'Children and a volunteer making crafts at a table covered with paper and decorations.','credit'=>'Derry City and Strabane District Council community directory, 2017. Confirm reuse permission before launch.','folder'=>'Community'],
         'logo'=>['file'=>'polish-abroad-logo.png','title'=>'Polish Abroad logo','alt'=>'Polish Abroad','credit'=>'Polish Abroad current logo.','folder'=>'Brand'],
         'hero-1'=>['file'=>'community-day.jpg','title'=>'Polish Abroad community day',
             'alt'=>'Families, children and volunteers gather outdoors with Polish Abroad and Saturday School banners and balloons.','credit'=>$web,'folder'=>'Community'],
@@ -117,6 +126,66 @@ function pa_content(): array {
             'body'=>['en'=>['The school year began with a welcome for new and returning pupils and their families.','See the photographs in our gallery.'],
                      'pl'=>['Rok szkolny rozpoczął się powitaniem nowych i powracających uczniów oraz ich rodzin.','Zobacz zdjęcia w naszej galerii.']],
             'note'=>['Past event, based on photographs from the Saturday School website. Wording to be approved by Polish Abroad.','Minione wydarzenie, na podstawie zdjęć ze strony szkoły sobotniej. Treść zatwierdzi Polish Abroad.']],
+        'out-and-about-2025'=>['kind'=>'news','date'=>'2025-09-03 10:00:00','image'=>'arch/out-and-about-2025',
+            'title'=>['en'=>'Polish Abroad joins the Out and About residential','pl'=>'Polish Abroad na wyjeździe projektu Out and About'],
+            'slug'=>['en'=>'out-and-about-residential-2025','pl'=>'wyjazd-out-and-about-2025'],
+            'excerpt'=>['en'=>'Polish Abroad took part in a residential with other local community groups as part of the Out and About project.','pl'=>'Polish Abroad wzięło udział w wyjeździe z innymi lokalnymi grupami w ramach projektu Out and About.'],
+            'body'=>['en'=>['Polish Abroad was one of several community organisations that took part in a residential run by the Out and About project, reported by Derry Now in September 2025.', 'Residentials like this help groups share experience, build friendships across communities and plan work together.'],'pl'=>['Polish Abroad było jedną z kilku organizacji społecznych, które wzięły udział w wyjeździe projektu Out and About, o czym we wrześniu 2025 roku pisał Derry Now.', 'Takie wyjazdy pomagają grupom wymieniać się doświadczeniem, budować przyjaźnie między społecznościami i wspólnie planować działania.']],
+            'note'=>['Based on public reporting by Derry Now (Ireland Live), September 2025. Wording to be approved by Polish Abroad.', 'Na podstawie publikacji Derry Now (Ireland Live), wrzesień 2025. Treść zatwierdzi Polish Abroad.']],
+        'enrolment-2023'=>['kind'=>'news','date'=>'2023-08-31 10:00:00','image'=>'gallery/school-year-start-2022-2',
+            'title'=>['en'=>'Enrolment open for the new Saturday School year','pl'=>'Zapisy na nowy rok w szkole sobotniej'],
+            'slug'=>['en'=>'saturday-school-enrolment','pl'=>'zapisy-szkola-sobotnia'],
+            'excerpt'=>['en'=>'Families can now register children for the new year at the Polish Abroad Saturday School.','pl'=>'Rodziny mogą już zapisywać dzieci na nowy rok w Szkole Sobotniej Polish Abroad.'],
+            'body'=>['en'=>['Registration is open for the new Saturday School year. Classes help children and young people learn Polish, explore Polish culture and make friends.', 'To ask about places and age groups, email info@polishabroad.co.uk or use the contact form on this website.'],'pl'=>['Trwają zapisy na nowy rok w szkole sobotniej. Zajęcia pomagają dzieciom i młodzieży uczyć się języka polskiego, poznawać polską kulturę i nawiązywać przyjaźnie.', 'Aby zapytać o wolne miejsca i grupy wiekowe, napisz na info@polishabroad.co.uk lub skorzystaj z formularza kontaktowego.']],
+            'note'=>['Archive item based on the earlier Polish Abroad websites. Wording to be approved by Polish Abroad.', 'Wpis archiwalny na podstawie wcześniejszych stron Polish Abroad. Treść zatwierdzi Polish Abroad.']],
+        'new-address-2015'=>['kind'=>'news','date'=>'2015-10-01 10:00:00','image'=>'arch/new-address-holywell',
+            'title'=>['en'=>'Our new address: Holywell DiverseCity on Bishop Street','pl'=>'Nasz nowy adres: Holywell DiverseCity przy Bishop Street'],
+            'slug'=>['en'=>'new-address-holywell','pl'=>'nowy-adres-holywell'],
+            'excerpt'=>['en'=>'Polish Abroad is now based at the Holywell DiverseCity Community Partnership building in the city centre.','pl'=>'Polish Abroad ma siedzibę w budynku Holywell DiverseCity Community Partnership w centrum miasta.'],
+            'body'=>['en'=>['Polish Abroad moved to the Holywell DiverseCity Community Partnership building at 10–14 Bishop Street, Derry/Londonderry BT48 6PW.', 'The building is home to several community organisations, which makes it easier to work with partners and to signpost families to the right help.'],'pl'=>['Polish Abroad przeniosło się do budynku Holywell DiverseCity Community Partnership przy 10–14 Bishop Street, Derry/Londonderry BT48 6PW.', 'W budynku działa kilka organizacji społecznych, co ułatwia współpracę z partnerami i kierowanie rodzin do właściwej pomocy.']],
+            'note'=>['Archive item based on the earlier Polish Abroad websites. Wording to be approved by Polish Abroad.', 'Wpis archiwalny na podstawie wcześniejszych stron Polish Abroad. Treść zatwierdzi Polish Abroad.']],
+        'reading-break-2022'=>['kind'=>'past','date'=>'2022-10-14 10:00:00','image'=>'gallery/reading-break-2022-1',
+            'title'=>['en'=>'Reading break at the Saturday School','pl'=>'Przerwa na czytanie w szkole sobotniej'],
+            'slug'=>['en'=>'reading-break-2022','pl'=>'przerwa-na-czytanie-2022'],
+            'excerpt'=>['en'=>'Pupils swapped lessons for books, games and chess during a reading break.','pl'=>'Uczniowie zamienili lekcje na książki, gry i szachy podczas przerwy na czytanie.'],
+            'event'=>['en'=>['October 2022', 'Saturday School, Derry/Londonderry', 'Pupils'],'pl'=>['Październik 2022', 'Szkoła sobotnia, Derry/Londonderry', 'Uczniowie']],
+            'body'=>['en'=>['The Saturday School held a reading break, with time for Polish books, board games and chess.', 'Reading for pleasure in Polish helps children keep up the language between lessons. See the photographs in our gallery.'],'pl'=>['W szkole sobotniej odbyła się przerwa na czytanie, z czasem na polskie książki, gry planszowe i szachy.', 'Czytanie po polsku dla przyjemności pomaga dzieciom utrzymać język między lekcjami. Zobacz zdjęcia w naszej galerii.']],
+            'note'=>['Archive item based on the earlier Polish Abroad websites. Wording to be approved by Polish Abroad.', 'Wpis archiwalny na podstawie wcześniejszych stron Polish Abroad. Treść zatwierdzi Polish Abroad.']],
+        'end-of-year-2016'=>['kind'=>'past','date'=>'2016-06-18 10:00:00','image'=>'arch/end-of-year-2016',
+            'title'=>['en'=>'End of the Saturday School year 2015–16','pl'=>'Zakończenie roku szkolnego 2015/2016'],
+            'slug'=>['en'=>'end-of-school-year-2016','pl'=>'zakonczenie-roku-2016'],
+            'excerpt'=>['en'=>'Pupils, teachers and families celebrated the end of the school year together.','pl'=>'Uczniowie, nauczyciele i rodziny wspólnie świętowali zakończenie roku szkolnego.'],
+            'event'=>['en'=>['June 2016', 'Saturday School, Derry/Londonderry', 'Pupils and families'],'pl'=>['Czerwiec 2016', 'Szkoła sobotnia, Derry/Londonderry', 'Uczniowie i rodziny']],
+            'body'=>['en'=>['The Saturday School closed its year with a celebration for pupils, teachers and families, with certificates for the children.', 'Thank you to every teacher and volunteer who made the year possible.'],'pl'=>['Szkoła sobotnia zakończyła rok uroczystością dla uczniów, nauczycieli i rodzin, z wręczeniem świadectw.', 'Dziękujemy wszystkim nauczycielom i wolontariuszom, dzięki którym ten rok był możliwy.']],
+            'note'=>['Archive item based on the earlier Polish Abroad websites. Wording to be approved by Polish Abroad.', 'Wpis archiwalny na podstawie wcześniejszych stron Polish Abroad. Treść zatwierdzi Polish Abroad.']],
+        'lublin-krakow-2016'=>['kind'=>'past','date'=>'2016-04-10 10:00:00','image'=>'arch/lublin-krakow-2016',
+            'title'=>['en'=>'Educational trip to Lublin and Kraków','pl'=>'Wycieczka edukacyjna do Lublina i Krakowa'],
+            'slug'=>['en'=>'trip-lublin-krakow-2016','pl'=>'wycieczka-lublin-krakow-2016'],
+            'excerpt'=>['en'=>'Saturday School pupils travelled to Poland to see Lublin and Kraków.','pl'=>'Uczniowie szkoły sobotniej pojechali do Polski, aby zwiedzić Lublin i Kraków.'],
+            'event'=>['en'=>['Spring 2016', 'Lublin and Kraków, Poland', 'Saturday School pupils'],'pl'=>['Wiosna 2016', 'Lublin i Kraków', 'Uczniowie szkoły sobotniej']],
+            'body'=>['en'=>['A group from the Saturday School travelled to Poland on an educational trip to Lublin and Kraków.', 'Seeing Polish history and culture first-hand brings classroom learning to life.'],'pl'=>['Grupa ze szkoły sobotniej wyjechała do Polski na wycieczkę edukacyjną do Lublina i Krakowa.', 'Poznawanie polskiej historii i kultury na miejscu ożywia to, czego dzieci uczą się na lekcjach.']],
+            'note'=>['Archive item based on the earlier Polish Abroad websites. Wording to be approved by Polish Abroad.', 'Wpis archiwalny na podstawie wcześniejszych stron Polish Abroad. Treść zatwierdzi Polish Abroad.']],
+        'wosp-2014'=>['kind'=>'past','date'=>'2014-01-12 10:00:00','image'=>'arch/wosp-2014',
+            'title'=>['en'=>'Saturday School fundraiser for the Great Orchestra of Christmas Charity','pl'=>'Szkoła sobotnia gra z Wielką Orkiestrą Świątecznej Pomocy'],
+            'slug'=>['en'=>'wosp-fundraiser-2014','pl'=>'wosp-2014'],
+            'excerpt'=>['en'=>'The school community raised money for WOŚP together with Polish Anglers NI.','pl'=>'Społeczność szkoły zbierała pieniądze dla WOŚP razem z Polish Anglers NI.'],
+            'event'=>['en'=>['January 2014', 'Saturday School, Derry/Londonderry', 'Open to all'],'pl'=>['Styczeń 2014', 'Szkoła sobotnia, Derry/Londonderry', 'Dla wszystkich']],
+            'body'=>['en'=>['The Saturday School joined the Great Orchestra of Christmas Charity (WOŚP) with a fundraising event, organised together with Polish Anglers NI, as reported by Polski Magazyn NI.', 'Thank you to everyone who gave and helped on the day.'],'pl'=>['Szkoła sobotnia zagrała z Wielką Orkiestrą Świątecznej Pomocy, organizując zbiórkę razem z Polish Anglers NI, o czym pisał Polski Magazyn NI.', 'Dziękujemy wszystkim, którzy wsparli zbiórkę i pomagali tego dnia.']],
+            'note'=>['Based on Polski Magazyn NI, issue 34 (February 2014). Wording to be approved by Polish Abroad.', 'Na podstawie Polskiego Magazynu NI, nr 34 (luty 2014). Treść zatwierdzi Polish Abroad.']],
+        'glenveagh-2013'=>['kind'=>'past','date'=>'2013-05-25 10:00:00','image'=>'arch/glenveagh-2013',
+            'title'=>['en'=>'Saturday School trip to Glenveagh National Park','pl'=>'Wycieczka szkoły sobotniej do Parku Narodowego Glenveagh'],
+            'slug'=>['en'=>'glenveagh-trip-2013','pl'=>'glenveagh-2013'],
+            'excerpt'=>['en'=>'Pupils and families spent a day exploring Glenveagh National Park in Donegal.','pl'=>'Uczniowie i rodziny spędzili dzień w Parku Narodowym Glenveagh w Donegal.'],
+            'event'=>['en'=>['25 May 2013', 'Glenveagh National Park, Co. Donegal', 'Pupils and families'],'pl'=>['25 maja 2013', 'Park Narodowy Glenveagh, hrabstwo Donegal', 'Uczniowie i rodziny']],
+            'body'=>['en'=>['On 25 May 2013 the Saturday School visited Glenveagh National Park in County Donegal for a day outdoors together.', 'School trips give families a chance to get to know each other outside the classroom.'],'pl'=>['25 maja 2013 roku szkoła sobotnia odwiedziła Park Narodowy Glenveagh w hrabstwie Donegal, spędzając razem dzień na świeżym powietrzu.', 'Wycieczki szkolne to okazja, by rodziny lepiej się poznały poza salą lekcyjną.']],
+            'note'=>['Based on Polski Magazyn NI, issue 27 (July 2013). Wording to be approved by Polish Abroad.', 'Na podstawie Polskiego Magazynu NI, nr 27 (lipiec 2013). Treść zatwierdzi Polish Abroad.']],
+        'moorlough-2013'=>['kind'=>'past','date'=>'2013-03-24 10:00:00','image'=>'arch/moorlough-angling-2013',
+            'title'=>['en'=>'Angling day at Moorlough with Polish Anglers NI','pl'=>'Dzień wędkarski nad Moorlough z Polish Anglers NI'],
+            'slug'=>['en'=>'moorlough-angling-2013','pl'=>'moorlough-wedkowanie-2013'],
+            'excerpt'=>['en'=>'A joint angling event with Polish Anglers NI at Moorlough lake.','pl'=>'Wspólne wydarzenie wędkarskie z Polish Anglers NI nad jeziorem Moorlough.'],
+            'event'=>['en'=>['24 March 2013', 'Moorlough', 'Open to all'],'pl'=>['24 marca 2013', 'Moorlough', 'Dla wszystkich']],
+            'body'=>['en'=>['On 24 March 2013 Polish Abroad and Polish Anglers NI held a joint angling event at Moorlough.', 'Partnerships with local Polish groups help more people take part in community life.'],'pl'=>['24 marca 2013 roku Polish Abroad i Polish Anglers NI zorganizowały wspólne wydarzenie wędkarskie nad Moorlough.', 'Współpraca z lokalnymi polskimi grupami pomaga większej liczbie osób włączyć się w życie społeczności.']],
+            'note'=>['Based on Polski Magazyn NI, issue 25 (May 2013). Wording to be approved by Polish Abroad.', 'Na podstawie Polskiego Magazynu NI, nr 25 (maj 2013). Treść zatwierdzi Polish Abroad.']],
     ],
     ];
 }
@@ -188,6 +257,30 @@ function pa_school_facts(array $ctx): string {
     return get_comment_delimited_block_content('core/table',['className'=>'pa-dates pa-glance','hasFixedLayout'=>false],
         '<figure class="wp-block-table pa-dates pa-glance"><table><tbody>'.$body.'</tbody></table></figure>')
         .pa_note($ctx,['Demo values for review. Polish Abroad will confirm times, venue, age groups and fees before launch.','Przykładowe dane do przeglądu. Polish Abroad potwierdzi godziny, miejsce, grupy wiekowe i opłaty przed uruchomieniem strony.']);
+}
+
+/** Reports and guides shown through Publications on the About page. Placeholders until Polish Abroad supplies the documents. */
+function pa_report_docs(): array {
+    return [
+        'annual-report'=>[['Annual report and accounts','Sprawozdanie roczne i finansowe'],['Our yearly report to the Charity Commission for Northern Ireland, with the year’s accounts.','Coroczne sprawozdanie dla Komisji ds. Organizacji Charytatywnych Irlandii Północnej wraz z rozliczeniem finansowym.']],
+        'project-summary'=>[['Stronger for Tomorrow: project summary','Stronger for Tomorrow: podsumowanie projektu'],['What the capacity-building project set out to do and what it has achieved so far.','Cele projektu rozwoju organizacji i jego dotychczasowe rezultaty.']],
+        'parent-guide'=>[['Saturday School guide for families','Przewodnik szkoły sobotniej dla rodzin'],['Practical information for new families: classes, drop-off and pick-up, and who to contact.','Praktyczne informacje dla nowych rodzin: zajęcia, przyprowadzanie i odbieranie dzieci oraz kontakty.']],
+    ];
+}
+/** Short history of Polish Abroad, from dated public sources. */
+function pa_history(array $ctx): string {
+    $l=$ctx['lang']; $rows=[
+        ['2008',['Polish Abroad is founded in Derry/Londonderry by volunteers.','Wolontariusze zakładają Polish Abroad w Derry/Londonderry.']],
+        ['2013',['Saturday School trips and joint events with Polish Anglers NI.','Wycieczki szkoły sobotniej i wspólne wydarzenia z Polish Anglers NI.']],
+        ['2015',['A new home at Holywell DiverseCity, Bishop Street, and a website for the Saturday School.','Nowa siedziba w Holywell DiverseCity przy Bishop Street i strona szkoły sobotniej.']],
+        ['2016',['An educational trip to Lublin and Kraków for Saturday School pupils.','Wycieczka edukacyjna uczniów szkoły sobotniej do Lublina i Krakowa.']],
+        ['2022',['Polish Independence Day celebrations and a reading break at the school.','Obchody Święta Niepodległości i przerwa na czytanie w szkole.']],
+        ['2026',['Stronger for Tomorrow, supported by Dormant Assets NI, strengthens how we work.','Projekt Stronger for Tomorrow, wspierany przez Dormant Assets NI, wzmacnia naszą organizację.']],
+    ];
+    $body='';
+    foreach ($rows as $r) { $body.='<tr><th scope="row">'.esc_html($r[0]).'</th><td>'.esc_html(pa_t($r[1],$l)).'</td></tr>'; }
+    return get_comment_delimited_block_content('core/table',['className'=>'pa-dates pa-glance pa-history','hasFixedLayout'=>false],
+        '<figure class="wp-block-table pa-dates pa-glance pa-history"><table><tbody>'.$body.'</tbody></table></figure>');
 }
 
 /** Saturday School key dates as an editable table. DEMO dates until Polish Abroad confirms them. */
@@ -299,6 +392,10 @@ function pa_render_page(string $key,array $page,array $ctx): string {
             .ecs_youth_section($t(['02 / Our people','02 / Nasi ludzie']),$t(['Run by volunteers, for the community.','Prowadzone przez wolontariuszy dla społeczności.']),
                 ecs_youth_text($t(['Our trustees, teachers and volunteers give their time to keep the school and community activities running.','Nasi członkowie zarządu, nauczyciele i wolontariusze poświęcają swój czas, aby prowadzić szkołę i działania społeczne.']))
                 .pa_note($ctx,['Team and volunteer profiles, with consented photographs, will be added by Polish Abroad.','Sylwetki zespołu i wolontariuszy, ze zdjęciami udostępnionymi za zgodą, doda Polish Abroad.']),'ec-sage')
+            .ecs_youth_section($t(['03 / Our story','03 / Nasza historia']),$t(['Milestones since 2008.','Najważniejsze momenty od 2008 roku.']),pa_history($ctx))
+            .ecs_youth_section($t(['04 / Reports and guides','04 / Raporty i przewodniki']),$t(['Read about our work.','Przeczytaj o naszej pracy.']),
+                get_comment_delimited_block_content('elcomware/publications',['limit'=>6,'layout'=>'list','topic'=>$l==='pl'?'raporty':'reports'],'')
+                .pa_note($ctx,['Placeholder list for review. Polish Abroad will add each document when it is approved.','Lista przykładowa do przeglądu. Polish Abroad doda każdy dokument po zatwierdzeniu.']),'ec-sage pa-docs')
             .pa_cta($ctx,['Bring your perspective.','Wnieś swoje doświadczenie.'],['There are many ways to contribute to community life.','Do życia społeczności można włączyć się na wiele sposobów.'],'involved',['Explore volunteering','Poznaj wolontariat']));
 
     case 'work':
@@ -341,6 +438,8 @@ function pa_render_page(string $key,array $page,array $ctx): string {
                 [['Events','Wydarzenia'],['Celebrations and meet-ups','Święta i spotkania'],['Polish traditions and community gatherings through the year.','Polskie tradycje i spotkania społeczności przez cały rok.'],'events',['See events','Zobacz wydarzenia']],
                 [['Volunteering','Wolontariat'],['Share a skill','Podziel się umiejętnościami'],['Help at events, at the school or behind the scenes.','Pomagaj przy wydarzeniach, w szkole lub za kulisami.'],'involved',['Volunteer with us','Zostań wolontariuszem']],
                 [['Partnerships','Partnerstwa'],['Work with us','Współpracuj z nami'],['Local organisations can partner with us on inclusion and community projects.','Lokalne organizacje mogą współpracować z nami przy projektach integracyjnych.'],'contact',['Talk to us','Porozmawiaj z nami']]],'ec-process-steps'),'ec-process ec-workbench')
+            .ecs_youth_section($t(['02 / Recent highlights','02 / Ostatnie wydarzenia']),$t(['What we have done together.','Co zrobiliśmy razem.']),pa_posts($ctx,'past',3)
+                .pa_link($ctx,'events',$t(['See all events','Zobacz wszystkie wydarzenia'])),'ec-stories pa-past')
             .pa_cta($ctx,['Want to help?','Chcesz pomóc?'],['Tell us what you enjoy doing.','Powiedz nam, co lubisz robić.'],'involved',['Get involved','Dołącz do nas']));
 
     case 'project':
@@ -430,7 +529,7 @@ function pa_render_page(string $key,array $page,array $ctx): string {
             .ecs_youth_section($t(['01 / Safeguarding','01 / Ochrona dzieci']),$t(['Everyone’s responsibility.','Odpowiedzialność nas wszystkich.']),
                 ecs_youth_text($t(['Polish Abroad is committed to safeguarding the children, young people and adults who take part in our activities. If you have a concern, please speak to a member of the team. If someone is in immediate danger, call 999.','Polish Abroad dba o bezpieczeństwo dzieci, młodzieży i dorosłych uczestniczących w naszych działaniach. Jeśli masz wątpliwości, porozmawiaj z członkiem zespołu. Jeśli komuś grozi bezpośrednie niebezpieczeństwo, dzwoń pod 999.'])))
             .ecs_youth_section($t(['02 / Documents','02 / Dokumenty']),$t(['Our policies and procedures.','Nasze zasady i procedury.']),
-                get_comment_delimited_block_content('elcomware/publications',['limit'=>12,'layout'=>'list'],'')
+                get_comment_delimited_block_content('elcomware/publications',['limit'=>12,'layout'=>'list','topic'=>$l==='pl'?'zasady-dokumenty':'policies'],'')
                 .pa_note($ctx,['Placeholder list for review. Polish Abroad will upload the approved PDF for each policy; until then each entry shows its summary only.','Lista przykładowa do przeglądu. Polish Abroad doda zatwierdzony plik PDF każdej polityki; do tego czasu widoczne jest tylko streszczenie.']),'ec-sage'));
 
     case 'privacy':

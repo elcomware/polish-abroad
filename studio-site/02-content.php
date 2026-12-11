@@ -115,23 +115,42 @@ if (defined('ECS_SITE_LAUNCH_OPTION') && function_exists('ecs_site_launch_settin
     ]));
 }
 
-/* ---------- 5b. Policy documents (Publications): placeholders until the real PDFs are uploaded ---------- */
+/* ---------- 5b. Publications: policy documents and reports, one topic per language. Placeholders until the real PDFs are uploaded ---------- */
+function pa_topic(string $slug,string $name,string $lang,?int $anchor=null): int {
+    $t=get_term_by('slug',$slug,'elco_pub_topic');
+    $id=$t?(int)$t->term_id:0;
+    if (!$id) { $r=wp_insert_term($name,'elco_pub_topic',['slug'=>$slug]); if (is_wp_error($r)) { throw new RuntimeException($r->get_error_message()); } $id=(int)$r['term_id']; }
+    else { wp_update_term($id,'elco_pub_topic',['name'=>$name]); }
+    if (function_exists('ecs_localization_term_assign')) {
+        $identity=ecs_localization_term_identity($id,'elco_pub_topic');
+        if (!$identity) { $r=ecs_localization_term_assign($id,'elco_pub_topic',$lang,$anchor); if (is_wp_error($r)) { throw new RuntimeException($r->get_error_message()); } }
+    }
+    return $id;
+}
+$topics=[];
+$topics['en']['policies']=pa_topic('policies','Policies','en');
+$topics['pl']['policies']=pa_topic('zasady-dokumenty','Zasady','pl',$topics['en']['policies']);
+$topics['en']['reports']=pa_topic('reports','Reports and guides','en');
+$topics['pl']['reports']=pa_topic('raporty','Raporty i przewodniki','pl',$topics['en']['reports']);
 $pubs=['en'=>[],'pl'=>[]]; $n=0;
-foreach (pa_policy_docs() as $key=>$doc) {
+foreach (['policies'=>pa_policy_docs(),'reports'=>pa_report_docs()] as $topic=>$docs) {
+  foreach ($docs as $key=>$doc) {
     $when=gmdate('Y-m-d H:i:s',strtotime('2026-12-01 10:00:00')-60*$n++);
     foreach ($langs as $lang) {
-        $i=$lang==='pl'?1:0;
-        $existing=get_posts(['post_type'=>'elco_publication','post_status'=>'any','numberposts'=>1,'meta_key'=>'_pa_key','meta_value'=>$lang.'.policy.'.$key]);
+        $i=$lang==='pl'?1:0; $mk=$lang.'.'.($topic==='policies'?'policy':'report').'.'.$key;
+        $existing=get_posts(['post_type'=>'elco_publication','post_status'=>'any','numberposts'=>1,'meta_key'=>'_pa_key','meta_value'=>$mk]);
         $args=['post_type'=>'elco_publication','post_status'=>'publish','post_title'=>$doc[0][$i],'post_date'=>$when,'post_excerpt'=>$doc[1][$i],
             'post_content'=>'<!-- wp:paragraph --><p>'.esc_html($doc[1][$i]).'</p><!-- /wp:paragraph --><!-- wp:paragraph {"className":"ec-demo-note"} --><p class="ec-demo-note">'.esc_html($lang==='pl'?'Dokument zostanie dodany przez Polish Abroad.':'Document to be added by Polish Abroad.').'</p><!-- /wp:paragraph -->'];
         if ($existing) { $args['ID']=$existing[0]->ID; }
         $id=$existing?wp_update_post(wp_slash($args),true):wp_insert_post(wp_slash($args),true);
         if (is_wp_error($id)) { throw new RuntimeException($id->get_error_message()); }
-        update_post_meta($id,'_pa_key',$lang.'.policy.'.$key);
-        $pubs[$lang][$key]=(int)$id;
-        $r=ecs_localization_assign($id,$lang,$lang==='pl'?$pubs['en'][$key]:null);
+        update_post_meta($id,'_pa_key',$mk);
+        wp_set_object_terms($id,[$topics[$lang][$topic]],'elco_pub_topic');
+        $pubs[$lang][$topic.$key]=(int)$id;
+        $r=ecs_localization_assign($id,$lang,$lang==='pl'?$pubs['en'][$topic.$key]:null);
         if (is_wp_error($r)) { throw new RuntimeException($r->get_error_message()); }
     }
+  }
 }
 
 /* ---------- 5. News and events: one category per language so lists never mix languages ---------- */
