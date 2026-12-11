@@ -331,6 +331,7 @@ function pa_render_page(string $key,array $page,array $ctx): string {
     case 'home':
         // Harbour's full-screen campaign hero: image slides with one editable message (Studio's Inspector can switch it to video).
         $slides='';
+        $scenes=[];
         // Scene photographs that show what Polish Abroad does, each with a short scene caption (edit both in the editor).
         foreach ([['gallery/independence-day-2022-5',['Heritage','Dziedzictwo'],['Independence Day on the school stage','Święto Niepodległości na szkolnej scenie']],
                   ['school',['Saturday School','Szkoła sobotnia'],['Story time in Polish','Czytanie po polsku']],
@@ -339,7 +340,13 @@ function pa_render_page(string $key,array $page,array $ctx): string {
                   ['arch/workshop-council',['Workshops','Warsztaty'],['Making things together','Wspólne tworzenie']],
                   ['hero-1',['Community','Społeczność'],['Families and volunteers, together','Rodziny i wolontariusze razem']]] as [$k,$tag,$line]) {
             if (empty($ctx['media'][$k])) { continue; }
-            $slides.=ecs_youth_group(pa_img($ctx,$k,'ec-hero-media').ecs_youth_group(ecs_youth_text($t($tag),'pa-scene-tag').ecs_youth_text($t($line),'pa-scene-line'),'pa-scene'),'ec-hero-slide');
+            $scenes[]=[$k,$tag,$line];
+        }
+        // Each slide carries a quiet line indicator (— — —) with its own dash lit; screen readers use the slideshow's own counter.
+        foreach ($scenes as $i=>[$k,$tag,$line]) {
+            $dash=''; foreach ($scenes as $j=>$_) { $dash.='<span'.($j===$i?' class="is-on"':'').'></span>'; }
+            $slides.=ecs_youth_group(pa_img($ctx,$k,'ec-hero-media').ecs_youth_group(ecs_youth_text($t($tag),'pa-scene-tag').ecs_youth_text($t($line),'pa-scene-line'),'pa-scene')
+                .get_comment_delimited_block_content('core/html',[],'<div class="pa-dashes" aria-hidden="true">'.$dash.'</div>'),'ec-hero-slide');
         }
         $title=get_comment_delimited_block_content('core/heading',['level'=>1,'className'=>'ec-campaign-title'],'<h1 class="wp-block-heading ec-campaign-title">'.$t(['A place to belong.<br><em>A community to grow with.</em>','Tu jest Twoje miejsce.<br><em>Rośnij razem z nami.</em>']).'</h1>');
         // Hero film (optional): when media/hero/hero-loop.mp4 exists the hero runs in video mode; the first photograph is its poster.
@@ -361,9 +368,9 @@ function pa_render_page(string $key,array $page,array $ctx): string {
                 .pa_actions($ctx,['school'=>$t(['Our Saturday School','Nasza szkoła sobotnia']),'work'=>$t(['Discover our work','Poznaj nasze działania'])]),'ec-wrap ec-hero-copy'),'ec-hero-overlay'),
             'ec-hero ec-hero-fullbleed pa-cine pa-cine--'.PA_HERO_STYLE.' ec-hero-mode-'.$mode,'section',['ecHeroMode'=>$mode,'metadata'=>['name'=>'Polish Abroad hero — images or video']]);
         $paths=ecs_youth_group(ecs_youth_text($t(['Find your starting point','Od czego zacząć']),'ec-kicker').ecs_youth_heading($t(['There is a place for you here.','Tutaj jest miejsce dla Ciebie.'])),'ec-path ec-path-title');
-        foreach ([['school',['01 / Families and learners','01 / Rodziny i uczniowie'],['Learn Polish at Saturday School','Nauka w szkole sobotniej'],'school'],
-                  ['support',['02 / Information and support','02 / Informacja i wsparcie'],['Find help and information','Znajdź pomoc i informacje'],'support'],
-                  ['volunteer',['03 / Volunteers and partners','03 / Wolontariusze i partnerzy'],['Give your time and skills','Podziel się czasem i umiejętnościami'],'involved']] as $r) {
+        foreach ([['school',['Families and learners','Rodziny i uczniowie'],['Learn Polish at Saturday School','Nauka w szkole sobotniej'],'school'],
+                  ['support',['Information and support','Informacja i wsparcie'],['Find help and information','Znajdź pomoc i informacje'],'support'],
+                  ['volunteer',['Volunteers and partners','Wolontariusze i partnerzy'],['Give your time and skills','Podziel się czasem i umiejętnościami'],'involved']] as $r) {
             $paths.=ecs_youth_group(ecs_youth_text($t($r[1]),'ec-kicker').ecs_youth_heading($t($r[2]),3).pa_link($ctx,$r[3],$t(['Explore this route','Zobacz więcej'])),'ec-path pa-ico pa-ico--'.$r[0]);
         }
         $body=$hero.ecs_youth_group(ecs_youth_group($paths,'ec-wrap ec-pathways'),'ec-pathways-section','section');
@@ -631,7 +638,7 @@ function pa_render_post(array $post,string $lang): string {
  *  (the Social Icons block): add YouTube, Instagram etc. there when Polish Abroad has them. Verified 2026-12: Facebook only. */
 function pa_social_links(array $ctx,string $class): string {
     $l=$ctx['lang'];
-    $links=[['facebook','https://www.facebook.com/polishabroadNI/','Facebook'],['mail','mailto:info@polishabroad.co.uk',pa_t(['Email us','Napisz e-mail'],$l)]];
+    $links=[['facebook','https://www.facebook.com/polishabroadNI/','Facebook']]; // social channels only (email lives in the footer)
     $inner='';
     foreach ($links as [$service,$url,$label]) {
         $inner.=get_comment_delimited_block_content('core/social-link',['url'=>$url,'service'=>$service,'label'=>$label],'');
