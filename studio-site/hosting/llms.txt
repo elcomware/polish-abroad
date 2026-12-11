@@ -1,0 +1,31 @@
+# Polish Abroad
+
+> Polish Abroad is a volunteer-run registered charity (NIC102361) in Derry/Londonderry, Northern Ireland. Since 2008 it has run a Polish Saturday School for children and young people, offered information and signposting to Polish families, and organised community events. The website is bilingual (English and Polish).
+
+Contact: info@polishabroad.co.uk
+Address: Holywell DiverseCity Community Partnership, 10–14 Bishop Street, Derry/Londonderry BT48 6PW
+
+## Main pages (English)
+
+- [About us](https://www.polishabroad.co.uk/en/about/): who we are and how the charity is run
+- [Saturday School](https://www.polishabroad.co.uk/en/our-work/saturday-school/): Polish language and culture classes, how to join
+- [Information and support](https://www.polishabroad.co.uk/en/our-work/community-support/): information and signposting for families
+- [Community life](https://www.polishabroad.co.uk/en/our-work/community-life/): celebrations and volunteering
+- [Stronger for Tomorrow](https://www.polishabroad.co.uk/en/our-work/stronger-for-tomorrow/): our capacity-building project
+- [Events](https://www.polishabroad.co.uk/en/events/): upcoming events, school calendar and past events
+- [News](https://www.polishabroad.co.uk/en/news/)
+- [Gallery](https://www.polishabroad.co.uk/en/gallery/)
+- [Take part](https://www.polishabroad.co.uk/en/take-part/) and [Volunteer](https://www.polishabroad.co.uk/en/take-part/volunteer/)
+- [Enquiries](https://www.polishabroad.co.uk/en/enquiries/)
+- [Policies and safeguarding](https://www.polishabroad.co.uk/en/policies/)
+
+## Strony główne (polski)
+
+- [Strona główna](https://www.polishabroad.co.uk/pl/)
+- [Szkoła sobotnia](https://www.polishabroad.co.uk/pl/nasze-dzialania/szkola-sobotnia/)
+- [Wydarzenia](https://www.polishabroad.co.uk/pl/wydarzenia/)
+- [Zapytania](https://www.polishabroad.co.uk/pl/zapytania/)
+
+## Optional
+
+- [Sitemap](https://www.polishabroad.co.uk/wp-sitemap.xml)
