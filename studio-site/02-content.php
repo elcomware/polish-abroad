@@ -67,6 +67,8 @@ foreach ($C['pages'] as $key=>$page) {
         if (is_wp_error($id)) { throw new RuntimeException($key.': '.$id->get_error_message()); }
         update_post_meta($id,'_pa_key',$lang.'.'.$key);
         update_post_meta($id,'_wp_page_template',$page['template']??'preset-page');
+        // Search description for this language edition (Site Features Localization SEO field).
+        update_post_meta($id,'_ecs_locale_seo_summary',wp_slash(trim(($page['excerpt'][$lang]??'').' '.($lang==='pl'?'Polish Abroad, Derry/Londonderry.':'Polish Abroad, Derry/Londonderry.'))));
         // Site Features matches its native enquiry form to this stored identity (a language suffix is allowed).
         if (!empty($page['form_id'])) { update_post_meta($id,'_ecs_catalogue_id',$page['form_id'].($lang==='pl'?'-pl':'')); }
         if (!empty($page['image'])) { set_post_thumbnail($id,$M[$page['image']]); }
@@ -104,6 +106,7 @@ foreach ($C['posts'] as $key=>$post) {
         if (is_wp_error($id)) { throw new RuntimeException($id->get_error_message()); }
         update_post_meta($id,'_pa_key',$lang.'.'.$key);
         wp_set_post_categories($id,[$terms[$lang][$post['kind']]]);
+        update_post_meta($id,'_ecs_locale_seo_summary',wp_slash($post['excerpt'][$lang]));
         if (!empty($post['image'])) { set_post_thumbnail($id,$M[$post['image']]); }
         $posts[$lang][$key]=(int)$id;
         $r=ecs_localization_assign($id,$lang,$lang==='pl'?$posts['en'][$key]:null);

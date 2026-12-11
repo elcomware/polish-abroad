@@ -88,7 +88,7 @@ html{scroll-behavior:smooth}
 /* Buttons: Polish red for the main action, navy outline for the second. */
 .ec-preset--youth .wp-block-button:not(.is-style-outline) .wp-block-button__link{background:#c8102e;color:#fff;border:1px solid #c8102e}
 .ec-preset--youth .wp-block-button:not(.is-style-outline) .wp-block-button__link:hover{background:#a50d26;border-color:#a50d26;color:#fff}
-.ec-preset--youth .ec-hero-overlay .is-style-outline .wp-block-button__link,.ec-preset--youth .ec-open-room .is-style-outline .wp-block-button__link{color:#fff;border-color:#ffffffb3}
+.ec-preset--youth .ec-hero-overlay .is-style-outline .wp-block-button__link{color:#fff;border-color:#ffffffb3}
 .ec-preset--youth .ec-textlink a{color:var(--ec-ink);border-bottom:2px solid #c8102e;padding-bottom:1px}
 .ec-pathways .ec-textlink a,.ec-hero-overlay .ec-textlink a{color:#fff}
 
@@ -128,3 +128,15 @@ body .ec-preset--youth .ec-programme-records .ec-card-copy::before{content:'';wi
 body .ec-preset--youth .ec-programme-records .wp-block-read-more{background:#c8102e;border-color:#c8102e;color:#fff;border-radius:2px}
 body .ec-preset--youth .ec-programme-records .wp-block-read-more:hover{background:#a50d26;border-color:#a50d26}
 .ec-preset--youth .ec-story-copy .wp-block-read-more{border-radius:2px}
+body .ec-preset--youth .ec-story-gallery .ec-story-copy{background:#fff;color:var(--ec-ink)}
+body .ec-preset--youth .ec-story-gallery .ec-story-copy .wp-block-post-excerpt__excerpt{color:#4a5568}
+body .ec-preset--youth .ec-story-gallery .ec-story-copy .wp-block-post-title,body .ec-preset--youth .ec-story-gallery .ec-story-copy .wp-block-post-title a{color:var(--ec-ink);font-family:var(--ec-serif);font-weight:400}
+body .ec-preset--youth .ec-story-gallery .wp-block-read-more{background:transparent;color:var(--ec-ink);border:0;border-bottom:2px solid #c8102e;padding:0 0 2px}
+
+/* Event facts (date, venue, entry) at the top of an event post. */
+.ec-event-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 28px;background:var(--ec-deep);color:#fff;border-radius:6px;overflow:hidden}
+.ec-event-facts .ec-signal-item{padding:18px 22px;border-inline-start:1px solid #ffffff26}
+.ec-event-facts .ec-signal-item:first-child{border:0}
+.ec-event-facts .ec-kicker{color:#ff8f99;margin:0 0 6px}
+.ec-event-facts p{margin:0}
+@media (max-width:640px){.ec-event-facts{grid-template-columns:1fr}.ec-event-facts .ec-signal-item{border-inline-start:0;border-top:1px solid #ffffff26}}
