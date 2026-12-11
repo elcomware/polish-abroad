@@ -120,8 +120,8 @@ function pa_icon(string $key): string { return get_comment_delimited_block_conte
 
 /** Native post list, scoped to one category (and so one language). */
 function pa_posts(array $ctx,string $kind,int $limit=6): string {
-    $l=$ctx['lang']; $id=(int)$ctx['terms'][$kind];
-    $query=['perPage'=>$limit,'pages'=>0,'offset'=>0,'postType'=>'post','order'=>'desc','orderBy'=>'date','inherit'=>false,'sticky'=>'','taxQuery'=>['category'=>[$id]]];
+    $l=$ctx['lang']; $ids=$kind==='latest'?[(int)$ctx['terms']['news'],(int)$ctx['terms']['events']]:[(int)$ctx['terms'][$kind]];
+    $query=['perPage'=>$limit,'pages'=>0,'offset'=>0,'postType'=>'post','order'=>'desc','orderBy'=>'date','inherit'=>false,'sticky'=>'','taxQuery'=>['category'=>$ids]];
     $card=get_comment_delimited_block_content('core/post-featured-image',['isLink'=>false,'aspectRatio'=>'4/3'],'')
         .ecs_youth_group(get_comment_delimited_block_content('core/post-date',['format'=>'j F Y'],'')
         .get_comment_delimited_block_content('core/post-title',['level'=>3,'isLink'=>true],'')
@@ -129,7 +129,7 @@ function pa_posts(array $ctx,string $kind,int $limit=6): string {
         .get_comment_delimited_block_content('core/read-more',['content'=>pa_t($kind==='events'?['See event details','Szczegóły wydarzenia']:['Read more','Czytaj dalej'],$l)],''),'ec-story-copy');
     $template=get_comment_delimited_block_content('core/post-template',['className'=>'ec-story-gallery','layout'=>['type'=>'default']],$card);
     $empty=get_comment_delimited_block_content('core/query-no-results',[],ecs_youth_group(ecs_youth_text(pa_t($kind==='events'?['No upcoming events are published yet. Check back soon or follow us on Facebook.','Nie ma jeszcze opublikowanych wydarzeń. Zajrzyj wkrótce lub obserwuj nas na Facebooku.']:['No news yet.','Brak aktualności.'],$l)),'ec-empty'));
-    return get_comment_delimited_block_content('core/query',['queryId'=>$kind==='events'?32:31,'query'=>$query,'className'=>'ec-query ec-query-stories'],'<div class="wp-block-query ec-query ec-query-stories">'.$template.$empty.'</div>');
+    return get_comment_delimited_block_content('core/query',['queryId'=>$kind==='events'?32:($kind==='latest'?33:31),'query'=>$query,'className'=>'ec-query ec-query-stories'],'<div class="wp-block-query ec-query ec-query-stories">'.$template.$empty.'</div>');
 }
 /** Child pages of "Our work" as Harbour programme cards. */
 function pa_work(array $ctx,int $limit=4): string {
@@ -162,13 +162,54 @@ function pa_render_page(string $key,array $page,array $ctx): string {
             $paths.=ecs_youth_group(ecs_youth_text($t($r[1]),'ec-kicker').ecs_youth_heading($t($r[2]),3).pa_link($ctx,$r[3],$t(['Explore this route','Zobacz więcej'])),'ec-path pa-ico pa-ico--'.$r[0]);
         }
         $body=$hero.ecs_youth_group(ecs_youth_group($paths,'ec-wrap ec-pathways'),'ec-pathways-section','section');
-        $body.=ecs_youth_section($t(['01 / What we do','01 / Co robimy']),$t(['Our roots are Polish. Our welcome is for everyone.','Nasze korzenie są polskie. Zapraszamy wszystkich.']),
-            ecs_youth_text($t(['Polish Abroad is a volunteer-led, non-profit organisation supporting the Polish and wider Central and Eastern European community in Northern Ireland.','Polish Abroad to organizacja non-profit prowadzona przez wolontariuszy, wspierająca społeczność polską oraz społeczności Europy Środkowej i Wschodniej w Irlandii Północnej.']),'ec-section-description').pa_work($ctx,4),'ec-programmes-section ec-workbench');
-        $body.=ecs_youth_section($t(['02 / News and events','02 / Aktualności i wydarzenia']),$t(['Keep in touch with what’s happening.','Bądź na bieżąco.']),
-            pa_link($ctx,'news',$t(['All news','Wszystkie aktualności'])).pa_link($ctx,'events',$t(['All events','Wszystkie wydarzenia'])).pa_posts($ctx,'news',3),'ec-stories ec-sage');
-        $body.=ecs_youth_group(ecs_youth_group(ecs_youth_group(ecs_youth_text('03 / Stronger for Tomorrow','ec-kicker').ecs_youth_heading($t(['Building a stronger future, together.','Razem budujemy silniejszą przyszłość.'])),'ec-cta-copy')
-            .ecs_youth_group(ecs_youth_text($t(['Our capacity-building project strengthens our digital confidence, governance, leadership and long-term sustainability. It is supported through Dormant Assets NI funding delivered by The National Lottery Community Fund.','Nasz projekt rozwoju organizacji wzmacnia kompetencje cyfrowe, zarządzanie, przywództwo i długoterminową stabilność. Jest wspierany ze środków Dormant Assets NI, przekazywanych przez The National Lottery Community Fund.']),'ec-lede')
-            .pa_actions($ctx,['project'=>$t(['About the project','O projekcie']),'involved'=>$t(['Get involved','Dołącz do nas'])]),'ec-support-copy'),'ec-wrap ec-cta-grid'),'ec-campaign ec-open-room','section');
+        // A. Who we are: statement, photograph and plain facts.
+        $kick=static fn(array $x)=>ecs_youth_text($t($x),'pa-kicker');
+        $facts='';
+        foreach ([[['2008','2008'],['Serving the community since','Działamy dla społeczności od']],
+                  [['Saturdays','Soboty'],['Polish school in term time','Polska szkoła w czasie roku szkolnego']],
+                  [['EN · PL','EN · PL'],['Help in Polish and English','Pomoc po polsku i po angielsku']],
+                  [['NIC102361','NIC102361'],['Registered charity, run by volunteers','Organizacja charytatywna prowadzona przez wolontariuszy']]] as $f) {
+            $facts.=ecs_youth_group(ecs_youth_text($t($f[0]),'pa-fact-value').ecs_youth_text($t($f[1]),'pa-fact-label'),'pa-fact');
+        }
+        $body.=ecs_youth_group(ecs_youth_group(
+            ecs_youth_group($kick(['About Polish Abroad','O Polish Abroad'])
+                .ecs_youth_heading($t(['Our roots are Polish. Our welcome is for everyone.','Nasze korzenie są polskie. Zapraszamy wszystkich.']))
+                .ecs_youth_text($t(['Polish Abroad is a volunteer-led, non-profit organisation in Derry/Londonderry. Since 2008 we have helped Polish and wider Central and Eastern European families settle, learn and take part in life in Northern Ireland, while keeping their language and culture close.','Polish Abroad to prowadzona przez wolontariuszy organizacja non-profit w Derry/Londonderry. Od 2008 roku pomagamy polskim rodzinom oraz rodzinom z Europy Środkowej i Wschodniej zadomowić się, uczyć i uczestniczyć w życiu Irlandii Północnej, zachowując bliskość z własnym językiem i kulturą.']),'pa-lede')
+                .pa_link($ctx,'about',$t(['Read our story','Poznaj naszą historię'])),'pa-intro-copy')
+            .pa_img($ctx,'community','pa-intro-photo'),'ec-wrap pa-intro')
+            .ecs_youth_group($facts,'ec-wrap pa-facts'),'pa-home-intro','section');
+        // B. What we do: four equal, plain cards.
+        $cards='';
+        foreach ([['school',['Saturday School','Szkoła sobotnia'],['Polish language, culture and friendship for children and young people.','Język polski, kultura i przyjaźnie dla dzieci i młodzieży.'],'school'],
+                  ['support',['Information and support','Informacja i wsparcie'],['Clear information and signposting about services and rights.','Jasne informacje i wskazówki dotyczące usług i praw.'],'support'],
+                  ['community',['Community life','Życie społeczności'],['Celebrations, events and volunteering that bring people together.','Święta, wydarzenia i wolontariat, które łączą ludzi.'],'community'],
+                  ['project',['Stronger for Tomorrow','Stronger for Tomorrow'],['Our project to strengthen skills, leadership and sustainability.','Nasz projekt rozwijający umiejętności, przywództwo i trwałość organizacji.'],'project']] as $c) {
+            $cards.=ecs_youth_group(ecs_youth_heading($t($c[1]),3).ecs_youth_text($t($c[2])).pa_link($ctx,$c[3],$t(['Learn more','Dowiedz się więcej'])),'pa-work-card pa-ico pa-ico--'.$c[0]);
+        }
+        $body.=ecs_youth_group(ecs_youth_group(ecs_youth_group($kick(['What we do','Co robimy']).ecs_youth_heading($t(['Learning, support and community, in one place.','Edukacja, wsparcie i społeczność w jednym miejscu.'])),'pa-section-head')
+            .ecs_youth_group($cards,'pa-work-grid'),'ec-wrap'),'pa-home-work','section');
+        // C. Saturday School feature.
+        $points='';
+        foreach ([['Lessons in Polish for different age groups','Lekcje po polsku dla różnych grup wiekowych'],['Culture, traditions and national celebrations','Kultura, tradycje i święta narodowe'],['A safe, friendly place to make friends','Bezpieczne, przyjazne miejsce do nawiązywania przyjaźni']] as $pt) {
+            $points.=ecs_youth_text($t($pt),'pa-point');
+        }
+        $body.=ecs_youth_group(ecs_youth_group(pa_img($ctx,'school','pa-feature-photo')
+            .ecs_youth_group($kick(['Saturday School','Szkoła sobotnia'])
+                .ecs_youth_heading($t(['Keeping Polish alive, one Saturday at a time.','Pielęgnujemy język polski, sobota po sobocie.']))
+                .ecs_youth_text($t(['Our school helps children and young people grow up confident in two languages and proud of where they come from.','Nasza szkoła pomaga dzieciom i młodzieży dorastać pewnie w dwóch językach i z dumą z własnych korzeni.']),'pa-lede')
+                .ecs_youth_group($points,'pa-points')
+                .pa_actions($ctx,['school'=>$t(['About the school','O szkole']),'contact'=>$t(['Ask about a place','Zapytaj o miejsce'])]),'pa-feature-copy'),'ec-wrap pa-feature'),'pa-home-school','section');
+        // D. Latest news and events.
+        $body.=ecs_youth_group(ecs_youth_group(ecs_youth_group(ecs_youth_group($kick(['News and events','Aktualności i wydarzenia']).ecs_youth_heading($t(['Latest from our community.','Najnowsze z naszej społeczności.'])),'pa-section-head')
+                .ecs_youth_group(pa_link($ctx,'news',$t(['All news','Wszystkie aktualności'])).pa_link($ctx,'events',$t(['All events','Wszystkie wydarzenia'])),'pa-head-links'),'pa-head-row')
+            .pa_posts($ctx,'latest',3),'ec-wrap'),'pa-home-news','section');
+        // E. Project and funder acknowledgement.
+        $body.=ecs_youth_group(ecs_youth_group(
+            ecs_youth_group($kick(['Stronger for Tomorrow','Stronger for Tomorrow'])
+                .ecs_youth_heading($t(['Building a stronger organisation for the next generation.','Budujemy silniejszą organizację dla kolejnego pokolenia.']))
+                .ecs_youth_text($t(['A capacity-building project to strengthen our digital skills, governance, leadership and long-term sustainability.','Projekt rozwojowy wzmacniający nasze umiejętności cyfrowe, zarządzanie, przywództwo i długoterminową stabilność.'])),'pa-project-copy')
+            .ecs_youth_group(ecs_youth_text($t(['Supported by','Wspierane przez']),'pa-fund-label').ecs_youth_text('Dormant Assets NI','pa-fund-name').ecs_youth_text('The National Lottery Community Fund','pa-fund-name')
+                .pa_link($ctx,'project',$t(['About the project','O projekcie'])),'pa-fund'),'ec-wrap pa-project'),'pa-home-project','section');
         return pa_wrap('home',$body);
 
     case 'about':
