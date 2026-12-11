@@ -449,3 +449,15 @@ header.wp-block-template-part > .ec-language-picker--disclosure ul a[aria-curren
 header.wp-block-template-part > .ec-language-picker--disclosure ul a:focus-visible{outline:2px solid #0055a5;outline-offset:-3px}
 header.wp-block-template-part > .ec-language-picker--disclosure ul a:not([aria-current=page])::after{content:none}
 header.wp-block-template-part > .ec-language-picker--disclosure ul::before{content:"Language · Język";display:block;padding:8px 16px 10px;margin-bottom:4px;border-bottom:1px solid #e6e9ee;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5b6475}
+/* Compact top-bar language button: short code, full names only in the menu */
+header.wp-block-template-part > .ec-language-picker--disclosure summary{gap:6px;padding:0 10px;min-height:44px;font-size:12px;letter-spacing:.1em}
+header.wp-block-template-part > .ec-language-picker--disclosure summary svg{width:14px;height:14px}
+header.wp-block-template-part > .ec-language-picker--disclosure summary span{font-size:0}
+header.wp-block-template-part > .ec-language-picker--disclosure summary span::before{content:"EN";font-size:12px}
+html[lang^="pl"] header.wp-block-template-part > .ec-language-picker--disclosure summary span::before{content:"PL"}
+header.wp-block-template-part > .ec-language-picker--disclosure ul{min-width:160px;top:calc(100% + 4px);padding:4px 0}
+header.wp-block-template-part > .ec-language-picker--disclosure ul::before{padding:6px 14px 7px;margin-bottom:2px;font-size:10px}
+header.wp-block-template-part > .ec-language-picker--disclosure ul a{min-block-size:34px;padding:0 14px;font-size:13px}
+header.wp-block-template-part > .ec-language-picker--disclosure ul a[aria-current=page]::after{width:8px;height:4px}
+header.wp-block-template-part:has(> .ec-language-picker--disclosure) .ec-utility-links{margin-right:90px}
+@media (max-width:781px){header.wp-block-template-part:has(> .ec-language-picker--disclosure) .ec-utility-links{margin-right:0}}
