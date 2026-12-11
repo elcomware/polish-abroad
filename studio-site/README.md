@@ -18,7 +18,7 @@ On Windows with Laragon, follow [LARAGON.md](LARAGON.md).
 
 - **Slideshow** (default when there is no film): six scene photographs (performance, story time, folk costume, chess, workshop, community) with slow zoom and pan, crossfades and a short scene caption. The Pause button also stops the zoom; it stays still when the visitor's device asks for reduced motion. Change the style with `PA_HERO_STYLE` in `content.php` (`kenburns`, `fade` or `still`), or later with the hero block's Additional CSS class `pa-cine--kenburns`, `pa-cine--fade` or `pa-cine--still`.
 - **Film**: put `hero-loop.mp4` (wide), `hero-loop-mobile.mp4` (portrait, used on phones) and `hero-poster.jpg` in `media/hero/` and run `02-content.php` again. The hero then plays the film, silent and looping, with a Pause button. `PA_HERO_MODE` (`auto`, `video`, `images`) forces one or the other; admins can also switch in the hero block's settings.
-- `media/hero/` is git-ignored on purpose: the film shows identifiable pupils and this repository is public. Add it to the live site only after Polish Abroad confirms photo consent.
+- The film in `media/hero/` is a client demo (Polish Saturday School archive photographs, made by Codex). It shows identifiable pupils: confirm Polish Abroad's photo consent before it goes on a live site, and remove it from this repository after the review.
 
 ## What is still needed from Polish Abroad
 
