@@ -410,26 +410,8 @@ function pa_footer(array $ctx): string {
     $a=static fn(string $url,string $label,bool $ext=false)=>'<a href="'.esc_url($url).'"'.($ext?' rel="noopener"':'').'>'.esc_html($label).'</a>';
     $list=static function(array $rows) use ($para,$a): string { $o=''; foreach ($rows as $r) { $o.=$para('pa-footer-link',$a($r[0],$r[1],!empty($r[2]))); } return $o; };
     $col=static fn(string $title,string $sub,string $links)=>ecs_youth_group(get_comment_delimited_block_content('core/heading',['level'=>2],'<h2 class="wp-block-heading">'.esc_html($title).'</h2>')
-        .$para('pa-footer-sub',esc_html($sub)).$links,'pa-footer-column');
-    $band=ecs_youth_group(ecs_youth_group(
-        ecs_youth_group(get_comment_delimited_block_content('core/heading',['level'=>2],'<h2 class="wp-block-heading">'.esc_html($t(['Stay close to the community.','Bądź blisko naszej społeczności.'])).'</h2>')
-            .$para('pa-footer-band-text',esc_html($t(['Follow Polish Abroad on Facebook for news, photos and events, or write to us in Polish or English.','Obserwuj Polish Abroad na Facebooku, aby być na bieżąco, lub napisz do nas po polsku albo po angielsku.']))),'pa-footer-band-copy')
-        .pa_actions($ctx,['contact'=>$t(['Contact us','Napisz do nas'])])
-        .$para('pa-footer-band-social',$a('https://www.facebook.com/polishabroadNI/',$t(['Follow us on Facebook','Obserwuj nas na Facebooku']),true)),
-        'ec-wrap pa-footer-band-inner'),'pa-footer-band','section');
-    $brand=ecs_youth_group(get_comment_delimited_block_content('core/site-logo',['width'=>180,'className'=>'pa-footer-logo'],'')
-        .$para('pa-footer-name',esc_html($t(['Polish Abroad · Polish Saturday School and community organisation','Polish Abroad · Polska Szkoła Sobotnia i organizacja społeczna'])))
-        .$para('pa-footer-mission',esc_html($t(['A volunteer-led, non-profit organisation supporting the Polish and wider Central and Eastern European community in Northern Ireland since 2008.','Organizacja non-profit prowadzona przez wolontariuszy, wspierająca społeczność polską oraz społeczności Europy Środkowej i Wschodniej w Irlandii Północnej od 2008 roku.'])))
-        .ecs_youth_group($ico('utility.location').$para('',esc_html($t(['Derry/Londonderry, Northern Ireland','Derry/Londonderry, Irlandia Północna']))),'pa-footer-contact')
-        .ecs_youth_group($ico('utility.mail').$para('',$a('mailto:info@polishabroad.co.uk','info@polishabroad.co.uk')),'pa-footer-contact')
-        .ecs_youth_group($ico('utility.language').$para('',esc_html($t(['We reply in Polish and English','Odpowiadamy po polsku i po angielsku']))),'pa-footer-contact'),'pa-footer-brand');
-    $cols=$col($t(['Discover','Poznaj']),$t(['Learning, support and community life.','Edukacja, wsparcie i życie społeczności.']),
-            $list([[$u['school'],$t(['Saturday School','Szkoła sobotnia'])],[$u['support'],$t(['Information and support','Informacja i wsparcie'])],[$u['community'],$t(['Community life','Życie społeczności'])],[$u['news'],$t(['News','Aktualności'])],[$u['events'],$t(['Events','Wydarzenia'])]]))
-        .$col($t(['Take part','Działaj z nami']),$t(['Give time, partner with us or get in touch.','Pomagaj, współpracuj lub napisz do nas.']),
-            $list([[$u['volunteer'],$t(['Volunteer','Wolontariat'])],[$u['give'],$t(['Support our work','Wesprzyj nas'])],[$u['contact'],$t(['Contact us','Kontakt'])],[$u['about'],$t(['About us','O nas'])]]))
-        .$col('Stronger for Tomorrow',$t(['Supported through Dormant Assets NI funding delivered by The National Lottery Community Fund.','Wspierany ze środków Dormant Assets NI, przekazywanych przez The National Lottery Community Fund.']),
-            $list([[$u['project'],$t(['About the project','O projekcie'])],[$u['policies'],$t(['Policies and safeguarding','Zasady i ochrona dzieci'])]]));
-    // Newsletter sign-up under the three link columns. Newsletters need a separate provider (Studio does not include one):
+        .$links,'pa-footer-column');
+    // Newsletter sign-up in the footer band. Newsletters need a separate provider (Studio does not include one):
     // set PA_NEWSLETTER_ACTION to the provider's form URL (Mailchimp, Brevo and MailerLite all accept an EMAIL field).
     // Until then the form opens an email to the office, so no sign-up is lost.
     $nl_action=PA_NEWSLETTER_ACTION!==''?PA_NEWSLETTER_ACTION:'mailto:info@polishabroad.co.uk?subject='.rawurlencode('Newsletter sign-up');
@@ -442,14 +424,25 @@ function pa_footer(array $ctx): string {
         .'<label class="pa-newsletter-consent"><input type="checkbox" name="CONSENT" value="yes" required> <span>'
         .esc_html($t(['I agree to receive Polish Abroad emails and can unsubscribe at any time. See our','Zgadzam się na otrzymywanie e-maili od Polish Abroad i mogę zrezygnować w każdej chwili. Zobacz naszą']))
         .' <a href="'.esc_url($u['privacy']).'">'.esc_html($t(['privacy notice','informację o prywatności'])).'</a>.</span></label></form>';
-    $news=ecs_youth_group(
-        ecs_youth_group($ico('utility.mail')
-            .get_comment_delimited_block_content('core/heading',['level'=>2],'<h2 class="wp-block-heading">'.esc_html($t(['Newsletter','Newsletter'])).'</h2>')
-            .$para('pa-newsletter-text',esc_html($t(['Saturday School dates, community events and news, about once a month, in English and Polish.','Terminy szkoły sobotniej, wydarzenia i aktualności, mniej więcej raz w miesiącu, po polsku i po angielsku.']))),'pa-newsletter-copy')
-        .get_comment_delimited_block_content('core/html',[],$nl_form),'pa-newsletter');
-    $main=ecs_youth_group($brand.$cols.$news,'ec-wrap pa-footer-main');
+    $band=ecs_youth_group(ecs_youth_group(
+        ecs_youth_group(get_comment_delimited_block_content('core/heading',['level'=>2],'<h2 class="wp-block-heading">'.esc_html($t(['Get our newsletter.','Zapisz się do newslettera.'])).'</h2>')
+            .$para('pa-footer-band-text',esc_html($t(['School dates, events and news, about once a month.','Terminy szkoły, wydarzenia i aktualności, mniej więcej raz w miesiącu.']))),'pa-footer-band-copy')
+        .get_comment_delimited_block_content('core/html',[],$nl_form)
+        .$para('pa-footer-band-social',$a('https://www.facebook.com/polishabroadNI/',$t(['Follow us on Facebook','Obserwuj nas na Facebooku']),true)),
+        'ec-wrap pa-footer-band-inner'),'pa-footer-band','section');
+    $brand=ecs_youth_group(get_comment_delimited_block_content('core/site-logo',['width'=>180,'className'=>'pa-footer-logo'],'')
+        .$para('pa-footer-name','Polish Abroad')
+        .ecs_youth_group($ico('utility.location').$para('pa-footer-address','Holywell DiverseCity Community Partnership<br>10–14 Bishop Street<br>Derry/Londonderry BT48 6PW'),'pa-footer-contact')
+        .ecs_youth_group($ico('utility.mail').$para('',$a('mailto:info@polishabroad.co.uk','info@polishabroad.co.uk')),'pa-footer-contact'),'pa-footer-brand');
+    $cols=$col($t(['Discover','Poznaj']),$t(['Learning, support and community life.','Edukacja, wsparcie i życie społeczności.']),
+            $list([[$u['school'],$t(['Saturday School','Szkoła sobotnia'])],[$u['support'],$t(['Information and support','Informacja i wsparcie'])],[$u['community'],$t(['Community life','Życie społeczności'])],[$u['news'],$t(['News','Aktualności'])],[$u['events'],$t(['Events','Wydarzenia'])]]))
+        .$col($t(['Take part','Działaj z nami']),$t(['Give time, partner with us or get in touch.','Pomagaj, współpracuj lub napisz do nas.']),
+            $list([[$u['volunteer'],$t(['Volunteer','Wolontariat'])],[$u['give'],$t(['Support our work','Wesprzyj nas'])],[$u['contact'],$t(['Contact us','Kontakt'])],[$u['about'],$t(['About us','O nas'])]]))
+        .$col('Stronger for Tomorrow',$t(['Supported through Dormant Assets NI funding delivered by The National Lottery Community Fund.','Wspierany ze środków Dormant Assets NI, przekazywanych przez The National Lottery Community Fund.']),
+            $list([[$u['project'],$t(['About the project','O projekcie'])],[$u['policies'],$t(['Policies and safeguarding','Zasady i ochrona dzieci'])]]));
+    $main=ecs_youth_group($brand.$cols,'ec-wrap pa-footer-main');
     $legal=ecs_youth_group(ecs_youth_group(
-        $para('pa-footer-copy','© '.gmdate('Y').' Polish Abroad. '.esc_html($t(['All rights reserved.','Wszelkie prawa zastrzeżone.'])))
+        $para('pa-footer-copy','© '.gmdate('Y').' Polish Abroad. '.esc_html($t(['Registered charity NIC102361.','Organizacja charytatywna nr NIC102361.'])))
         .$para('pa-footer-small',$a($u['privacy'],$t(['Privacy and cookies','Prywatność i cookie'])).$a($u['accessibility'],$t(['Accessibility','Dostępność'])).$a($u['policies'],$t(['Policies','Zasady'])))
         .$para('pa-footer-credit',esc_html($t(['Website by','Strona:'])).' '.$a('https://github.com/elcomware','Elcomware')),'ec-wrap pa-footer-legal-inner'),'pa-footer-legal');
     $top=get_comment_delimited_block_content('core/paragraph',['className'=>'ec-back-top'],'<p class="ec-back-top"><a href="#ec-top">'.esc_html($t(['Back to top','Na górę'])).'</a></p>');
