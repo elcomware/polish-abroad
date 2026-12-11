@@ -26,7 +26,7 @@ cd polish-abroad-repo
 git checkout studio-rebuild
 ```
 
-(After PR 1 is merged, stay on `main` instead.)
+(PR 1 is merged, so `main` has everything; you can skip the checkout line.)
 
 ## 4. Run the three setup steps
 
@@ -52,9 +52,32 @@ Each step prints one line:
 
 - `Harbour: complete, created 17`
 - `Languages: en, pl; default en`
-- `Pages: 34; posts: 10; media: 32`
+- `Pages: 34; posts: 28; media: 44`
 
 Or run `..\polish-abroad-repo\studio-site\setup-laragon.bat` from the site folder, which runs all three.
+
+## Update an existing copy
+
+If you already built the site in Laragon, you don't need to start again.
+
+1. **Get the latest scripts.** In Laragon's terminal:
+   ```
+   cd C:\laragon\www\polish-abroad-repo
+   git checkout main
+   git pull
+   ```
+2. **Update the theme and Site Features to rc.28.** Studio will not overwrite installed packages, so update them directly. Use the two ZIPs from the project files (`elcomware-base-0.5.1-rc.28.zip` and `elcomware-site-features-0.5.1-rc.28.zip`; they are also inside the Studio ZIP under `elcomware-studio/bundles/`).
+   - **Plugins → Add New → Upload Plugin**, choose `elcomware-site-features-0.5.1-rc.28.zip`, then click **Replace current with uploaded**.
+   - **Appearance → Themes → Add New → Upload Theme**, choose `elcomware-base-0.5.1-rc.28.zip`, then click **Replace current with uploaded**.
+3. **Re-apply the content.** Run only step 02. It updates pages, menus, header, footer, styles and media in place, and doesn't duplicate anything:
+   ```
+   cd C:\laragon\www\polishabroad
+   wp eval-file ..\polish-abroad-repo\studio-site\02-content.php
+   ```
+   It prints `Pages: 34; posts: 28; media: 44`. (The 44 includes the hero film.)
+4. Reload http://polishabroad.test with **Ctrl+F5**.
+
+Don't run 00 or 01 again on an existing copy. 00 stops with "ecs_package_conflict" once the theme is newer than the Studio plugin, which is expected.
 
 ## 5. Look at it
 
