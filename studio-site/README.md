@@ -14,6 +14,10 @@ On Windows with Laragon, follow [LARAGON.md](LARAGON.md).
 3. `wp eval-file studio-site/01-languages.php` turns on English (default) and Polish through Site Features Localization, plus the Media folders module.
 4. `wp eval-file studio-site/02-content.php` loads the bilingual content, real photos, logo, and the EN/PL header and footer. You can run it again safely: it updates the records it created.
 
+## Home hero film (optional)
+
+The home hero is ready for a background film. Save it as `media/hero/hero-loop.mp4` (H.264, silent, 10–20 second loop, 1920×1080, under about 8 MB) and run `02-content.php` again. The hero then plays the film with a Pause button, and uses the first hero photograph as its poster and fallback. Without the file, the hero shows the photographs. Admins can switch between photographs and film in the hero block's settings.
+
 ## What is still needed from Polish Abroad
 
 - Photo consent. The site now uses five photographs from `photo-library/` (the two Polish Abroad websites), resized to 2,000 px or less with EXIF removed, plus two Facebook images on the card competition story. Many show children, so Polish Abroad should confirm it is happy for each one to be used before launch.

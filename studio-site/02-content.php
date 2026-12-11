@@ -225,6 +225,10 @@ foreach ($langs as $lang) {
 $source=file_get_contents(get_theme_file_path('templates/programme-detail.html'));
 $source=preg_replace('~<!-- wp:paragraph \{"className":"ec-kicker"\} --><p class="ec-kicker">Programme / Harbour</p><!-- /wp:paragraph -->\s*~','',$source);
 $source=preg_replace('~<!-- wp:group \{"className":"ec-wrap","layout":\{"type":"default"\}\} -->\s*<div class="wp-block-group ec-wrap"><!-- wp:paragraph \{"className":"ec-dynamic-note"\}.*?</div><!-- /wp:group -->\s*~s','',$source);
+// Full-width page hero: the featured image fills the band behind the title (same look as the other inner pages).
+$source=str_replace('<!-- wp:post-featured-image {"aspectRatio":"1.37"} /-->','',$source);
+$source=str_replace(['<!-- wp:group {"tagName":"section","className":"ec-dynamic-hero","layout":{"type":"default"}} -->'."\n".'<section class="wp-block-group ec-dynamic-hero">'],
+    ['<!-- wp:group {"tagName":"section","className":"ec-dynamic-hero pa-head","layout":{"type":"default"}} -->'."\n".'<section class="wp-block-group ec-dynamic-hero pa-head"><!-- wp:post-featured-image {"className":"pa-head-media"} /-->'],$source);
 $theme=get_stylesheet();
 $found=get_posts(['post_type'=>'wp_template','post_status'=>'any','name'=>'programme-detail','numberposts'=>1,'tax_query'=>[['taxonomy'=>'wp_theme','field'=>'name','terms'=>$theme]]]);
 $args=['post_type'=>'wp_template','post_status'=>'publish','post_name'=>'programme-detail','post_title'=>'Programme detail','post_content'=>$source];

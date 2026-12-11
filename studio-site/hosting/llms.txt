@@ -15,8 +15,8 @@ Address: Holywell DiverseCity Community Partnership, 10–14 Bishop Street, Derr
 - [Events](https://www.polishabroad.co.uk/en/events/): upcoming events, school calendar and past events
 - [News](https://www.polishabroad.co.uk/en/news/)
 - [Gallery](https://www.polishabroad.co.uk/en/gallery/)
-- [Get involved](https://www.polishabroad.co.uk/en/get-involved/) and [Volunteer](https://www.polishabroad.co.uk/en/get-involved/volunteer/)
-- [Contact](https://www.polishabroad.co.uk/en/contact/)
+- [Take part](https://www.polishabroad.co.uk/en/take-part/) and [Volunteer](https://www.polishabroad.co.uk/en/take-part/volunteer/)
+- [Enquiries](https://www.polishabroad.co.uk/en/enquiries/)
 - [Policies and safeguarding](https://www.polishabroad.co.uk/en/policies/)
 
 ## Strony główne (polski)
@@ -24,7 +24,7 @@ Address: Holywell DiverseCity Community Partnership, 10–14 Bishop Street, Derr
 - [Strona główna](https://www.polishabroad.co.uk/pl/)
 - [Szkoła sobotnia](https://www.polishabroad.co.uk/pl/nasze-dzialania/szkola-sobotnia/)
 - [Wydarzenia](https://www.polishabroad.co.uk/pl/wydarzenia/)
-- [Kontakt](https://www.polishabroad.co.uk/pl/kontakt/)
+- [Zapytania](https://www.polishabroad.co.uk/pl/zapytania/)
 
 ## Optional
 

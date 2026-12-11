@@ -25,7 +25,7 @@ function pa_media_catalogue(): array {
     $fb='Polish Abroad, public Facebook post (accessed 11 Dec 2026). Replace with approved original before launch.';
     $web='Polish Abroad website photo library (photo-library/ in this repo). Confirm photo consent before launch.';
     $pass='Polish Abroad Saturday School website (photo-library/saturday-school). Confirm photo consent before launch.';
-    return [
+    $c=[
         // Archive photographs for news and past events (old Polish Abroad sites and attributed partner publications).
         'arch/new-address-holywell'=>['file'=>'archive/new-address-holywell.jpg','title'=>'Holywell building, Bishop Street','alt'=>'The Holywell DiverseCity building on Bishop Street, Derry/Londonderry.','credit'=>'Polish Abroad website, 2015.','folder'=>'News'],
         'arch/end-of-year-2016'=>['file'=>'archive/end-of-year-2016.jpg','title'=>'End of the school year 2016','alt'=>'Saturday School pupils, teachers and families at the end-of-year celebration in a school hall.','credit'=>'Polish Abroad website, June 2016. Confirm photo consent before launch.','folder'=>'Events'],
@@ -36,6 +36,8 @@ function pa_media_catalogue(): array {
         'arch/out-and-about-2025'=>['file'=>'archive/out-and-about-2025.jpg','title'=>'Out and About project residential','alt'=>'Participants from several community organisations at the Out and About residential, holding a thank-you sign for project funders.','credit'=>'Ireland Live / Derry Now, September 2025. Confirm reuse permission before launch.','folder'=>'News'],
         'arch/community-meeting-2015'=>['file'=>'archive/community-meeting-2015.jpg','title'=>'Community meeting, 2015','alt'=>'Polish Abroad representatives with community and civic leaders outside a historic stone building.','credit'=>'Derry Now, July 2015. Confirm reuse permission before launch.','folder'=>'Community'],
         'arch/workshop-council'=>['file'=>'archive/workshop-council.jpg','title'=>'Craft workshop','alt'=>'Children and a volunteer making crafts at a table covered with paper and decorations.','credit'=>'Derry City and Strabane District Council community directory, 2017. Confirm reuse permission before launch.','folder'=>'Community'],
+        // Optional cinematic hero film. Drop media/hero/hero-loop.mp4 (H.264, muted, 10–20 s loop, ≤ 8 MB, 1920×1080)
+        // into this folder and re-run 02-content.php: the home hero switches to video, with hero-1 as poster and fallback.
         'logo'=>['file'=>'polish-abroad-logo.png','title'=>'Polish Abroad logo','alt'=>'Polish Abroad','credit'=>'Polish Abroad current logo.','folder'=>'Brand'],
         'hero-1'=>['file'=>'community-day.jpg','title'=>'Polish Abroad community day',
             'alt'=>'Families, children and volunteers gather outdoors with Polish Abroad and Saturday School banners and balloons.','credit'=>$web,'folder'=>'Community'],
@@ -52,6 +54,10 @@ function pa_media_catalogue(): array {
         'card'=>['file'=>'school-creative-work.jpg','title'=>'Saturday School pupil’s Christmas card',
             'alt'=>'A colourful Christmas card made by a Polish Abroad Saturday School pupil.','credit'=>$fb,'folder'=>'Saturday School'],
     ];
+    if (is_file(__DIR__.'/media/hero/hero-loop.mp4')) {
+        $c['hero-video']=['file'=>'hero/hero-loop.mp4','title'=>'Polish Abroad hero film','alt'=>'','credit'=>'Polish Abroad hero film. Confirm consent for everyone shown before launch.','folder'=>'Brand'];
+    }
+    return $c;
 }
 
 /** [en, pl] pairs keep both languages side by side for reviewers. */
@@ -80,10 +86,10 @@ function pa_content(): array {
         'news'=>$p(['News','Aktualności'],['news','aktualnosci'],['Stories and updates from our community.','Historie i informacje z naszej społeczności.']),
         'events'=>$p(['Events','Wydarzenia'],['events','wydarzenia'],['Community events and how to take part.','Wydarzenia społeczności i jak wziąć w nich udział.']),
         'gallery'=>$p(['Gallery','Galeria'],['gallery','galeria'],['Photographs from our school and community events.','Zdjęcia z życia szkoły i wydarzeń społeczności.']),
-        'involved'=>$p(['Get involved','Dołącz do nas'],['get-involved','dolacz-do-nas'],['Volunteer, partner with us or support our work.','Zostań wolontariuszem, współpracuj z nami lub wesprzyj nasze działania.']),
+        'involved'=>$p(['Take part','Działaj z nami'],['take-part','dzialaj-z-nami'],['Volunteer, partner with us or support our work.','Zostań wolontariuszem, współpracuj z nami lub wesprzyj nasze działania.']),
         'volunteer'=>$p(['Volunteer enquiry','Zgłoszenie wolontariusza'],['volunteer','wolontariat'],['Tell us how you would like to help.','Napisz, jak chcesz pomóc.'],['parent'=>'involved','form_id'=>'youth.contact-volunteer']),
         'give'=>$p(['Support our work','Wesprzyj nas'],['support-us','wesprzyj-nas'],['Ways to support Polish Abroad.','Jak wesprzeć Polish Abroad.']),
-        'contact'=>$p(['Contact us','Kontakt'],['contact','kontakt'],['Questions about the school, activities or volunteering.','Pytania o szkołę, działania lub wolontariat.'],['form_id'=>'youth.contact']),
+        'contact'=>$p(['Enquiries','Zapytania'],['enquiries','zapytania'],['Questions about the school, activities or volunteering.','Pytania o szkołę, działania lub wolontariat.'],['form_id'=>'youth.contact']),
         'policies'=>$p(['Policies and safeguarding','Zasady i ochrona dzieci'],['policies','zasady'],['Our safeguarding commitment and organisation policies.','Nasze zobowiązania dotyczące ochrony dzieci i zasady organizacji.']),
         'privacy'=>$p(['Privacy and cookies','Prywatność i pliki cookie'],['privacy','prywatnosc'],['How we handle your information.','Jak przetwarzamy Twoje dane.']),
         'accessibility'=>$p(['Accessibility','Dostępność'],['accessibility','dostepnosc'],['How we make this website usable for more people.','Jak dbamy o dostępność tej strony.']),
@@ -202,9 +208,10 @@ function pa_img(array $ctx,string $key,string $class=''): string {
         '<figure class="wp-block-image size-full '.esc_attr($classes).'"><img src="'.esc_url($url).'" alt="'.esc_attr($alt).'" class="wp-image-'.$id.'"/><figcaption class="wp-element-caption">'.esc_html($cap).'</figcaption></figure>');
 }
 function pa_inner(array $ctx,string $label,string $title,string $intro,string $image,array $actions=[]): string {
-    $crumb=pa_link($ctx,'home',$ctx['lang']==='pl'?'Strona główna':'Home');
-    $body=ecs_youth_group(ecs_youth_text($label,'ec-kicker').ecs_youth_heading($title,1).ecs_youth_text($intro,'ec-lede').pa_actions($ctx,$actions),'ec-inner-copy').($image?pa_img($ctx,$image):'');
-    return ($crumb?ecs_youth_group($crumb,'ec-wrap ec-breadcrumb'):'').ecs_youth_group(ecs_youth_group($body,'ec-wrap ec-inner-grid'),'ec-inner-hero','section');
+    // Full-width page hero: the photograph fills the band and the text sits over it (swap the image in the editor).
+    $crumb=ecs_youth_group(pa_link($ctx,'home',$ctx['lang']==='pl'?'Strona główna':'Home'),'ec-breadcrumb pa-head-crumb');
+    $copy=ecs_youth_group($crumb.ecs_youth_text($label,'ec-kicker').ecs_youth_heading($title,1).ecs_youth_text($intro,'ec-lede').pa_actions($ctx,$actions),'ec-inner-copy');
+    return ecs_youth_group(($image?pa_img($ctx,$image,'pa-head-media'):'').ecs_youth_group($copy,'ec-wrap ec-inner-grid'),'ec-inner-hero pa-head','section');
 }
 function pa_cta(array $ctx,array $title,array $copy,string $key,array $label): string {
     $l=$ctx['lang'];
@@ -308,6 +315,11 @@ function pa_work(array $ctx,int $limit=4): string {
         ['"content":"Zobacz więcej"','Brak opublikowanych działań.'],$html):$html;
 }
 
+/** Give a section a stable anchor (used by the menus), e.g. /saturday-school/#parents. */
+function pa_anchor(string $id,string $html): string {
+    $html=preg_replace('/<!-- wp:group \{/','<!-- wp:group {"anchor":"'.$id.'",',$html,1);
+    return preg_replace('/<(section|div) class="wp-block-group/','<$1 id="'.$id.'" class="wp-block-group',$html,1);
+}
 function pa_wrap(string $key,string $body): string { return ecs_youth_group($body,'ec-preset ec-preset--youth ec-page-'.$key); }
 
 function pa_render_page(string $key,array $page,array $ctx): string {
@@ -318,12 +330,20 @@ function pa_render_page(string $key,array $page,array $ctx): string {
         $slides='';
         foreach (['hero-1','hero-2','hero-3'] as $k) { if (!empty($ctx['media'][$k])) { $slides.=ecs_youth_group(pa_img($ctx,$k,'ec-hero-media'),'ec-hero-slide'); } }
         $title=get_comment_delimited_block_content('core/heading',['level'=>1,'className'=>'ec-campaign-title'],'<h1 class="wp-block-heading ec-campaign-title">'.$t(['A place to belong.<br><em>A community to grow with.</em>','Tu jest Twoje miejsce.<br><em>Rośnij razem z nami.</em>']).'</h1>');
+        // Hero film (optional): when media/hero/hero-loop.mp4 exists the hero runs in video mode; the first photograph is its poster.
+        // Admins can switch between photographs and film in the block's Inspector (Hero media), and replace the film in the Video block.
+        $film='';
+        if (!empty($ctx['media']['hero-video']) && ($src=wp_get_attachment_url((int)$ctx['media']['hero-video'])) && ($poster=wp_get_attachment_url((int)$ctx['media']['hero-1']))) {
+            $film=get_comment_delimited_block_content('core/video',['id'=>(int)$ctx['media']['hero-video'],'className'=>'ec-hero-film','loop'=>true,'muted'=>true,'playsInline'=>true,'preload'=>'metadata','poster'=>$poster,'src'=>$src],
+                '<figure class="wp-block-video ec-hero-film"><video loop muted playsinline poster="'.esc_url($poster).'" preload="metadata" src="'.esc_url($src).'"></video></figure>');
+        }
+        $mode=$film!==''?'video':'images';
         $hero=ecs_youth_group(ecs_youth_group(ecs_youth_group($slides,'ec-hero-track'),'ec-hero-images','div',['metadata'=>['name'=>'Hero photographs']])
-            .ecs_youth_group('','ec-hero-video','div',['metadata'=>['name'=>'Hero video (optional)']])
+            .ecs_youth_group($film,'ec-hero-video','div',['metadata'=>['name'=>'Hero film (optional)']])
             .ecs_youth_group(ecs_youth_group(ecs_youth_text($t(['Polish Abroad · Derry/Londonderry · since 2008','Polish Abroad · Derry/Londonderry · od 2008 roku']),'ec-kicker').$title
                 .ecs_youth_text($t(['Connecting Polish heritage with life in Northern Ireland, through our Saturday School, community support and shared celebrations.','Łączymy polskie dziedzictwo z życiem w Irlandii Północnej poprzez szkołę sobotnią, wsparcie społeczności i wspólne świętowanie.']),'ec-lede')
                 .pa_actions($ctx,['school'=>$t(['Our Saturday School','Nasza szkoła sobotnia']),'work'=>$t(['Discover our work','Poznaj nasze działania'])]),'ec-wrap ec-hero-copy'),'ec-hero-overlay'),
-            'ec-hero ec-hero-fullbleed ec-hero-mode-images','section',['ecHeroMode'=>'images','metadata'=>['name'=>'Polish Abroad hero — images or video']]);
+            'ec-hero ec-hero-fullbleed pa-cine ec-hero-mode-'.$mode,'section',['ecHeroMode'=>$mode,'metadata'=>['name'=>'Polish Abroad hero — images or video']]);
         $paths=ecs_youth_group(ecs_youth_text($t(['Find your starting point','Od czego zacząć']),'ec-kicker').ecs_youth_heading($t(['There is a place for you here.','Tutaj jest miejsce dla Ciebie.'])),'ec-path ec-path-title');
         foreach ([['school',['01 / Families and learners','01 / Rodziny i uczniowie'],['Learn Polish at Saturday School','Nauka w szkole sobotniej'],'school'],
                   ['support',['02 / Information and support','02 / Informacja i wsparcie'],['Find help and information','Znajdź pomoc i informacje'],'support'],
@@ -384,46 +404,46 @@ function pa_render_page(string $key,array $page,array $ctx): string {
     case 'about':
         return pa_wrap('about',pa_inner($ctx,$t(['About Polish Abroad','O Polish Abroad']),$t(['Our story is a shared one.','Nasza historia jest wspólna.']),
             $t(['Polish Abroad brings people together through language, culture, learning and community life in Derry/Londonderry.','Polish Abroad łączy ludzi poprzez język, kulturę, edukację i życie społeczne w Derry/Londonderry.']),'community',['work'=>$t(['Discover our work','Poznaj nasze działania'])])
-            .ecs_youth_section($t(['01 / Since 2008','01 / Od 2008 roku']),$t(['Rooted in Derry/Londonderry.','Zakorzenieni w Derry/Londonderry.']),
+            .pa_anchor('mission',ecs_youth_section($t(['01 / Since 2008','01 / Od 2008 roku']),$t(['Rooted in Derry/Londonderry.','Zakorzenieni w Derry/Londonderry.']),
                 ecs_youth_text($t(['Established in 2008, Polish Abroad is a volunteer-led, non-profit community organisation supporting the Polish and wider Central and Eastern European community in Northern Ireland.','Polish Abroad, założone w 2008 roku, to organizacja społeczna non-profit prowadzona przez wolontariuszy, wspierająca społeczność polską oraz społeczności Europy Środkowej i Wschodniej w Irlandii Północnej.']),'ec-section-description')
                 .pa_panels($ctx,[
                     [['Learn','Nauka'],['Language and heritage','Język i dziedzictwo'],['Our Saturday School connects children and young people with Polish language and culture.','Szkoła sobotnia łączy dzieci i młodzież z językiem i kulturą polską.'],'school',['Saturday School','Szkoła sobotnia']],
                     [['Support','Wsparcie'],['Information and rights','Informacja i prawa'],['We help families find information, access services and understand their rights.','Pomagamy rodzinom znaleźć informacje, korzystać z usług i poznać swoje prawa.'],'support',['Information and support','Informacja i wsparcie']],
-                    [['Belong','Wspólnota'],['Participation','Uczestnictwo'],['We support integration, participation and volunteering in local community life.','Wspieramy integrację, uczestnictwo i wolontariat w życiu lokalnej społeczności.'],'community',['Community life','Życie społeczności']]]))
-            .ecs_youth_section($t(['02 / Our people','02 / Nasi ludzie']),$t(['Run by volunteers, for the community.','Prowadzone przez wolontariuszy dla społeczności.']),
+                    [['Belong','Wspólnota'],['Participation','Uczestnictwo'],['We support integration, participation and volunteering in local community life.','Wspieramy integrację, uczestnictwo i wolontariat w życiu lokalnej społeczności.'],'community',['Community life','Życie społeczności']]])))
+            .pa_anchor('team',ecs_youth_section($t(['02 / Our people','02 / Nasi ludzie']),$t(['Run by volunteers, for the community.','Prowadzone przez wolontariuszy dla społeczności.']),
                 ecs_youth_text($t(['Our trustees, teachers and volunteers give their time to keep the school and community activities running.','Nasi członkowie zarządu, nauczyciele i wolontariusze poświęcają swój czas, aby prowadzić szkołę i działania społeczne.']))
-                .pa_note($ctx,['Team and volunteer profiles, with consented photographs, will be added by Polish Abroad.','Sylwetki zespołu i wolontariuszy, ze zdjęciami udostępnionymi za zgodą, doda Polish Abroad.']),'ec-sage')
-            .ecs_youth_section($t(['03 / Our story','03 / Nasza historia']),$t(['Milestones since 2008.','Najważniejsze momenty od 2008 roku.']),pa_history($ctx))
-            .ecs_youth_section($t(['04 / Reports and guides','04 / Raporty i przewodniki']),$t(['Read about our work.','Przeczytaj o naszej pracy.']),
+                .pa_note($ctx,['Team and volunteer profiles, with consented photographs, will be added by Polish Abroad.','Sylwetki zespołu i wolontariuszy, ze zdjęciami udostępnionymi za zgodą, doda Polish Abroad.']),'ec-sage'))
+            .pa_anchor('history',ecs_youth_section($t(['03 / Our story','03 / Nasza historia']),$t(['Milestones since 2008.','Najważniejsze momenty od 2008 roku.']),pa_history($ctx)))
+            .pa_anchor('reports',ecs_youth_section($t(['04 / Reports and guides','04 / Raporty i przewodniki']),$t(['Read about our work.','Przeczytaj o naszej pracy.']),
                 get_comment_delimited_block_content('elcomware/publications',['limit'=>6,'layout'=>'list','topic'=>$l==='pl'?'raporty':'reports'],'')
-                .pa_note($ctx,['Placeholder list for review. Polish Abroad will add each document when it is approved.','Lista przykładowa do przeglądu. Polish Abroad doda każdy dokument po zatwierdzeniu.']),'ec-sage pa-docs')
+                .pa_note($ctx,['Placeholder list for review. Polish Abroad will add each document when it is approved.','Lista przykładowa do przeglądu. Polish Abroad doda każdy dokument po zatwierdzeniu.']),'ec-sage pa-docs'))
             .pa_cta($ctx,['Bring your perspective.','Wnieś swoje doświadczenie.'],['There are many ways to contribute to community life.','Do życia społeczności można włączyć się na wiele sposobów.'],'involved',['Explore volunteering','Poznaj wolontariat']));
 
     case 'work':
         return pa_wrap('programmes',pa_inner($ctx,$t(['Activities and projects','Działania i projekty']),$t(['Good things happen when we come together.','Dobre rzeczy dzieją się, gdy działamy razem.']),
             $t(['Explore the work that connects our community with learning, culture, support and opportunity.','Poznaj działania, które łączą naszą społeczność z edukacją, kulturą, wsparciem i nowymi możliwościami.']),'community',['contact'=>$t(['Ask us a question','Zadaj pytanie'])])
             .ecs_youth_section($t(['01 / Our activities','01 / Nasze działania']),$t(['Find your starting point.','Znajdź swój punkt wyjścia.']),pa_work($ctx,8))
-            .pa_cta($ctx,['Not sure where to begin?','Nie wiesz, od czego zacząć?'],['Tell us what you are looking for and we will point you in the right direction.','Napisz, czego szukasz, a wskażemy właściwą drogę.'],'contact',['Contact us','Napisz do nas']));
+            .pa_cta($ctx,['Not sure where to begin?','Nie wiesz, od czego zacząć?'],['Tell us what you are looking for and we will point you in the right direction.','Napisz, czego szukasz, a wskażemy właściwą drogę.'],'contact',['Send us a message','Napisz do nas']));
 
     case 'school':
         return pa_wrap('school',pa_signal($ctx,'school',[['Every Saturday in term time','W soboty w czasie roku szkolnego'],['Polish language, culture and heritage','Język polski, kultura i dziedzictwo'],['Ask the school team about places','Zapytaj zespół szkoły o miejsca']])
             .pa_desk($ctx)
-            .ecs_youth_section($t(['At a glance','W skrócie']),$t(['The school in five lines.','Szkoła w pięciu punktach.']),pa_school_facts($ctx),'pa-glance-section')
-            .ecs_youth_section($t(['01 / Families','01 / Rodziny']),$t(['How the school works.','Jak działa szkoła.']),pa_panels($ctx,[
-                [['New families','Nowe rodziny'],['Joining the school','Zapisy do szkoły'],['Ask about classes, age groups, places and how enrolment works. We only need a parent or carer’s contact details to start.','Zapytaj o zajęcia, grupy wiekowe, wolne miejsca i zapisy. Na początek potrzebujemy tylko danych kontaktowych rodzica lub opiekuna.'],'contact',['Contact the school team','Skontaktuj się ze szkołą']],
+            .pa_anchor('at-a-glance',ecs_youth_section($t(['At a glance','W skrócie']),$t(['The school in five lines.','Szkoła w pięciu punktach.']),pa_school_facts($ctx),'pa-glance-section'))
+            .pa_anchor('parents',ecs_youth_section($t(['01 / Parents and pupils','01 / Rodzice i uczniowie']),$t(['How the school works.','Jak działa szkoła.']),pa_panels($ctx,[
+                [['New families','Nowe rodziny'],['Joining the school','Zapisy do szkoły'],['Ask about classes, age groups, places and how enrolment works. We only need a parent or carer’s contact details to start.','Zapytaj o zajęcia, grupy wiekowe, wolne miejsca i zapisy. Na początek potrzebujemy tylko danych kontaktowych rodzica lub opiekuna.'],'contact',['Ask the school team','Zapytaj zespół szkoły']],
                 [['Current families','Obecne rodziny'],['Term dates and updates','Terminy i informacje'],['Find school news, term dates and community events in one place.','Aktualności szkolne, terminy i wydarzenia w jednym miejscu.'],'events',['See events','Zobacz wydarzenia']],
-                [['Pupils','Uczniowie'],['Learning together','Wspólna nauka'],['Lessons in Polish, creative projects, celebrations and competitions with friends.','Lekcje po polsku, projekty plastyczne, święta i konkursy razem z przyjaciółmi.'],'news',['Read pupil news','Aktualności uczniów']]],'ec-process-steps'),'ec-process ec-workbench')
-            .ecs_youth_section($t(['02 / Good to know','02 / Warto wiedzieć']),$t(['Before your first Saturday.','Przed pierwszą sobotą.']),pa_faqs($ctx,[
+                [['Pupils','Uczniowie'],['Learning together','Wspólna nauka'],['Lessons in Polish, creative projects, celebrations and competitions with friends.','Lekcje po polsku, projekty plastyczne, święta i konkursy razem z przyjaciółmi.'],'news',['Read pupil news','Aktualności uczniów']]],'ec-process-steps'),'ec-process ec-workbench'))
+            .pa_anchor('classes',ecs_youth_section($t(['02 / Classes','02 / Zajęcia']),$t(['Before your first Saturday.','Przed pierwszą sobotą.']),pa_faqs($ctx,[
                 [['Who can join?','Kto może dołączyć?'],['Children and young people who want to learn or keep up their Polish. Ask the school team about the current age groups.','Dzieci i młodzież, które chcą uczyć się języka polskiego lub go podtrzymywać. O aktualne grupy wiekowe zapytaj zespół szkoły.']],
                 [['When and where are classes?','Kiedy i gdzie odbywają się zajęcia?'],['Saturdays in term time, 10:00 to 13:00, at Holywell DiverseCity on Bishop Street (demo details). Term dates are on our events page.','W soboty w czasie roku szkolnego, 10:00–13:00, w Holywell DiverseCity przy Bishop Street (dane przykładowe). Terminy znajdziesz na stronie wydarzeń.']],
                 [['Is there a fee?','Czy zajęcia są płatne?'],['£60 per term per child (demo figure). Ask the school team about support if cost is a barrier.','60 £ za semestr za dziecko (kwota przykładowa). Jeśli koszt jest przeszkodą, zapytaj zespół szkoły o wsparcie.']],
                 [['How do you keep children safe?','Jak dbacie o bezpieczeństwo dzieci?'],['Our safeguarding policy applies to all school activities. You can read it on our policies page.','Nasza polityka ochrony dzieci obowiązuje podczas wszystkich zajęć. Znajdziesz ją na stronie z zasadami.']]])
                 .pa_link($ctx,'policies',$t(['Read our policies','Przeczytaj nasze zasady']))
-                ,'ec-sage')
-            .pa_cta($ctx,['Ready to join us on a Saturday?','Chcesz dołączyć do nas w sobotę?'],['Send the school team a short message and we will get back to you.','Wyślij krótką wiadomość do zespołu szkoły, a odezwiemy się.'],'contact',['Contact the school','Napisz do szkoły']));
+                ,'ec-sage'))
+            .pa_anchor('enrolment',pa_cta($ctx,['Ready to join us on a Saturday?','Chcesz dołączyć do nas w sobotę?'],['Send the school team a short message and we will get back to you.','Wyślij krótką wiadomość do zespołu szkoły, a odezwiemy się.'],'contact',['Message the school','Napisz do szkoły'])));
 
     case 'support':
-        return pa_wrap('support',pa_signal($ctx,'support',[['Information, signposting and advice','Informacja, wskazówki i porady'],['Services and rights in Northern Ireland','Usługi i prawa w Irlandii Północnej'],['Contact us in Polish or English','Napisz do nas po polsku lub po angielsku']])
+        return pa_wrap('support',pa_signal($ctx,'support',[['Information, signposting and advice','Informacja, wskazówki i porady'],['Services and rights in Northern Ireland','Usługi i prawa w Irlandii Północnej'],['Ask us in Polish or English','Napisz do nas po polsku lub po angielsku']])
             .ecs_youth_section($t(['01 / How we help','01 / Jak pomagamy']),$t(['Start with a conversation.','Zacznij od rozmowy.']),pa_panels($ctx,[
                 [['Information','Informacja'],['Clear answers in your language','Jasne odpowiedzi w Twoim języku'],['Questions about local services, schools, health or community life.','Pytania o lokalne usługi, szkoły, zdrowie czy życie społeczności.']],
                 [['Signposting','Wskazówki'],['The right organisation for you','Właściwa organizacja dla Ciebie'],['We point you to the service or partner organisation that can help.','Wskażemy usługę lub organizację partnerską, która może pomóc.']],
@@ -431,7 +451,7 @@ function pa_render_page(string $key,array $page,array $ctx): string {
             .ecs_youth_section($t(['02 / Good to know','02 / Warto wiedzieć']),$t(['Before you get in touch.','Zanim się z nami skontaktujesz.']),pa_faqs($ctx,[
                 [['Is this an emergency service?','Czy to pomoc w nagłych wypadkach?'],['No. In an emergency call 999. We are volunteers and cannot respond immediately.','Nie. W nagłych wypadkach dzwoń pod 999. Jesteśmy wolontariuszami i nie możemy odpowiedzieć natychmiast.']],
                 [['Is it professional legal advice?','Czy to profesjonalna porada prawna?'],['We give general information and signposting. For legal or financial advice we will point you to a qualified service.','Udzielamy ogólnych informacji i wskazówek. W sprawach prawnych lub finansowych wskażemy wykwalifikowaną instytucję.']]]),'ec-sage')
-            .pa_cta($ctx,['Have a question?','Masz pytanie?'],['Write to us in Polish or English.','Napisz do nas po polsku lub po angielsku.'],'contact',['Contact us','Kontakt']));
+            .pa_cta($ctx,['Have a question?','Masz pytanie?'],['Write to us in Polish or English.','Napisz do nas po polsku lub po angielsku.'],'contact',['Send us a message','Napisz do nas']));
 
     case 'community':
         return pa_wrap('community',pa_signal($ctx,'community',[['Events, celebrations and projects','Wydarzenia, święta i projekty'],['Integration and participation','Integracja i uczestnictwo'],['Everyone is welcome','Wszyscy są mile widziani']])
@@ -441,7 +461,7 @@ function pa_render_page(string $key,array $page,array $ctx): string {
                 [['Partnerships','Partnerstwa'],['Work with us','Współpracuj z nami'],['Local organisations can partner with us on inclusion and community projects.','Lokalne organizacje mogą współpracować z nami przy projektach integracyjnych.'],'contact',['Talk to us','Porozmawiaj z nami']]],'ec-process-steps'),'ec-process ec-workbench')
             .ecs_youth_section($t(['02 / Recent highlights','02 / Ostatnie wydarzenia']),$t(['What we have done together.','Co zrobiliśmy razem.']),pa_posts($ctx,'past',3)
                 .pa_link($ctx,'events',$t(['See all events','Zobacz wszystkie wydarzenia'])),'ec-stories pa-past')
-            .pa_cta($ctx,['Want to help?','Chcesz pomóc?'],['Tell us what you enjoy doing.','Powiedz nam, co lubisz robić.'],'involved',['Get involved','Dołącz do nas']));
+            .pa_cta($ctx,['Want to help?','Chcesz pomóc?'],['Tell us what you enjoy doing.','Powiedz nam, co lubisz robić.'],'involved',['Take part','Działaj z nami']));
 
     case 'project':
         return pa_wrap('project',pa_signal($ctx,'project',[['Capacity-building project','Projekt rozwoju organizacji'],['Digital capacity, governance, leadership','Kompetencje cyfrowe, zarządzanie, przywództwo'],['Dormant Assets NI · The National Lottery Community Fund','Dormant Assets NI · The National Lottery Community Fund']])
@@ -454,7 +474,7 @@ function pa_render_page(string $key,array $page,array $ctx): string {
                 .pa_note($ctx,['Funder logos and acknowledgement wording to follow the funder’s guidance.','Logotypy i formuła podziękowania zgodnie z wytycznymi grantodawcy.']),'ec-sage'));
 
     case 'news':
-        return pa_wrap('news',ecs_youth_intro($t(['From our community','Z życia społeczności']),$t(['News','Aktualności']),$t(['Stories, updates and shared moments, in English and Polish.','Historie, informacje i wspólne chwile po polsku i po angielsku.']),'ec-task-intro')
+        return pa_wrap('news',pa_inner($ctx,$t(['From our community','Z życia społeczności']),$t(['News','Aktualności']),$t(['Stories, updates and shared moments, in English and Polish.','Historie, informacje i wspólne chwile po polsku i po angielsku.']),'hero-2')
             .ecs_youth_section($t(['Latest','Najnowsze']),$t(['Stories from our community.','Historie naszej społeczności.']),pa_posts($ctx,'news',12),'ec-stories')
             .pa_cta($ctx,['Don’t miss an event.','Nie przegap wydarzenia.'],['See what is coming up.','Zobacz, co przed nami.'],'events',['See events','Zobacz wydarzenia']));
 
@@ -473,21 +493,21 @@ function pa_render_page(string $key,array $page,array $ctx): string {
                 '<figure class="wp-block-gallery has-nested-images columns-4 is-cropped pa-album-grid">'.$imgs.'</figure>');
             $albums.=ecs_youth_group(ecs_youth_group(ecs_youth_text($t($al['when']),'pa-kicker').ecs_youth_heading($t($al['title'])).ecs_youth_text(sprintf($t(['%d photographs','Zdjęcia: %d']),$al['count']),'pa-album-count'),'pa-album-head').$grid,'ec-wrap pa-album','section');
         }
-        return pa_wrap('gallery',ecs_youth_intro($t(['Moments we share','Wspólne chwile']),$t(['Gallery','Galeria']),$t(['Photographs from Saturday School and community events. Select a photo to enlarge it, then move through the album with the arrow buttons or your keyboard’s arrow keys. Press Escape to close.','Zdjęcia ze szkoły sobotniej i wydarzeń społeczności. Wybierz zdjęcie, aby je powiększyć, a potem przeglądaj album strzałkami na ekranie lub klawiszami strzałek. Naciśnij Escape, aby zamknąć.']),'ec-task-intro')
+        return pa_wrap('gallery',pa_inner($ctx,$t(['Moments we share','Wspólne chwile']),$t(['Gallery','Galeria']),$t(['Photographs from Saturday School and community events. Select a photo to enlarge it, then move through the album with the arrow buttons or your keyboard’s arrow keys. Press Escape to close.','Zdjęcia ze szkoły sobotniej i wydarzeń społeczności. Wybierz zdjęcie, aby je powiększyć, a potem przeglądaj album strzałkami na ekranie lub klawiszami strzałek. Naciśnij Escape, aby zamknąć.']),'hero-3')
             .ecs_youth_group($albums,'pa-gallery')
             .pa_note($ctx,['Photographs are shared with the permission of the families shown. To ask for a photo to be removed, contact us.','Zdjęcia publikujemy za zgodą widocznych na nich rodzin. Aby poprosić o usunięcie zdjęcia, napisz do nas.'])
-            .pa_cta($ctx,['Have photos from an event?','Masz zdjęcia z wydarzenia?'],['Send them to us and we will add them with your permission.','Prześlij je nam, a dodamy je za Twoją zgodą.'],'contact',['Contact us','Kontakt']));
+            .pa_cta($ctx,['Have photos from an event?','Masz zdjęcia z wydarzenia?'],['Send them to us and we will add them with your permission.','Prześlij je nam, a dodamy je za Twoją zgodą.'],'contact',['Send us a message','Napisz do nas']));
 
     case 'events':
-        return pa_wrap('events',ecs_youth_intro($t(['Come together','Spotkajmy się']),$t(['Events','Wydarzenia']),$t(['Community events, celebrations and school dates, and how to take part.','Wydarzenia, święta i terminy szkolne oraz jak wziąć w nich udział.']),'ec-task-intro')
-            .ecs_youth_section($t(['01 / Coming up','01 / Nadchodzące']),$t(['Be part of it.','Bądź częścią wspólnoty.']),pa_posts($ctx,'events',6),'ec-stories')
-            .ecs_youth_section($t(['02 / School calendar','02 / Kalendarz szkolny']),$t(['Saturday School dates, 2026–27.','Terminy szkoły sobotniej 2026–27.']),pa_dates($ctx),'ec-sage')
-            .ecs_youth_section($t(['03 / Past events','03 / Minione wydarzenia']),$t(['What we have shared.','Co już za nami.']),pa_posts($ctx,'past',6)
-                .pa_link($ctx,'gallery',$t(['See photographs in the gallery','Zobacz zdjęcia w galerii'])),'ec-stories pa-past')
-            .pa_cta($ctx,['Organising something together?','Chcesz coś zorganizować razem z nami?'],['Partners and volunteers are always welcome.','Partnerzy i wolontariusze są zawsze mile widziani.'],'involved',['Get involved','Dołącz do nas']));
+        return pa_wrap('events',pa_inner($ctx,$t(['Come together','Spotkajmy się']),$t(['Events','Wydarzenia']),$t(['Community events, celebrations and school dates, and how to take part.','Wydarzenia, święta i terminy szkolne oraz jak wziąć w nich udział.']),'arch/end-of-year-2016')
+            .pa_anchor('upcoming',ecs_youth_section($t(['01 / Coming up','01 / Nadchodzące']),$t(['Be part of it.','Bądź częścią wspólnoty.']),pa_posts($ctx,'events',6),'ec-stories'))
+            .pa_anchor('term-dates',ecs_youth_section($t(['02 / School calendar','02 / Kalendarz szkolny']),$t(['Saturday School dates, 2026–27.','Terminy szkoły sobotniej 2026–27.']),pa_dates($ctx),'ec-sage'))
+            .pa_anchor('past-events',ecs_youth_section($t(['03 / Past events','03 / Minione wydarzenia']),$t(['What we have shared.','Co już za nami.']),pa_posts($ctx,'past',6)
+                .pa_link($ctx,'gallery',$t(['See photographs in the gallery','Zobacz zdjęcia w galerii'])),'ec-stories pa-past'))
+            .pa_cta($ctx,['Organising something together?','Chcesz coś zorganizować razem z nami?'],['Partners and volunteers are always welcome.','Partnerzy i wolontariusze są zawsze mile widziani.'],'involved',['Take part','Działaj z nami']));
 
     case 'involved':
-        return pa_wrap('involved',pa_inner($ctx,$t(['Get involved','Dołącz do nas']),$t(['Your time can make a difference.','Twój czas może wiele zmienić.']),
+        return pa_wrap('involved',pa_inner($ctx,$t(['Take part','Działaj z nami']),$t(['Your time can make a difference.','Twój czas może wiele zmienić.']),
                 $t(['Share your experience, develop a skill and help strengthen community life.','Podziel się doświadczeniem, rozwijaj umiejętności i pomagaj wzmacniać życie społeczności.']),'community',['contact'=>$t(['Ask about volunteering','Zapytaj o wolontariat'])])
             .ecs_youth_section($t(['01 / Ways to help','01 / Jak pomóc']),$t(['Choose what works for you.','Wybierz, co Ci odpowiada.']),pa_panels($ctx,[
                 [['Volunteer','Wolontariat'],['Share your time','Podziel się czasem'],['Help at the Saturday School, at events or with communications and admin.','Pomagaj w szkole sobotniej, przy wydarzeniach lub w komunikacji i administracji.'],'volunteer',['Ask about volunteering','Zapytaj o wolontariat']],
@@ -496,20 +516,20 @@ function pa_render_page(string $key,array $page,array $ctx): string {
             .ecs_youth_section($t(['02 / Volunteering','02 / Wolontariat']),$t(['Start with a conversation.','Zacznij od rozmowy.']),pa_faqs($ctx,[
                 [['Do I need experience?','Czy potrzebuję doświadczenia?'],['No. Tell us what you enjoy and we will explain current opportunities and any training or checks a role needs.','Nie. Powiedz nam, co lubisz robić, a wyjaśnimy aktualne możliwości oraz wymagane szkolenia lub sprawdzenia.']],
                 [['Can I help just once?','Czy mogę pomóc jednorazowo?'],['Yes. Some events need extra hands for a day. Other roles, such as at the school, need regular time.','Tak. Niektóre wydarzenia potrzebują pomocy na jeden dzień. Inne role, np. w szkole, wymagają regularności.']]]),'ec-sage')
-            .pa_cta($ctx,['Ready to talk?','Chcesz porozmawiać?'],['Send us a short message about how you would like to help.','Napisz krótko, jak chcesz pomóc.'],'contact',['Contact us','Kontakt']));
+            .pa_cta($ctx,['Ready to talk?','Chcesz porozmawiać?'],['Send us a short message about how you would like to help.','Napisz krótko, jak chcesz pomóc.'],'contact',['Send us a message','Napisz do nas']));
 
     case 'give':
         return pa_wrap('give',pa_inner($ctx,$t(['Support Polish Abroad','Wesprzyj Polish Abroad']),$t(['Help our community grow.','Pomóż naszej społeczności się rozwijać.']),
                 $t(['Your support helps us run the Saturday School, community events and information for families.','Twoje wsparcie pomaga nam prowadzić szkołę sobotnią, wydarzenia i informacje dla rodzin.']),'')
             .ecs_youth_section($t(['01 / Ways to support','01 / Jak wesprzeć']),$t(['Giving is not the only way.','Nie tylko darowizny.']),pa_panels($ctx,[
-                [['Time','Czas'],['Volunteer','Wolontariat'],['Share a skill at the school or at events.','Podziel się umiejętnościami w szkole lub przy wydarzeniach.'],'involved',['Get involved','Dołącz do nas']],
-                [['Partnership','Partnerstwo'],['Work with us','Współpracuj z nami'],['Partner on a project or event.','Współpracuj przy projekcie lub wydarzeniu.'],'contact',['Contact us','Kontakt']],
+                [['Time','Czas'],['Volunteer','Wolontariat'],['Share a skill at the school or at events.','Podziel się umiejętnościami w szkole lub przy wydarzeniach.'],'involved',['Take part','Działaj z nami']],
+                [['Partnership','Partnerstwo'],['Work with us','Współpracuj z nami'],['Partner on a project or event.','Współpracuj przy projekcie lub wydarzeniu.'],'contact',['Send us a message','Napisz do nas']],
                 [['Donations','Darowizny'],['Give to our work','Wesprzyj finansowo'],['Ask us how to make a donation.','Zapytaj nas, jak przekazać darowiznę.'],'contact',['Ask about donating','Zapytaj o darowiznę']]]))
             .pa_note($ctx,['Demo: donations by bank transfer, with details sent on request from info@polishabroad.co.uk. Polish Abroad will confirm its giving method, and whether to add an online donation button, before launch.','Przykład: darowizny przelewem, dane wysyłamy na prośbę z adresu info@polishabroad.co.uk. Polish Abroad potwierdzi formę wsparcia i ewentualny przycisk darowizn online przed uruchomieniem strony.']));
 
     case 'contact':
-        return pa_wrap('contact',ecs_youth_intro($t(['Contact','Kontakt']),$t(['Let’s start a conversation.','Zacznijmy rozmowę.']),$t(['Questions about the school, community activities or volunteering? Get in touch with Polish Abroad in Polish or English.','Masz pytania o szkołę, działania społeczne lub wolontariat? Napisz do Polish Abroad po polsku lub po angielsku.']))
-            .ecs_youth_section($t(['01 / Contact the team','01 / Kontakt z zespołem']),$t(['How to reach us.','Jak się z nami skontaktować.']),pa_panels($ctx,[
+        return pa_wrap('contact',pa_inner($ctx,$t(['Enquiries','Zapytania']),$t(['Let’s start a conversation.','Zacznijmy rozmowę.']),$t(['Questions about the school, community activities or volunteering? Get in touch with Polish Abroad in Polish or English.','Masz pytania o szkołę, działania społeczne lub wolontariat? Napisz do Polish Abroad po polsku lub po angielsku.']),'community')
+            .ecs_youth_section($t(['01 / Reach the team','01 / Zespół']),$t(['How to reach us.','Jak się z nami skontaktować.']),pa_panels($ctx,[
                 [['Email','E-mail'],['info@polishabroad.co.uk','info@polishabroad.co.uk'],['We aim to reply within a few working days.','Staramy się odpowiadać w ciągu kilku dni roboczych.']],
                 [['Where we are','Gdzie jesteśmy'],['Derry/Londonderry','Derry/Londonderry'],['Northern Ireland','Irlandia Północna']],
                 [['Social media','Media społecznościowe'],['Facebook','Facebook'],['Follow Polish Abroad for news, photos and events.','Obserwuj Polish Abroad, aby być na bieżąco.']]])
@@ -520,13 +540,13 @@ function pa_render_page(string $key,array $page,array $ctx): string {
                 .pa_link($ctx,'volunteer',$t(['Want to volunteer? Use the volunteer form','Chcesz zostać wolontariuszem? Wypełnij formularz'])),'ec-sage'));
 
     case 'volunteer':
-        return pa_wrap('volunteer',ecs_youth_intro($t(['Get involved','Dołącz do nas']),$t(['Volunteer with Polish Abroad.','Zostań wolontariuszem Polish Abroad.']),$t(['Tell us a little about yourself, what you enjoy doing and when you are free. We will get back to you about current opportunities.','Napisz kilka słów o sobie, co lubisz robić i kiedy masz czas. Odezwiemy się z informacją o aktualnych możliwościach.']))
+        return pa_wrap('volunteer',pa_inner($ctx,$t(['Take part','Działaj z nami']),$t(['Volunteer with Polish Abroad.','Zostań wolontariuszem Polish Abroad.']),$t(['Tell us a little about yourself, what you enjoy doing and when you are free. We will get back to you about current opportunities.','Napisz kilka słów o sobie, co lubisz robić i kiedy masz czas. Odezwiemy się z informacją o aktualnych możliwościach.']),'arch/workshop-council')
             .ecs_youth_section($t(['Volunteer enquiry','Zgłoszenie']),$t(['Start the conversation.','Zacznijmy rozmowę.']),
                 pa_form($ctx,['The volunteer form is switched off. Please email info@polishabroad.co.uk.','Formularz jest wyłączony. Napisz na info@polishabroad.co.uk.'])
                 .pa_note($ctx,['Please don’t include sensitive details. Any checks a role needs are arranged separately.','Nie podawaj danych wrażliwych. Ewentualne sprawdzenia wymagane do danej roli ustalamy osobno.']),'ec-sage'));
 
     case 'policies':
-        return pa_wrap('policies',ecs_youth_intro($t(['Policies','Zasady']),$t(['Policies and safeguarding','Zasady i ochrona dzieci']),$t(['How we keep children, young people and volunteers safe, and how we run the organisation.','Jak dbamy o bezpieczeństwo dzieci, młodzieży i wolontariuszy oraz jak działa nasza organizacja.']))
+        return pa_wrap('policies',pa_inner($ctx,$t(['Policies','Zasady']),$t(['Policies and safeguarding','Zasady i ochrona dzieci']),$t(['How we keep children, young people and volunteers safe, and how we run the organisation.','Jak dbamy o bezpieczeństwo dzieci, młodzieży i wolontariuszy oraz jak działa nasza organizacja.']),'school')
             .ecs_youth_section($t(['01 / Safeguarding','01 / Ochrona dzieci']),$t(['Everyone’s responsibility.','Odpowiedzialność nas wszystkich.']),
                 ecs_youth_text($t(['Polish Abroad is committed to safeguarding the children, young people and adults who take part in our activities. If you have a concern, please speak to a member of the team. If someone is in immediate danger, call 999.','Polish Abroad dba o bezpieczeństwo dzieci, młodzieży i dorosłych uczestniczących w naszych działaniach. Jeśli masz wątpliwości, porozmawiaj z członkiem zespołu. Jeśli komuś grozi bezpośrednie niebezpieczeństwo, dzwoń pod 999.'])))
             .ecs_youth_section($t(['02 / Documents','02 / Dokumenty']),$t(['Our policies and procedures.','Nasze zasady i procedury.']),
@@ -534,14 +554,14 @@ function pa_render_page(string $key,array $page,array $ctx): string {
                 .pa_note($ctx,['Placeholder list for review. Polish Abroad will upload the approved PDF for each policy; until then each entry shows its summary only.','Lista przykładowa do przeglądu. Polish Abroad doda zatwierdzony plik PDF każdej polityki; do tego czasu widoczne jest tylko streszczenie.']),'ec-sage'));
 
     case 'privacy':
-        return pa_wrap('privacy',ecs_youth_intro($t(['Your information','Twoje dane']),$t(['Privacy and cookies','Prywatność i pliki cookie']),$t(['How Polish Abroad handles the information you share through this website.','Jak Polish Abroad przetwarza dane przekazane przez tę stronę.']))
+        return pa_wrap('privacy',pa_inner($ctx,$t(['Your information','Twoje dane']),$t(['Privacy and cookies','Prywatność i pliki cookie']),$t(['How Polish Abroad handles the information you share through this website.','Jak Polish Abroad przetwarza dane przekazane przez tę stronę.']),'hero-1')
             .ecs_youth_section($t(['01 / Enquiries','01 / Zapytania']),$t(['What we collect and why.','Jakie dane zbieramy i dlaczego.']),
                 ecs_youth_text($t(['When you contact us we use your name, contact details and message only to reply to you. We do not sell your information or use it for advertising.','Gdy się z nami kontaktujesz, używamy Twojego imienia, danych kontaktowych i wiadomości wyłącznie, aby odpowiedzieć. Nie sprzedajemy danych ani nie używamy ich do reklam.']))
                 .ecs_youth_text($t(['This website uses only the cookies it needs to work. Any optional cookies or embedded content will ask for your consent first.','Ta strona używa tylko niezbędnych plików cookie. Opcjonalne pliki cookie lub osadzone treści będą wymagały Twojej zgody.']))
                 .pa_note($ctx,['Final policy, including data controller details and retention periods, to be approved by Polish Abroad.','Ostateczną politykę, w tym dane administratora i okresy przechowywania, zatwierdzi Polish Abroad.'])));
 
     case 'accessibility':
-        return pa_wrap('accessibility',ecs_youth_intro($t(['Accessibility','Dostępność']),$t(['A website more people can use.','Strona dla jak największej liczby osób.']),$t(['We design and test this website towards WCAG 2.2 Level AA.','Projektujemy i testujemy tę stronę zgodnie z WCAG 2.2 na poziomie AA.']))
+        return pa_wrap('accessibility',pa_inner($ctx,$t(['Accessibility','Dostępność']),$t(['A website more people can use.','Strona dla jak największej liczby osób.']),$t(['We design and test this website towards WCAG 2.2 Level AA.','Projektujemy i testujemy tę stronę zgodnie z WCAG 2.2 na poziomie AA.']),'community')
             .ecs_youth_section($t(['01 / What we do','01 / Co robimy']),$t(['Built in from the start.','Od samego początku.']),
                 ecs_youth_text($t(['Clear headings, keyboard navigation, visible focus, readable contrast, labelled form fields, responsive layouts, an easy English/Polish switch and no autoplaying video.','Czytelne nagłówki, obsługa klawiaturą, widoczny fokus, dobry kontrast, opisane pola formularzy, responsywny układ, łatwe przełączanie języka i brak automatycznie odtwarzanych filmów.']))
                 .ecs_youth_text($t(['If something does not work for you, please tell us at info@polishabroad.co.uk.','Jeśli coś nie działa, napisz do nas na info@polishabroad.co.uk.']))));
@@ -564,7 +584,7 @@ function pa_desk(array $ctx): string {
         .$panel($t(['New families','Nowe rodziny']),$t(['Find out how to join and what a first Saturday looks like.','Dowiedz się, jak dołączyć i jak wygląda pierwsza sobota.']),
             pa_link($ctx,'contact',$t(['Ask about joining','Zapytaj o zapisy'])).pa_link($ctx,'policies',$t(['How we keep children safe','Jak dbamy o bezpieczeństwo dzieci'])))
         .$panel($t(['Current families','Obecne rodziny']),$t(['Keep up with school news, term dates and community events.','Bądź na bieżąco z aktualnościami, terminami i wydarzeniami.']),
-            pa_link($ctx,'news',$t(['School news','Aktualności szkoły'])).pa_link($ctx,'events',$t(['Term dates and events','Terminy i wydarzenia'])).pa_link($ctx,'contact',$t(['Contact the school team','Napisz do zespołu szkoły'])));
+            pa_link($ctx,'news',$t(['School news','Aktualności szkoły'])).pa_link($ctx,'events',$t(['Term dates and events','Terminy i wydarzenia'])).pa_link($ctx,'contact',$t(['Message the school team','Napisz do zespołu szkoły'])));
     return ecs_youth_group(ecs_youth_group(ecs_youth_group($desk,'ec-audience-desk'),'ec-wrap'),'ec-section ec-desk-section','section');
 }
 
@@ -591,52 +611,86 @@ function pa_render_post(array $post,string $lang): string {
 }
 
 /* ---------------- Header and footer ---------------- */
+/** Social channels shown in the top bar and footer. Admins edit them in Appearance → Editor → Header / Footer
+ *  (the Social Icons block): add YouTube, Instagram etc. there when Polish Abroad has them. Verified 2026-12: Facebook only. */
+function pa_social_links(array $ctx,string $class): string {
+    $l=$ctx['lang'];
+    $links=[['facebook','https://www.facebook.com/polishabroadNI/','Facebook'],['mail','mailto:info@polishabroad.co.uk',pa_t(['Email us','Napisz e-mail'],$l)]];
+    $inner='';
+    foreach ($links as [$service,$url,$label]) {
+        $inner.=get_comment_delimited_block_content('core/social-link',['url'=>$url,'service'=>$service,'label'=>$label],'');
+    }
+    return get_comment_delimited_block_content('core/social-links',['className'=>$class,'openInNewTab'=>false,'size'=>'has-small-icon-size','layout'=>['type'=>'flex','flexWrap'=>'nowrap']],
+        '<ul class="wp-block-social-links has-small-icon-size '.$class.'">'.$inner.'</ul>');
+}
+
+/** Main menu. Every top item opens a panel; all labels follow the RFQ structure (no "Get involved" / "Contact us"). */
+function pa_menu(array $ctx): array {
+    $l=$ctx['lang']; $u=$ctx['urls']; $t=static fn(array $p)=>pa_t($p,$l);
+    // $key: page key, optionally "page#anchor" (anchors are section ids set with pa_anchor()).
+    $link=static function(string $key,array $label,array $group,array $desc,string $icon) use ($ctx,$u,$t): array {
+        [$page,$hash]=array_pad(explode('#',$key,2),2,'');
+        $row=['label'=>$t($label),'url'=>$u[$page].($hash!==''?'#'.$hash:''),'group'=>$t($group),'description'=>$t($desc),'icon'=>$icon];
+        $id=$ctx['ids'][$page]??0;
+        return $row+(($id && $hash==='')?['postId'=>$id,'postType'=>'page']:[]);
+    };
+    $top=static fn(string $key,array $label,array $caption,array $desc,array $more,array $links,array $extra=[])=>array_merge(
+        ['label'=>$t($label),'mode'=>'panel','url'=>$u[$key],'caption'=>$t($caption),'description'=>$t($desc),'linkLabel'=>$t($more),'columns'=>2,'postId'=>$ctx['ids'][$key],'postType'=>'page','links'=>$links],$extra);
+    return [
+        $top('about',['About us','O nas'],['Since 2008.','Od 2008 roku.'],['A volunteer-led charity for the Polish community in Derry/Londonderry.','Organizacja charytatywna prowadzona przez wolontariuszy dla Polaków w Derry/Londonderry.'],['About Polish Abroad','O Polish Abroad'],[
+            $link('about#mission',['Our mission','Nasza misja'],['Who we are','Kim jesteśmy'],['Why we exist and what guides us.','Dlaczego działamy i co nami kieruje.'],'compass'),
+            $link('about#team',['Team and volunteers','Zespół i wolontariusze'],['Who we are','Kim jesteśmy'],['The people who run our work.','Ludzie, którzy prowadzą nasze działania.'],'people'),
+            $link('about#history',['Our history','Nasza historia'],['Who we are','Kim jesteśmy'],['Milestones since 2008.','Najważniejsze momenty od 2008 roku.'],'book'),
+            $link('policies',['Safeguarding and policies','Ochrona dzieci i zasady'],['Accountability','Przejrzystość'],['How we keep people safe.','Jak dbamy o bezpieczeństwo.'],'shield'),
+            $link('about#reports',['Reports and guides','Raporty i przewodniki'],['Accountability','Przejrzystość'],['Annual reports and documents.','Raporty roczne i dokumenty.'],'document')]),
+        $top('school',['Saturday School','Szkoła sobotnia'],['Every Saturday in term time.','W każdą sobotę w czasie roku szkolnego.'],['Polish language, culture and friendship for children and young people.','Język polski, kultura i przyjaźnie dla dzieci i młodzieży.'],['About the school','O szkole'],[
+            $link('school#parents',['For parents','Dla rodziców'],['Families','Rodziny'],['How the school works and what to expect.','Jak działa szkoła i czego się spodziewać.'],'people'),
+            $link('school#classes',['Pupils and classes','Uczniowie i zajęcia'],['Families','Rodziny'],['Age groups, lessons and what children learn.','Grupy wiekowe, lekcje i program.'],'learning'),
+            $link('school#enrolment',['Enrolment','Zapisy'],['Families','Rodziny'],['How to register your child.','Jak zapisać dziecko.'],'file'),
+            $link('events#term-dates',['Term dates','Kalendarz szkolny'],['Calendar','Kalendarz'],['Saturday School dates for the year.','Terminy zajęć w tym roku.'],'star'),
+            $link('news',['School news','Aktualności szkoły'],['Calendar','Kalendarz'],['Stories from the classroom.','Wiadomości z życia szkoły.'],'conversation')],
+            ['feature'=>['title'=>$t(['A Saturday at the school','Sobota w naszej szkole']),'url'=>$u['school'],'postId'=>$ctx['ids']['school'],'postType'=>'page','imageId'=>(int)$ctx['media']['school']]]),
+        $top('work',['Activities','Działania'],['Activities and projects.','Działania i projekty.'],['Learning, support and community life for all ages.','Edukacja, wsparcie i życie społeczności dla wszystkich.'],['All activities and projects','Wszystkie działania i projekty'],[
+            $link('school',['Saturday School','Szkoła sobotnia'],['Activities','Działania'],['Polish language and culture for children.','Język i kultura polska dla dzieci.'],'book'),
+            $link('support',['Information and support','Informacja i wsparcie'],['Activities','Działania'],['Services, rights and signposting.','Usługi, prawa i wskazówki.'],'hand'),
+            $link('community',['Community life','Życie społeczności'],['Activities','Działania'],['Celebrations, trips and meet-ups.','Święta, wycieczki i spotkania.'],'heart'),
+            $link('project',['Stronger for Tomorrow','Stronger for Tomorrow'],['Projects','Projekty'],['Our capacity-building project, 2026–28.','Nasz projekt rozwoju, 2026–28.'],'seed')]),
+        $top('news',['Explore','Odkrywaj'],['News, events and memories.','Aktualności, wydarzenia i wspomnienia.'],['What is happening now, and what we have shared since 2008.','Co dzieje się teraz i co przeżyliśmy razem od 2008 roku.'],['Latest news','Najnowsze aktualności'],[
+            $link('news',['News','Aktualności'],['Now','Teraz'],['Stories and updates from volunteers.','Historie i informacje od wolontariuszy.'],'conversation'),
+            $link('events#upcoming',['Upcoming events','Nadchodzące wydarzenia'],['Now','Teraz'],['Celebrations, meet-ups and workshops.','Święta, spotkania i warsztaty.'],'star'),
+            $link('events#past-events',['Past events','Minione wydarzenia'],['Look back','Wspomnienia'],['Trips, celebrations and school years.','Wycieczki, święta i lata szkolne.'],'globe'),
+            $link('gallery',['Gallery','Galeria'],['Look back','Wspomnienia'],['Photographs from school and community life.','Zdjęcia ze szkoły i życia społeczności.'],'file')],
+            ['feature'=>['title'=>$t(['Photo gallery','Galeria zdjęć']),'url'=>$u['gallery'],'postId'=>$ctx['ids']['gallery'],'postType'=>'page','imageId'=>(int)$ctx['media']['community']]]),
+        $top('involved',['Take part','Działaj z nami'],['Make a difference.','Zmieniaj na lepsze.'],['Give your time, partner with us or support our work.','Podaruj swój czas, współpracuj z nami lub wesprzyj nasze działania.'],['Ways to take part','Jak się włączyć'],[
+            $link('volunteer',['Volunteer','Wolontariat'],['Give time','Podaruj czas'],['Help at the school or at events.','Pomagaj w szkole lub przy wydarzeniach.'],'hand'),
+            $link('involved',['Partner with us','Współpracuj z nami'],['Give time','Podaruj czas'],['Work with us on a project or event.','Wspólne projekty i wydarzenia.'],'people'),
+            $link('give',['Support our work','Wesprzyj nas'],['Support','Wsparcie'],['Donations, sponsorship and gifts in kind.','Darowizny, sponsoring i wsparcie rzeczowe.'],'heart'),
+            $link('contact',['Send an enquiry','Wyślij zapytanie'],['Support','Wsparcie'],['Questions in Polish or English.','Pytania po polsku lub po angielsku.'],'mail')]),
+    ];
+}
+
 function pa_header(array $ctx): string {
     $l=$ctx['lang']; $u=$ctx['urls']; $t=static fn(array $p)=>pa_t($p,$l);
-    $link=static function(string $key,array $label,array $group,array $desc,string $icon) use ($ctx,$u,$t): array {
-        $id=$ctx['ids'][$key]??0;
-        return ['label'=>$t($label),'url'=>$u[$key],'group'=>$t($group),'description'=>$t($desc),'icon'=>$icon]+($id?['postId'=>$id,'postType'=>'page']:[]);
-    };
-    $menu=[
-        ['label'=>$t(['About us','O nas']),'mode'=>'panel','url'=>$u['about'],'caption'=>$t(['Since 2008.','Od 2008 roku.']),'description'=>$t(['A volunteer-led community organisation in Derry/Londonderry.','Organizacja społeczna prowadzona przez wolontariuszy w Derry/Londonderry.']),'columns'=>2,'postId'=>$ctx['ids']['about'],'postType'=>'page',
-         'links'=>[$link('about',['About Polish Abroad','O Polish Abroad'],['Who we are','Kim jesteśmy'],['History, mission, team and volunteers.','Historia, misja, zespół i wolontariusze.'],'people'),
-                   $link('project',['Stronger for Tomorrow','Stronger for Tomorrow'],['Who we are','Kim jesteśmy'],['Our capacity-building project.','Nasz projekt rozwoju.'],'compass'),
-                   $link('policies',['Policies and safeguarding','Zasady i ochrona dzieci'],['Good to know','Warto wiedzieć'],['How we keep people safe.','Jak dbamy o bezpieczeństwo.'],'shield'),
-                   $link('contact',['Contact us','Kontakt'],['Good to know','Warto wiedzieć'],['Email and social media.','E-mail i media społecznościowe.'],'mail')]],
-        ['label'=>$t(['Saturday School','Szkoła sobotnia']),'mode'=>'link','url'=>$u['school'],'postId'=>$ctx['ids']['school'],'postType'=>'page'],
-        ['label'=>$t(['Our work','Nasze działania']),'mode'=>'panel','url'=>$u['work'],'caption'=>$t(['Activities and projects.','Działania i projekty.']),'description'=>$t(['Learning, support and community life.','Edukacja, wsparcie i życie społeczności.']),'columns'=>2,'postId'=>$ctx['ids']['work'],'postType'=>'page',
-         'links'=>[$link('school',['Saturday School','Szkoła sobotnia'],['Activities','Działania'],['Polish language and culture for children.','Język i kultura polska dla dzieci.'],'book'),
-                   $link('support',['Information and support','Informacja i wsparcie'],['Activities','Działania'],['Services, rights and signposting.','Usługi, prawa i wskazówki.'],'compass'),
-                   $link('community',['Community life','Życie społeczności'],['Activities','Działania'],['Events, celebrations and volunteering.','Wydarzenia, święta i wolontariat.'],'people'),
-                   $link('project',['Stronger for Tomorrow','Stronger for Tomorrow'],['Projects','Projekty'],['Building a stronger organisation.','Budujemy silniejszą organizację.'],'compass')],
-         'feature'=>['title'=>$t(['Saturday School','Szkoła sobotnia']),'url'=>$u['school'],'postId'=>$ctx['ids']['school'],'postType'=>'page','imageId'=>(int)$ctx['media']['school']]],
-        ['label'=>$t(['News & events','Aktualności']),'mode'=>'panel','url'=>$u['news'],'caption'=>$t(['From our community.','Z życia społeczności.']),'description'=>$t(['Stories, updates and what’s on.','Historie, informacje i wydarzenia.']),'columns'=>2,'postId'=>$ctx['ids']['news'],'postType'=>'page',
-         'links'=>[$link('news',['News','Aktualności'],['Read','Czytaj'],['Stories and updates.','Historie i informacje.'],'conversation'),
-                   $link('events',['Events','Wydarzenia'],['Take part','Weź udział'],['Celebrations, meet-ups and school dates.','Święta, spotkania i terminy szkolne.'],'calendar'),
-                   $link('gallery',['Gallery','Galeria'],['Look back','Wspomnienia'],['Photographs from school and community events.','Zdjęcia ze szkoły i wydarzeń.'],'image')]],
-        ['label'=>$t(['Get involved','Dołącz do nas']),'mode'=>'panel','url'=>$u['involved'],'caption'=>$t(['Make a difference.','Zmieniaj na lepsze.']),'description'=>$t(['Volunteer, partner with us or support our work.','Wolontariat, partnerstwo i wsparcie.']),'columns'=>2,'postId'=>$ctx['ids']['involved'],'postType'=>'page',
-         'links'=>[$link('involved',['Volunteer','Wolontariat'],['Take action','Działaj'],['Share your time and skills.','Podziel się czasem i umiejętnościami.'],'heart'),
-                   $link('give',['Support our work','Wesprzyj nas'],['Take action','Działaj'],['Ways to support Polish Abroad.','Jak wesprzeć Polish Abroad.'],'heart'),
-                   $link('contact',['Contact us','Kontakt'],['Talk to us','Porozmawiaj z nami'],['Questions in Polish or English.','Pytania po polsku lub po angielsku.'],'mail')]],
-    ];
+    $menu=pa_menu($ctx);
+    // Native navigation (WordPress fallback, used when the mega menu is switched off): the same structure.
     $native='';
     foreach ($menu as $item) {
-        if ($item['mode']==='link') { $native.=get_comment_delimited_block_content('core/navigation-link',['label'=>$item['label'],'url'=>$item['url'],'kind'=>'post-type','type'=>'page','id'=>$item['postId']],''); continue; }
         $inner='';
-        foreach ($item['links'] as $lk) { $inner.=get_comment_delimited_block_content('core/navigation-link',['label'=>$lk['label'],'url'=>$lk['url'],'kind'=>'post-type','type'=>'page','id'=>$lk['postId']??0],''); }
+        foreach ($item['links'] as $lk) { $inner.=get_comment_delimited_block_content('core/navigation-link',['label'=>$lk['label'],'url'=>$lk['url']]+(!empty($lk['postId'])?['kind'=>'post-type','type'=>'page','id'=>$lk['postId']]:['kind'=>'custom']),''); }
         $native.=get_comment_delimited_block_content('core/navigation-submenu',['label'=>$item['label'],'url'=>$item['url'],'kind'=>'post-type','type'=>'page','id'=>$item['postId']],$inner);
     }
     $p=static fn(string $class,string $html)=>get_comment_delimited_block_content('core/paragraph',['className'=>$class],'<p class="'.$class.'">'.$html.'</p>');
+    // Top bar: social channels on the left; Saturday School and Safeguarding on the right (the EN/PL switcher sits after them).
+    $quick=static fn(string $class,string $url,array $full,array $short)=>$p('ec-utility-item '.$class,'<a href="'.esc_url($url).'"><span class="ec-utility-full">'.esc_html($t($full)).'</span><span class="ec-utility-short">'.esc_html($t($short)).'</span></a>');
     $utility=ecs_youth_group(ecs_youth_group(
-        ecs_youth_group($p('ec-utility-item ec-contact-email','<a href="mailto:info@polishabroad.co.uk"><span class="ec-utility-full">info@polishabroad.co.uk</span><span class="ec-utility-short">'.esc_html($t(['Email us','Napisz'])).'</span></a>')
-            ,'ec-utility-contacts')
-        .ecs_youth_group($p('ec-utility-item ec-quick-facebook','<a href="https://www.facebook.com/polishabroadNI/">Facebook</a>').$p('ec-utility-item ec-quick-school','<a href="'.esc_url($u['school']).'">'.esc_html($t(['Saturday School','Szkoła sobotnia'])).'</a>')
-            .$p('ec-utility-item ec-quick-safeguarding','<a href="'.esc_url($u['policies']).'">'.esc_html($t(['Safeguarding','Ochrona dzieci'])).'</a>'),'ec-utility-links'),'ec-wrap ec-utility-row'),'ec-utility');
+        ecs_youth_group($p('ec-utility-label',esc_html($t(['Follow us','Obserwuj nas']))).pa_social_links($ctx,'pa-social pa-social--top'),'ec-utility-contacts')
+        .ecs_youth_group($quick('ec-quick-school',$u['school'],['Saturday School','Szkoła sobotnia'],['School','Szkoła'])
+            .$quick('ec-quick-safeguarding',$u['policies'],['Safeguarding','Ochrona dzieci'],['Safeguarding','Ochrona dzieci']),'ec-utility-links'),'ec-wrap ec-utility-row'),'ec-utility');
     $brand=ecs_youth_group(get_comment_delimited_block_content('core/site-logo',['width'=>148,'className'=>'ec-brand-logo','isLink'=>true],'')
         .get_comment_delimited_block_content('core/site-title',['level'=>0,'className'=>'ec-brand screen-reader-text'],''),'ec-brand-lockup');
-    $nav=get_comment_delimited_block_content('elcomware/mega-navigation',['menu'=>$menu,'hover'=>false],'')
+    $nav=get_comment_delimited_block_content('elcomware/mega-navigation',['menu'=>$menu,'hover'=>false,'label'=>$t(['Main navigation','Menu główne'])],'')
         .ecs_youth_group(get_comment_delimited_block_content('core/navigation',['overlayMenu'=>'mobile','ariaLabel'=>$t(['Main navigation','Menu główne']),'className'=>'ec-navigation','openSubmenusOnClick'=>true],$native),'ec-native-nav');
-    $action=$p('ec-support-action','<a href="'.esc_url($u['contact']).'">'.esc_html($t(['Contact us','Kontakt'])).'</a>');
+    $action=$p('ec-support-action','<a href="'.esc_url($u['contact']).'">'.esc_html($t(['Enquire','Zapytaj'])).'</a>');
     $inner=$utility.ecs_youth_group($brand.$nav.$action,'ec-wrap ec-nav-row');
     return get_comment_delimited_block_content('core/group',['anchor'=>'ec-top','className'=>'ec-mast ec-preset--youth','layout'=>['type'=>'default']],'<div id="ec-top" class="wp-block-group ec-mast ec-preset--youth">'.$inner.'</div>');
 }
@@ -644,55 +698,75 @@ function pa_header(array $ctx): string {
 if (!defined('PA_NEWSLETTER_ACTION')) { define('PA_NEWSLETTER_ACTION',''); }
 
 function pa_footer(array $ctx): string {
-    // Structure learned from the CODESRIA footer: a call-to-action band, a brand column with mission and contacts,
-    // titled link columns with short subtitles, and a quiet legal bar.
+    // Structure learned from the Auvrell preset footer: a statement band with one outlined action, a brand column
+    // with contact rows, three titled link columns (icon + subtitle) divided by hairlines, and a three-part legal bar.
+    // Everything is ordinary blocks, so admins can edit text, links and social icons in Appearance → Editor → Footer.
     $l=$ctx['lang']; $u=$ctx['urls']; $t=static fn(array $p)=>pa_t($p,$l);
-    $ico=static fn(string $key)=>get_comment_delimited_block_content('elcomware/icon',['key'=>$key,'decorative'=>true,'size'=>18],'');
     $para=static fn(string $class,string $html)=>get_comment_delimited_block_content('core/paragraph',['className'=>$class],'<p class="'.$class.'">'.$html.'</p>');
-    $a=static fn(string $url,string $label,bool $ext=false)=>'<a href="'.esc_url($url).'"'.($ext?' rel="noopener"':'').'>'.esc_html($label).'</a>';
-    $list=static function(array $rows) use ($para,$a): string { $o=''; foreach ($rows as $r) { $o.=$para('pa-footer-link',$a($r[0],$r[1],!empty($r[2]))); } return $o; };
-    $col=static fn(string $title,string $sub,string $links)=>ecs_youth_group(get_comment_delimited_block_content('core/heading',['level'=>2],'<h2 class="wp-block-heading">'.esc_html($title).'</h2>')
-        .$links,'pa-footer-column');
-    // Newsletter sign-up in the footer band. Newsletters need a separate provider (Studio does not include one):
-    // set PA_NEWSLETTER_ACTION to the provider's form URL (Mailchimp, Brevo and MailerLite all accept an EMAIL field).
-    // Until then the form opens an email to the office, so no sign-up is lost.
+    $a=static fn(string $url,string $label)=>'<a href="'.esc_url($url,['https','http','mailto']).'">'.esc_html($label).'</a>';
+    $h=static fn(string $class,string $text,int $level=2)=>get_comment_delimited_block_content('core/heading',['level'=>$level,'className'=>$class],'<h'.$level.' class="wp-block-heading '.$class.'">'.esc_html($text).'</h'.$level.'>');
+    // A link row: the icon is drawn by CSS from the pa-fi--{icon} class, so the paragraph stays plain and editable.
+    $row=static fn(string $icon,string $url,string $label)=>$para('pa-foot-link pa-fi pa-fi--'.$icon,$a($url,$label));
+    $col=static fn(string $icon,string $title,string $sub,array $rows)=>ecs_youth_group($h('pa-foot-title pa-fi pa-fi--'.$icon,$title).$para('pa-foot-sub',esc_html($sub)).implode('',$rows),'pa-foot-col');
+    // Newsletter: needs a provider (Studio has none). Set PA_NEWSLETTER_ACTION to its form URL; until then the form emails the office.
     $nl_action=PA_NEWSLETTER_ACTION!==''?PA_NEWSLETTER_ACTION:'mailto:info@polishabroad.co.uk?subject='.rawurlencode('Newsletter sign-up');
     $nl_attrs=PA_NEWSLETTER_ACTION!==''?' method="post" target="_blank"':' method="post" enctype="text/plain"';
     $nl_id='pa-newsletter-email-'.$l;
     $nl_form='<form class="pa-newsletter-form" action="'.esc_url($nl_action,['https','mailto']).'"'.$nl_attrs.'>'
+        .'<p class="pa-newsletter-title">'.esc_html($t(['Newsletter, about once a month','Newsletter, mniej więcej raz w miesiącu'])).'</p>'
         .'<div class="pa-newsletter-field"><label for="'.$nl_id.'">'.esc_html($t(['Email address','Adres e-mail'])).'</label>'
-        .'<input id="'.$nl_id.'" type="email" name="EMAIL" autocomplete="email" required placeholder="'.esc_attr($t(['name@example.com','imie@przyklad.pl'])).'"></div>'
+        .'<input id="'.$nl_id.'" type="email" name="EMAIL" autocomplete="email" required placeholder="'.esc_attr($t(['Your email address','Twój adres e-mail'])).'"></div>'
         .'<button type="submit">'.esc_html($t(['Sign up','Zapisz się'])).'</button>'
         .'<label class="pa-newsletter-consent"><input type="checkbox" name="CONSENT" value="yes" required> <span>'
-        .esc_html($t(['I agree to receive Polish Abroad emails and can unsubscribe at any time. See our','Zgadzam się na otrzymywanie e-maili od Polish Abroad i mogę zrezygnować w każdej chwili. Zobacz naszą']))
+        .esc_html($t(['I agree to receive Polish Abroad emails. See our','Zgadzam się na e-maile od Polish Abroad. Zobacz']))
         .' <a href="'.esc_url($u['privacy']).'">'.esc_html($t(['privacy notice','informację o prywatności'])).'</a>.</span></label></form>';
+    // Decorative hairline drawing of a rising bridge rail, as in the Auvrell band (hidden from screen readers).
+    $f=static fn(float $x):float=>round(232-150*pow(sin(($x-8)/544*M_PI/2),1.6),1);
+    $d='M8 232'; for ($x=22;$x<=552;$x+=14) { $d.=' L'.$x.' '.$f($x); }
+    $cables=''; for ($x=40;$x<=540;$x+=25) { $cables.='<line x1="'.$x.'" y1="'.$f($x).'" x2="'.$x.'" y2="236"/>'; }
+    $art='<svg class="pa-foot-art" viewBox="0 0 560 240" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1">'
+        .'<path d="'.$d.'" stroke-width="1.6"/><path d="M8 236 H552"/>'.$cables.'</svg>';
     $band=ecs_youth_group(ecs_youth_group(
-        ecs_youth_group(get_comment_delimited_block_content('core/heading',['level'=>2],'<h2 class="wp-block-heading">'.esc_html($t(['Get our newsletter.','Zapisz się do newslettera.'])).'</h2>')
-            .$para('pa-footer-band-text',esc_html($t(['School dates, events and news, about once a month.','Terminy szkoły, wydarzenia i aktualności, mniej więcej raz w miesiącu.']))),'pa-footer-band-copy')
-        .get_comment_delimited_block_content('core/html',[],$nl_form)
-        .$para('pa-footer-band-social',$a('https://www.facebook.com/polishabroadNI/',$t(['Follow us on Facebook','Obserwuj nas na Facebooku']),true)),
-        'ec-wrap pa-footer-band-inner'),'pa-footer-band','section');
-    $brand=ecs_youth_group(get_comment_delimited_block_content('core/site-logo',['width'=>180,'className'=>'pa-footer-logo'],'')
-        .$para('pa-footer-name','Polish Abroad')
-        .ecs_youth_group($ico('utility.location').$para('pa-footer-address','Holywell DiverseCity Community Partnership<br>10–14 Bishop Street<br>Derry/Londonderry BT48 6PW'),'pa-footer-contact')
-        .ecs_youth_group($ico('utility.mail').$para('',$a('mailto:info@polishabroad.co.uk','info@polishabroad.co.uk')),'pa-footer-contact'),'pa-footer-brand');
-    $cols=$col($t(['Discover','Poznaj']),$t(['Learning, support and community life.','Edukacja, wsparcie i życie społeczności.']),
-            $list([[$u['school'],$t(['Saturday School','Szkoła sobotnia'])],[$u['support'],$t(['Information and support','Informacja i wsparcie'])],[$u['community'],$t(['Community life','Życie społeczności'])],[$u['news'],$t(['News','Aktualności'])],[$u['events'],$t(['Events','Wydarzenia'])],[$u['gallery'],$t(['Gallery','Galeria'])]]))
-        .$col($t(['Take part','Działaj z nami']),$t(['Give time, partner with us or get in touch.','Pomagaj, współpracuj lub napisz do nas.']),
-            $list([[$u['volunteer'],$t(['Volunteer','Wolontariat'])],[$u['give'],$t(['Support our work','Wesprzyj nas'])],[$u['contact'],$t(['Contact us','Kontakt'])],[$u['about'],$t(['About us','O nas'])]]))
-        .$col('Stronger for Tomorrow',$t(['Supported through Dormant Assets NI funding delivered by The National Lottery Community Fund.','Wspierany ze środków Dormant Assets NI, przekazywanych przez The National Lottery Community Fund.']),
-            $list([[$u['project'],$t(['About the project','O projekcie'])],[$u['policies'],$t(['Policies and safeguarding','Zasady i ochrona dzieci'])]]));
-    $main=ecs_youth_group($brand.$cols,'ec-wrap pa-footer-main');
+        ecs_youth_group($para('pa-foot-kicker',esc_html($t(['Polish Abroad · Derry/Londonderry','Polish Abroad · Derry/Londonderry'])))
+            .$h('pa-foot-statement',$t(['A Polish home in the North West, since 2008.','Polski dom na północnym zachodzie, od 2008 roku.'])),'pa-foot-band-copy')
+        .get_comment_delimited_block_content('core/html',[],$art)
+        .$para('pa-foot-action pa-fi pa-fi--mail',$a($u['contact'],$t(['Send an enquiry','Wyślij zapytanie']))),
+        'ec-wrap pa-foot-band-inner'),'pa-foot-band','section');
+    $brand=ecs_youth_group(get_comment_delimited_block_content('core/site-logo',['width'=>170,'className'=>'pa-foot-logo'],'')
+        .$para('pa-foot-label',esc_html($t(['Registered charity NIC102361','Organizacja charytatywna nr NIC102361'])))
+        .$para('pa-foot-contact pa-fi pa-fi--pin','Holywell DiverseCity, 10–14 Bishop Street<br>Derry/Londonderry BT48 6PW')
+        .$para('pa-foot-contact pa-fi pa-fi--mail',$a('mailto:info@polishabroad.co.uk','info@polishabroad.co.uk'))
+        .pa_social_links($ctx,'pa-social pa-social--foot')
+        .get_comment_delimited_block_content('core/html',[],$nl_form),'pa-foot-brand');
+    $cols=$col('compass',$t(['Discover','Poznaj nas']),$t(['Who we are and what we do','Kim jesteśmy i co robimy']),[
+            $row('people',$u['about'],$t(['About us','O nas'])),
+            $row('book',$u['school'],$t(['Saturday School','Szkoła sobotnia'])),
+            $row('hand',$u['support'],$t(['Information and support','Informacja i wsparcie'])),
+            $row('heart',$u['community'],$t(['Community life','Życie społeczności'])),
+            $row('seed',$u['project'],'Stronger for Tomorrow')])
+        .$col('star',$t(['Explore','Odkrywaj']),$t(['News, dates and memories','Aktualności, terminy i wspomnienia']),[
+            $row('chat',$u['news'],$t(['News','Aktualności'])),
+            $row('calendar',$u['events'].'#upcoming',$t(['Upcoming events','Nadchodzące wydarzenia'])),
+            $row('calendar',$u['events'].'#term-dates',$t(['Term dates','Kalendarz szkolny'])),
+            $row('clock',$u['events'].'#past-events',$t(['Past events','Minione wydarzenia'])),
+            $row('camera',$u['gallery'],$t(['Gallery','Galeria']))])
+        .$col('hand',$t(['Take part','Działaj z nami']),$t(['Time, skills and support','Czas, umiejętności i wsparcie']),[
+            $row('people',$u['volunteer'],$t(['Volunteer','Wolontariat'])),
+            $row('link',$u['involved'],$t(['Partner with us','Współpracuj z nami'])),
+            $row('heart',$u['give'],$t(['Support our work','Wesprzyj nas'])),
+            $row('mail',$u['contact'],$t(['Send an enquiry','Wyślij zapytanie'])),
+            $row('shield',$u['policies'],$t(['Safeguarding','Ochrona dzieci']))]);
+    $main=ecs_youth_group($brand.$cols,'ec-wrap pa-foot-main');
     $legal=ecs_youth_group(ecs_youth_group(
-        $para('pa-footer-copy','© '.gmdate('Y').' Polish Abroad. '.esc_html($t(['Registered charity NIC102361.','Organizacja charytatywna nr NIC102361.'])))
-        .$para('pa-footer-small',$a($u['privacy'],$t(['Privacy and cookies','Prywatność i cookie'])).$a($u['accessibility'],$t(['Accessibility','Dostępność'])).$a($u['policies'],$t(['Policies','Zasady'])))
-        .$para('pa-footer-credit',esc_html($t(['Website by','Strona:'])).' '.$a('https://github.com/elcomware','Elcomware')),'ec-wrap pa-footer-legal-inner'),'pa-footer-legal');
+        $para('pa-foot-copy','© '.gmdate('Y').' Polish Abroad · '.esc_html($t(['Registered charity NIC102361','Organizacja charytatywna nr NIC102361'])))
+        .$para('pa-foot-small pa-fi pa-fi--shield',$a($u['privacy'],$t(['Privacy and cookies','Prywatność i cookie'])).' · '.$a($u['accessibility'],$t(['Accessibility','Dostępność'])).' · '.$a($u['policies'],$t(['Policies','Zasady'])))
+        .$para('pa-foot-credit',esc_html($t(['Designed by','Projekt:'])).' '.$a('https://github.com/elcomware','Elcomware')),'ec-wrap pa-foot-legal-inner'),'pa-foot-legal');
     // Side rail (Canopy pattern): quick links on wide screens, plus a Back to top button that always works (#top = top of the page).
     $rail='<nav class="pa-rail-links" aria-label="'.esc_attr($t(['Quick links','Szybkie linki'])).'"><p class="pa-rail-label">'.esc_html($t(['Quick links','Na skróty'])).'</p>'
         .'<a href="'.esc_url($u['school']).'">'.esc_html($t(['School','Szkoła'])).'</a>'
         .'<a href="'.esc_url($u['events']).'">'.esc_html($t(['Events','Wydarzenia'])).'</a>'
-        .'<a href="'.esc_url($u['contact']).'">'.esc_html($t(['Contact','Kontakt'])).'</a></nav>'
+        .'<a href="'.esc_url($u['contact']).'">'.esc_html($t(['Enquire','Zapytaj'])).'</a></nav>'
         .'<p class="ec-back-top"><a href="#top"><span aria-hidden="true">↑</span> '.esc_html($t(['Top','Na górę'])).'</a></p>';
     $top=get_comment_delimited_block_content('core/html',[],'<div class="pa-rail">'.$rail.'</div>');
-    return ecs_youth_group($band.$main.$legal.$top,'ec-footer pa-footer ec-preset--youth');
+    return ecs_youth_group($band.$main.$legal.$top,'ec-footer pa-foot ec-preset--youth');
 }
