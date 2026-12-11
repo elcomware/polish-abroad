@@ -363,3 +363,39 @@ body .pa-album-grid.wp-block-gallery.has-nested-images > figure.wp-block-image:f
 }
 /* Hero title never overflows on small phones. */
 @media (max-width:600px){.ec-preset--youth .ec-hero-fullbleed .ec-campaign-title{font-size:clamp(34px,10vw,44px);overflow-wrap:anywhere}.ec-preset--youth .ec-hero-fullbleed .ec-campaign-title em{white-space:normal}}
+
+/* ===== Mobile-first compaction (phones): shorter pages, same rhythm everywhere ===== */
+@media (max-width:700px){
+  .pa-home-intro,.pa-home-work,.pa-home-school,.pa-home-news,.pa-home-project{padding-block:44px}
+  .pa-home-intro h2,.pa-home-work h2,.pa-home-school h2,.pa-home-news h2,.pa-home-project h2{font-size:30px;margin-bottom:14px}
+  .pa-section-head{margin-bottom:24px}
+  .pa-lede{font-size:16px;margin-bottom:18px}
+  .pa-intro-photo img,.pa-feature-photo img{aspect-ratio:16/10}
+  .pa-facts{margin-top:28px}
+  .pa-fact-value{font-size:24px}
+  /* Work cards become compact rows: icon left, text right */
+  .pa-work-card{display:grid;grid-template-columns:40px 1fr;column-gap:16px;padding:18px 16px;align-items:start}
+  .pa-work-card.pa-ico::before{grid-row:1/span 3;width:40px;height:40px;margin:2px 0 0;background-size:20px,auto}
+  body .pa-home-work .pa-work-card h3{font-size:17px !important;margin:0 0 4px !important;min-height:0}
+  body .pa-home-work .pa-work-card p{font-size:14px;margin:0 0 6px !important}
+  body .pa-home-work .pa-work-card p.ec-textlink{margin:0 !important}
+  /* Story lists (home, news, events): thumbnail rows instead of tall cards */
+  body .ec-preset .ec-story-gallery>li,body main .ec-story-gallery>li{display:grid !important;grid-template-columns:104px 1fr;gap:0 14px;align-items:start;padding:12px !important;min-height:0}
+  body .ec-story-gallery>li .wp-block-post-featured-image{margin:0 !important;grid-row:1/span 2;height:104px !important;width:104px;overflow:hidden}
+  body .ec-story-gallery>li .wp-block-post-featured-image img{aspect-ratio:1/1 !important;height:104px !important;width:104px !important}
+  body .ec-story-gallery>li .ec-story-copy{padding:0 !important;margin:0 !important}
+  body .ec-preset .ec-story-gallery>li .wp-block-post-title, body .ec-preset .ec-story-gallery>li .wp-block-post-title a{font-size:17px !important;line-height:1.3 !important;margin:4px 0 0 !important}
+  body .ec-story-gallery>li .wp-block-post-date{font-size:11px}
+  body .ec-story-gallery>li .wp-block-post-excerpt,body .ec-story-gallery>li .wp-block-read-more{display:none}
+  body .ec-story-gallery{gap:10px !important}
+  /* Inner page heroes */
+  .ec-dynamic-hero{padding-block:24px 28px}
+  .ec-dynamic-hero .wp-block-post-featured-image img{height:220px}
+  .ec-dynamic-hero .wp-block-post-title{font-size:clamp(34px,9vw,44px) !important}
+  /* Footer: two link columns side by side, tighter rows */
+  .pa-footer-main{grid-template-columns:1fr 1fr !important;gap:28px 20px !important}
+  .pa-footer-brand{grid-column:1/-1}
+  .pa-footer-main .pa-footer-col:last-child{grid-column:1/-1}
+  .pa-footer-main a{padding-block:7px !important;font-size:15px}
+  .pa-footer-band{padding-block:28px !important}
+}
