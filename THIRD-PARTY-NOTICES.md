@@ -27,6 +27,12 @@ Source page: <https://www.facebook.com/polishabroadNI/>. Source post: <https://w
 
 Copyright remains with the respective rights holders. No stock-photo or open-content licence is asserted. Software GPL notices do not grant rights to these photographs. Production use requires Polish Abroad's approval of original-resolution files and publication/consent arrangements. The project does not add individual identification to the photographs or crop/retouch the downloaded source bytes.
 
+## Expanded public-source photo library
+
+The [photo library](photo-library/) separately preserves images from the two official websites, accessible Facebook displays and attributed council, news and magazine publications. The per-source `SOURCES.json` files and [combined catalogue](photo-library/CATALOGUE.json) identify the publisher, source page, downloaded version and available credits. These assets retain their respective rights; no repository-wide software licence is extended to them.
+
+Website images retain their downloaded bytes. Facebook previews are labelled as small, sometimes cropped display versions, and do not claim to be full-resolution originals. Partner PDF extractions are labelled by method, including the council and issue-25 images whose colour interpretation changed the raw embedded bytes. Joint-event images are not claims about each participant's organisational membership. Personal identity labels have not been inferred from the photographs.
+
 ## Proposal, sample content and fonts
 
 The documents are Elcomware proposal-stage materials. Sample dates, placeholder fields and draft Polish copy must be reviewed before any operational use. The samples do not assert qualifications, official seals or accreditation.

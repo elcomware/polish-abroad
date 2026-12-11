@@ -9,6 +9,7 @@ This repository preserves the current Elcomware website proposal, native WordPre
 - [Live bilingual concept](https://polish-abroad-elcomware-concept.sumelong.chatgpt.site/)
 - [Review page and WordPress demonstration accounts](https://polish-abroad-elcomware-concept.sumelong.chatgpt.site/review/)
 - [Complete project index](PROJECT-INDEX.md)
+- [Source-labelled photo library](photo-library/) — official websites, Facebook previews and partner publications, with a complete source catalogue.
 - [Technical and financial proposal PDF](deliverables/Polish-Abroad-Technical-Financial-Proposal.pdf)
 - [Concept and sample review PDF](deliverables/Polish-Abroad-Concept-and-Samples.pdf)
 - [Complete submission pack and exact ZIP restoration](deliverables/RESTORE-SUBMISSION-PACK.md)
@@ -17,6 +18,12 @@ This repository preserves the current Elcomware website proposal, native WordPre
 The quotation and correspondence are proposal-stage materials. The email drafts remain unsent. Public repository access does not imply Polish Abroad has appointed Elcomware, accepted the proposal, approved the optional logo concept or granted an open licence to its photographs or mark. See [third-party notices](THIRD-PARTY-NOTICES.md).
 
 The largest submission ZIP is preserved intact inside a lossless `.zip.xz` wrapper to fit the connected upload limit. Run `python scripts/restore-submission-pack.py` to restore and SHA-256 verify the original ZIP. Individual PDFs, Office templates, screenshots and all website sources remain directly accessible.
+
+## Source-labelled photo library
+
+The [photo library](photo-library/) preserves 392 image files collected on 11 December 2026 in separate main-website, Saturday School, Facebook and partner-source folders. Instagram and LinkedIn folders record the account-verification gaps. The [photograph index](photo-library/PHOTOGRAPHS.md), [Facebook visual index](photo-library/facebook/INDEX.md) and [CSV catalogue](photo-library/CATALOGUE.csv) provide direct access to the images and their sources.
+
+The collection includes photographs and graphics; Facebook thumbnails are explicitly identified as small display versions. Coverage limits and checksum verification are documented in the folder README. This addition archives research assets; it does not change or deploy the website.
 
 ## Review entry points
 

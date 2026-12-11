@@ -1,0 +1,117 @@
+{
+  "collected_on": "2026-12-11",
+  "scope": "Publicly returned official website images, attributed partner photos and the accessible Facebook preview set.",
+  "image_files": 392,
+  "distinct_image_hashes": 377,
+  "image_bytes": 159384752,
+  "collections": {
+    "official-website": {
+      "files": 85,
+      "bytes": 20297613,
+      "content_types": {
+        "graphic": 73,
+        "photograph": 12
+      }
+    },
+    "saturday-school": {
+      "files": 196,
+      "bytes": 134649639,
+      "content_types": {
+        "graphic": 58,
+        "photograph": 138
+      }
+    },
+    "partner-sources": {
+      "files": 13,
+      "bytes": 3213433,
+      "content_types": {
+        "photograph": 13
+      }
+    },
+    "facebook": {
+      "files": 98,
+      "bytes": 1224067,
+      "content_types": {
+        "photograph": 67,
+        "photograph-of-artwork": 2,
+        "graphic": 29
+      }
+    }
+  },
+  "same_bytes_in_multiple_source_folders": [
+    [
+      "official-website/graphics/2015/bus-szkolny/bus-szkolny--wp222.jpg",
+      "saturday-school/graphics/2015/bus-szkolny/bus-szkolny--wp-67.jpg"
+    ],
+    [
+      "official-website/graphics/2015/media-library/favicon--wp51.png",
+      "saturday-school/graphics/2015/unassigned-uploads/favicon--wp-47.png"
+    ],
+    [
+      "official-website/graphics/2015/witaj-szkoo/witaj-szkolo--wp158.jpg",
+      "saturday-school/graphics/2015/witaj-szkoo/witaj-szkolo--wp-21.jpg"
+    ],
+    [
+      "official-website/graphics/2015/zapisy-do-szkoy-trwaja/zapisy-1-0--wp156.jpg",
+      "saturday-school/graphics/2015/zapisy-trwaja/zapisy-1-0--wp-25.jpg"
+    ],
+    [
+      "official-website/graphics/2016/zakonczenie-roku-szkolnego-w-pass/13415517-488050231388059-5807411416709970262-o--wp333.jpg",
+      "saturday-school/graphics/2016/zakonczenie-roku-szkolnego/13415517-488050231388059-5807411416709970262-o--wp-117.jpg"
+    ],
+    [
+      "official-website/graphics/2017/zapraszamy/untitled--wp399.jpg",
+      "saturday-school/graphics/2017/zapraszamy/untitled--wp-177.jpg"
+    ],
+    [
+      "official-website/graphics/2019/intercultural-childrens-day/polish-abroad-zaprasza-na--wp472.png",
+      "saturday-school/graphics/2019/festyn-rodzinny/polish-abroad-zaprasza-na--wp-281.png"
+    ],
+    [
+      "official-website/graphics/2019/intercultural-childrens-day/polish-abroad-zaprasza-na-2--wp473.png",
+      "saturday-school/graphics/2019/festyn-rodzinny/polish-abroad-zaprasza-na-2--wp-279.png"
+    ],
+    [
+      "official-website/graphics/2019/kalendarz-zajec-szkolnych/kliknij-tutaj-i-pobiez--wp455.png",
+      "saturday-school/graphics/2019/kalendarz-zajec/kalendarz-szkolny-pass-2018-2019--wp-270.png"
+    ],
+    [
+      "official-website/graphics/2019/rozpoczecie-roku-szkolnego-2019-2020-w-nowej-lokalizacji/1--wp479.png",
+      "saturday-school/graphics/2019/rok-szkolny-2019-2020/1--wp-287.png"
+    ],
+    [
+      "official-website/graphics/2020/rozpoczecie-roku-szkolnego-2020-2021/rozpoczecie-roku-szkolnego--wp491.png",
+      "saturday-school/graphics/2022/rok-szkolny-2022-2023/rozpoczecie-roku-szkolnego--wp-303.png"
+    ],
+    [
+      "official-website/graphics/2024/agm/annual-general-meeting-04022022-8pm-via-zoom-3--wp523.png",
+      "saturday-school/graphics/2024/agm/annual-general-meeting-04022022-8pm-via-zoom-3--wp-742.png"
+    ],
+    [
+      "official-website/images/2016/koniec-roku-szkolnego-w-pass/p1020494--wp338.jpg",
+      "saturday-school/images/2016/koniec-roku-szkolnego-w-pass/p1020494--wp-121.jpg"
+    ],
+    [
+      "official-website/images/2016/wycieczka-edukacyjna-do-lublina-i-krakowa/12439415-10154066338049813-4348276154131692140-n--wp312.jpg",
+      "saturday-school/images/2016/wycieczka-edukacyjna-do-lublina-i-krakowa/12439415-10154066338049813-4348276154131692140-n--wp-112.jpg"
+    ],
+    [
+      "official-website/images/2016/wycieczka-szkolna/12376666-460579490801800-1077918711618640868-n--wp305.jpg",
+      "saturday-school/images/2016/wycieczka-szkolna/12376666-460579490801800-1077918711618640868-n--wp-97.jpg"
+    ]
+  ],
+  "coverage_limits": [
+    "Website public API totals differ from the actual returned records. See source manifests for exact counts.",
+    "Twelve historical main-site image URLs were unavailable.",
+    "Facebook exposed 96 gallery entries before requesting sign-in; 96 thumbnails and two larger display versions are preserved.",
+    "No official Instagram account or LinkedIn organisation page was verified. No photos from unverified accounts are included.",
+    "The collection is not an exhaustive historical or full-resolution social-media export."
+  ],
+  "all_images_decode": true,
+  "all_sha256_and_sizes_match": true,
+  "all_dimensions_match": true,
+  "all_images_have_source_links": true,
+  "unindexed_images": [],
+  "missing_images": [],
+  "verification_command": "python scripts/build-photo-catalogue.py"
+}

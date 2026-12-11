@@ -6,6 +6,7 @@ Prepared by Elcomware on 11 December 2026. This is an independent proposal demon
 
 | Material | Location |
 | --- | --- |
+| Source-labelled photo collection | [Photo library](photo-library/), [photograph index](photo-library/PHOTOGRAPHS.md), [Facebook visual index](photo-library/facebook/INDEX.md), [CSV catalogue](photo-library/CATALOGUE.csv) |
 | Live concept and role access | [Public review](https://polish-abroad-elcomware-concept.sumelong.chatgpt.site/review/) |
 | Technical and financial quotation | [PDF](deliverables/Polish-Abroad-Technical-Financial-Proposal.pdf), [editable DOCX](deliverables/Polish-Abroad-Technical-Financial-Proposal.docx), [Markdown source](deliverables/Polish-Abroad-Proposal.md) |
 | Website and sample lookbook | [15-page PDF](deliverables/Polish-Abroad-Concept-and-Samples.pdf) |
@@ -34,6 +35,8 @@ The quotation remains a **£3,500 supplier offer** subject to its stated tax and
 | `verification/` | Exact-bundle checks, static-link report, browser/public-deployment observations and document QA receipts. |
 | `research/` | Requirement matrix; CODESRIA/Canopy/Harbour/Alderbridge studies; Studio version/header/editability review; handoff notes. |
 | `research/authoring/` | Preserved document/sample generators and focused native verification scripts; see its README before running. |
+| `photo-library/` | Public-source image archive, grouped by website/platform/publisher; source manifests, image versions and coverage limits are retained. |
+| `scripts/build-photo-catalogue.py` | Rebuilds the combined photo catalogue and verifies every saved image against its source manifest. |
 | `PUBLICATION-MANIFEST.json` | File-level SHA-256 inventory of this assembled checkpoint, excluding the manifest itself. |
 
 The source of the already-published Site was commit `b9fd69490261d9a5d698024a29e423683233ae90`. This checkpoint adds completed documentation, deliverables and the final publication receipt without changing the deployed frontend or native package bytes.
