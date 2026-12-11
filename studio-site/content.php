@@ -399,6 +399,8 @@ function pa_header(array $ctx): string {
     return get_comment_delimited_block_content('core/group',['anchor'=>'ec-top','className'=>'ec-mast ec-preset--youth','layout'=>['type'=>'default']],'<div id="ec-top" class="wp-block-group ec-mast ec-preset--youth">'.$inner.'</div>');
 }
 
+if (!defined('PA_NEWSLETTER_ACTION')) { define('PA_NEWSLETTER_ACTION',''); }
+
 function pa_footer(array $ctx): string {
     // Structure learned from the CODESRIA footer: a call-to-action band, a brand column with mission and contacts,
     // titled link columns with short subtitles, and a quiet legal bar.
@@ -427,7 +429,25 @@ function pa_footer(array $ctx): string {
             $list([[$u['volunteer'],$t(['Volunteer','Wolontariat'])],[$u['give'],$t(['Support our work','Wesprzyj nas'])],[$u['contact'],$t(['Contact us','Kontakt'])],[$u['about'],$t(['About us','O nas'])]]))
         .$col('Stronger for Tomorrow',$t(['Supported through Dormant Assets NI funding delivered by The National Lottery Community Fund.','Wspierany ze środków Dormant Assets NI, przekazywanych przez The National Lottery Community Fund.']),
             $list([[$u['project'],$t(['About the project','O projekcie'])],[$u['policies'],$t(['Policies and safeguarding','Zasady i ochrona dzieci'])]]));
-    $main=ecs_youth_group($brand.$cols,'ec-wrap pa-footer-main');
+    // Newsletter sign-up under the three link columns. Newsletters need a separate provider (Studio does not include one):
+    // set PA_NEWSLETTER_ACTION to the provider's form URL (Mailchimp, Brevo and MailerLite all accept an EMAIL field).
+    // Until then the form opens an email to the office, so no sign-up is lost.
+    $nl_action=PA_NEWSLETTER_ACTION!==''?PA_NEWSLETTER_ACTION:'mailto:info@polishabroad.co.uk?subject='.rawurlencode('Newsletter sign-up');
+    $nl_attrs=PA_NEWSLETTER_ACTION!==''?' method="post" target="_blank"':' method="post" enctype="text/plain"';
+    $nl_id='pa-newsletter-email-'.$l;
+    $nl_form='<form class="pa-newsletter-form" action="'.esc_url($nl_action,['https','mailto']).'"'.$nl_attrs.'>'
+        .'<div class="pa-newsletter-field"><label for="'.$nl_id.'">'.esc_html($t(['Email address','Adres e-mail'])).'</label>'
+        .'<input id="'.$nl_id.'" type="email" name="EMAIL" autocomplete="email" required placeholder="'.esc_attr($t(['name@example.com','imie@przyklad.pl'])).'"></div>'
+        .'<button type="submit">'.esc_html($t(['Sign up','Zapisz się'])).'</button>'
+        .'<label class="pa-newsletter-consent"><input type="checkbox" name="CONSENT" value="yes" required> <span>'
+        .esc_html($t(['I agree to receive Polish Abroad emails and can unsubscribe at any time. See our','Zgadzam się na otrzymywanie e-maili od Polish Abroad i mogę zrezygnować w każdej chwili. Zobacz naszą']))
+        .' <a href="'.esc_url($u['privacy']).'">'.esc_html($t(['privacy notice','informację o prywatności'])).'</a>.</span></label></form>';
+    $news=ecs_youth_group(
+        ecs_youth_group($ico('utility.mail')
+            .get_comment_delimited_block_content('core/heading',['level'=>2],'<h2 class="wp-block-heading">'.esc_html($t(['Newsletter','Newsletter'])).'</h2>')
+            .$para('pa-newsletter-text',esc_html($t(['Saturday School dates, community events and news, about once a month, in English and Polish.','Terminy szkoły sobotniej, wydarzenia i aktualności, mniej więcej raz w miesiącu, po polsku i po angielsku.']))),'pa-newsletter-copy')
+        .get_comment_delimited_block_content('core/html',[],$nl_form),'pa-newsletter');
+    $main=ecs_youth_group($brand.$cols.$news,'ec-wrap pa-footer-main');
     $legal=ecs_youth_group(ecs_youth_group(
         $para('pa-footer-copy','© '.gmdate('Y').' Polish Abroad. '.esc_html($t(['All rights reserved.','Wszelkie prawa zastrzeżone.'])))
         .$para('pa-footer-small',$a($u['privacy'],$t(['Privacy and cookies','Prywatność i cookie'])).$a($u['accessibility'],$t(['Accessibility','Dostępność'])).$a($u['policies'],$t(['Policies','Zasady'])))
