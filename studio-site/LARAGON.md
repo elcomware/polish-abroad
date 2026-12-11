@@ -1,7 +1,7 @@
 # Run the Polish Abroad site in Laragon (Windows)
 
 About 15 minutes. You need Laragon with Apache or Nginx, MySQL and PHP 8.1 or later, plus Git.
-Tested on a fresh WordPress 7.1.5 with Elcomware Studio 0.5.1-rc.25.
+Tested on a fresh WordPress 7.1.5 with Elcomware Studio 0.5.1-rc.28.
 
 ## 1. Make an empty WordPress site
 
@@ -10,9 +10,9 @@ Tested on a fresh WordPress 7.1.5 with Elcomware Studio 0.5.1-rc.25.
 3. Open http://polishabroad.test and finish the WordPress install. Use an admin username that is not `admin`.
 4. In WordPress: **Settings → Permalinks → Post name → Save**.
 
-## 2. Install Elcomware Studio rc.25
+## 2. Install Elcomware Studio rc.28
 
-1. Get the installer ZIP `elcomware-studio-0.5.1-rc.25.zip`, either from the project files or by building it from `wordpress-studio` main with `python tools/build.py --output-dir dist-rc25`.
+1. Get the installer ZIP `elcomware-studio-0.5.1-rc.28.zip`, either from the project files or by building it from `wordpress-studio` main with `python tools/build.py --output-dir dist-rc28`.
 2. In WordPress: **Plugins → Add New → Upload Plugin**, choose the ZIP, then **Activate**.
 
 ## 3. Get the Polish Abroad scripts

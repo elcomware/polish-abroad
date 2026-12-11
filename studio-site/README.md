@@ -9,7 +9,7 @@ The scripts only write ordinary WordPress content: pages, posts, media, header a
 On Windows with Laragon, follow [LARAGON.md](LARAGON.md).
 
 
-1. Install WordPress 6.6 or later, set pretty permalinks, then install the Elcomware Studio ZIP 0.5.1-rc.25 or later (Media folders, bilingual Harbour header/footer, Harbour language dropdown, and Settings → Website launch). Tested with rc.25.
+1. Install WordPress 6.6 or later, set pretty permalinks, then install the Elcomware Studio ZIP 0.5.1-rc.28 or later (Media folders, bilingual Harbour header/footer, Harbour language dropdown, and the redesigned Settings → Website launch). Tested with rc.28.
 2. `wp eval-file studio-site/00-apply-harbour.php` applies Harbour with every page published and set as the front page.
 3. `wp eval-file studio-site/01-languages.php` turns on English (default) and Polish through Site Features Localization, plus the Media folders module.
 4. `wp eval-file studio-site/02-content.php` loads the bilingual content, real photos, logo, and the EN/PL header and footer. You can run it again safely: it updates the records it created.
