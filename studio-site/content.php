@@ -713,7 +713,7 @@ function pa_header(array $ctx): string {
         .get_comment_delimited_block_content('core/site-title',['level'=>0,'className'=>'ec-brand screen-reader-text'],''),'ec-brand-lockup');
     $nav=get_comment_delimited_block_content('elcomware/mega-navigation',['menu'=>$menu,'hover'=>false,'label'=>$t(['Main navigation','Menu główne'])],'')
         .ecs_youth_group(get_comment_delimited_block_content('core/navigation',['overlayMenu'=>'mobile','ariaLabel'=>$t(['Main navigation','Menu główne']),'className'=>'ec-navigation','openSubmenusOnClick'=>true],$native),'ec-native-nav');
-    $action=$p('ec-support-action','<a href="'.esc_url($u['contact']).'">'.esc_html($t(['Enquire','Zapytaj'])).'</a>');
+    $action=$p('ec-support-action','<a href="'.esc_url($u['contact']).'">'.esc_html($t(['Send an enquiry','Wyślij zapytanie'])).'</a>');
     $inner=$utility.ecs_youth_group($brand.$nav.$action,'ec-wrap ec-nav-row');
     return get_comment_delimited_block_content('core/group',['anchor'=>'ec-top','className'=>'ec-mast ec-preset--youth','layout'=>['type'=>'default']],'<div id="ec-top" class="wp-block-group ec-mast ec-preset--youth">'.$inner.'</div>');
 }
