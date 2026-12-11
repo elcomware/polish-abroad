@@ -432,3 +432,20 @@ body .ec-page-policies .elco-pub-document{all:unset;display:grid;place-items:cen
 body .ec-page-policies .elco-pub-document::before,body .ec-page-policies .elco-pub-document::after{display:none !important}
 .pa-glance th{width:28%;text-align:left;font:700 12px/1.4 var(--ec-sans);letter-spacing:.12em;text-transform:uppercase;color:#0b2a4f;background:#f7f6f2;padding:16px 20px;border-bottom:1px solid #eceef2;vertical-align:top}
 @media (max-width:700px){.pa-glance th{display:block;width:auto;background:none;padding:0 0 2px;border:0;color:#c8102e}}
+
+/* ===== Language dropdown: quiet, professional styling (overrides the earlier version) ===== */
+header.wp-block-template-part > .ec-language-picker--disclosure summary{gap:8px;padding:0 14px;font-size:13px;font-weight:600;letter-spacing:.06em;color:#fff;transition:background-color .15s}
+header.wp-block-template-part > .ec-language-picker--disclosure summary svg{opacity:.75}
+header.wp-block-template-part > .ec-language-picker--disclosure summary::after{width:6px;height:6px;border-width:0 1.5px 1.5px 0;opacity:.75}
+header.wp-block-template-part > .ec-language-picker--disclosure summary:hover,header.wp-block-template-part > .ec-language-picker--disclosure details[open] summary{color:#fff;background:#ffffff14}
+header.wp-block-template-part > .ec-language-picker--disclosure summary:focus-visible{outline:1px solid #ffffffb3;outline-offset:-5px}
+header.wp-block-template-part > .ec-language-picker--disclosure ul{top:calc(100% + 6px);min-width:200px;padding:6px 0;background:#fff;border:1px solid #d6dbe3;border-top:1px solid #d6dbe3;border-radius:2px !important;box-shadow:0 10px 28px #0b2a4f26}
+header.wp-block-template-part > .ec-language-picker--disclosure li+li{border-top:0}
+header.wp-block-template-part > .ec-language-picker--disclosure ul a{min-block-size:40px;align-items:center;justify-content:space-between;padding:0 16px;font-size:14px;font-weight:500;letter-spacing:0;color:#1f2a3a;box-shadow:none !important}
+header.wp-block-template-part > .ec-language-picker--disclosure ul a::after{content:attr(hreflang);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#7a8394}
+header.wp-block-template-part > .ec-language-picker--disclosure ul a:hover{background:#f3f5f8;color:#0b2a4f}
+header.wp-block-template-part > .ec-language-picker--disclosure ul a[aria-current=page]{font-weight:700;color:#0b2a4f}
+header.wp-block-template-part > .ec-language-picker--disclosure ul a[aria-current=page]::after{content:"";width:10px;height:5px;border-left:2px solid #0b2a4f;border-bottom:2px solid #0b2a4f;transform:translateY(-2px) rotate(-45deg)}
+header.wp-block-template-part > .ec-language-picker--disclosure ul a:focus-visible{outline:2px solid #0055a5;outline-offset:-3px}
+header.wp-block-template-part > .ec-language-picker--disclosure ul a:not([aria-current=page])::after{content:none}
+header.wp-block-template-part > .ec-language-picker--disclosure ul::before{content:"Language · Język";display:block;padding:8px 16px 10px;margin-bottom:4px;border-bottom:1px solid #e6e9ee;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5b6475}
