@@ -166,6 +166,10 @@ $user_styles=WP_Theme_JSON_Resolver::get_user_data_from_wp_global_styles(wp_get_
 $data=json_decode($user_styles['post_content']??'{}',true)?:[];
 $data['version']=$data['version']??3; $data['isGlobalStylesUserThemeJSON']=true;
 $data['styles']['css']=file_get_contents(__DIR__.'/site.css');
+// Polish Abroad's own colours, taken from its logo (red #e01a2b, blue #0055a5, green #1baa48), mapped onto Harbour's colour slugs.
+$palette=['ec-paper'=>'#f7f6f2','ec-sheet'=>'#ffffff','ec-warm'=>'#fbe3e5','ec-ink'=>'#0b2a4f','ec-deep'=>'#071f3b','ec-action'=>'#0b2a4f',
+    'ec-wash'=>'#e9f0f8','ec-highlight'=>'#ff8f99','ec-muted'=>'#4a5568','ec-line'=>'#dde1e8','ec-white'=>'#ffffff'];
+$data['settings']['color']['palette']['theme']=array_map(static fn($slug,$color)=>['slug'=>$slug,'color'=>$color,'name'=>$slug],array_keys($palette),$palette);
 $r=wp_update_post(wp_slash(['ID'=>$user_styles['ID'],'post_content'=>wp_json_encode($data)]),true);
 if (is_wp_error($r)) { throw new RuntimeException($r->get_error_message()); }
 

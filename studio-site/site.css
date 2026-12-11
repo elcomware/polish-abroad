@@ -21,3 +21,110 @@
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 html{scroll-behavior:smooth}
 @media print{.ec-back-top{display:none}}
+
+/* Premium finish, after Auvrell: editorial serif display type, hairline rules, letter-spaced labels, a quiet sticky masthead. */
+.ec-preset--youth :is(h1,h2).wp-block-heading,.ec-preset--youth .ec-campaign-title{font-family:var(--ec-serif);font-weight:400;letter-spacing:-.015em}
+.ec-preset--youth .ec-campaign-title em,.ec-preset--youth h1 em{font-style:italic;color:var(--ec-highlight)}
+.ec-preset--youth .ec-kicker{letter-spacing:.2em;font-weight:600}
+.ec-mast.ec-preset--youth{position:sticky;top:0;z-index:30;box-shadow:0 1px 0 var(--ec-line)}
+.admin-bar .ec-mast.ec-preset--youth{top:32px}
+.ec-mast .ec-nav-row{border-bottom:0}
+.ec-preset--youth .ec-panel,.ec-preset--youth .ec-path{border-color:color-mix(in srgb,var(--ec-line) 80%,transparent)}
+.ec-preset--youth .wp-block-button__link{border-radius:2px;letter-spacing:.04em}
+.ec-language-picker ul{gap:4px}
+.ec-language-picker a{letter-spacing:.06em}
+/* Full-screen hero: fill the viewport below the sticky masthead. */
+.ec-preset--youth .ec-hero-fullbleed{min-height:calc(100svh - 130px)}
+.ec-preset--youth .ec-hero-fullbleed .ec-hero-media img{object-position:50% 30%}
+.ec-preset--youth .ec-hero-overlay{background:linear-gradient(90deg,#0e1a2ce6 0%,#0e1a2cb3 42%,#0e1a2c33 75%,#0e1a2c00 100%)}
+.ec-preset--youth .ec-hero-fullbleed .ec-campaign-title{font-size:clamp(44px,5.6vw,88px);line-height:1}
+
+/* Footer, structured after the CODESRIA footer: CTA band, brand and contacts, titled link columns, legal bar. */
+.pa-footer{background:var(--ec-deep);color:#e9e6dd;margin-top:0}
+.pa-footer a{color:inherit;text-decoration:none}
+.pa-footer a:hover{color:var(--ec-highlight)}
+.pa-footer a:focus-visible{outline:2px solid var(--ec-highlight);outline-offset:3px}
+.pa-footer-band{background:var(--ec-ink);border-bottom:1px solid #ffffff1f}
+.pa-footer-band-inner{display:grid;grid-template-columns:1fr auto auto;gap:24px 40px;align-items:center;padding-block:clamp(36px,5vw,56px)}
+.pa-footer .pa-footer-band h2.wp-block-heading{font:400 clamp(26px,2.8vw,38px)/1.1 var(--ec-serif);margin:0 0 8px;color:#fff}
+.pa-footer-band-text{margin:0;max-width:56ch;color:#d4d0c6}
+.pa-footer-band-social a{font-weight:700;border-bottom:1px solid var(--ec-highlight);padding-bottom:2px}
+.pa-footer-main{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px clamp(24px,4vw,64px);padding-block:clamp(48px,6vw,80px)}
+.pa-footer-logo{margin:0 0 18px}
+.pa-footer-logo img{background:#fff;padding:10px 14px;border-radius:4px;height:auto}
+.pa-footer-name{font:700 15px/1.4 var(--ec-sans);color:#fff;margin:0 0 8px}
+.pa-footer-mission{font-size:15px;line-height:1.6;color:#c9c5bb;margin:0 0 22px;max-width:44ch}
+.pa-footer-contact{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:15px}
+.pa-footer-contact p{margin:0}
+.pa-footer-contact .wp-block-elcomware-icon,.pa-footer-contact svg{color:var(--ec-highlight);flex:0 0 auto}
+.pa-footer .pa-footer-column h2.wp-block-heading{font:700 13px/1.2 var(--ec-sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ec-highlight);margin:0 0 8px}
+.pa-footer-sub{font-size:14px;line-height:1.5;color:#b9b5ab;margin:0 0 16px}
+.pa-footer-link{margin:0;padding:9px 0;border-top:1px solid #ffffff17;font-size:15px}
+.pa-footer-legal{border-top:1px solid #ffffff1f}
+.pa-footer-legal-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;padding-block:20px;font-size:13px;color:#b9b5ab}
+.pa-footer-legal-inner p{margin:0}
+.pa-footer-small{display:flex;gap:20px;flex-wrap:wrap}
+@media (max-width:980px){.pa-footer-main{grid-template-columns:1fr 1fr}.pa-footer-brand{grid-column:1/-1}.pa-footer-band-inner{grid-template-columns:1fr}}
+@media (max-width:560px){.pa-footer-main{grid-template-columns:1fr}}
+
+.pa-footer .wp-block-button__link{background:var(--ec-highlight);color:var(--ec-deep);border:0;padding:14px 24px;font-weight:700}
+.pa-footer .wp-block-button__link:hover{background:#fff;color:var(--ec-deep)}
+.pa-footer .ec-buttons{margin:0}
+
+/* Polish Abroad icon system: line icons drawn for this site in the logo's red, blue and green.
+   Add the class "pa-ico pa-ico--NAME" to a block (school, support, community, project, events, volunteer, language, heart, shield). */
+.pa-ico::before{content:'';display:block;width:48px;height:48px;margin:0 0 14px;border-radius:50%;background:var(--pa-ico) center/24px no-repeat,var(--pa-tint)}
+.pa-ico--school{--pa-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c8102e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6.5 12 3l9 3.5-9 3.5z'/%3E%3Cpath d='M7 8.2V13c0 1.6 2.2 3 5 3s5-1.4 5-3V8.2'/%3E%3Cpath d='M21 6.5v6'/%3E%3Cpath d='M9.5 19.5h5M12 16v3.5'/%3E%3C/svg%3E");--pa-tint:#fde8ea}
+.pa-ico--support{--pa-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230055a5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18'/%3E%3Cpath d='M12 5h6.5l2 2.5-2 2.5H12'/%3E%3Cpath d='M12 12H5.5l-2 2.5 2 2.5H12'/%3E%3C/svg%3E");--pa-tint:#e6eef8}
+.pa-ico--community{--pa-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313843a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='2.6'/%3E%3Ccircle cx='16.5' cy='9' r='2.2'/%3E%3Cpath d='M3.5 19c.6-3.2 2.4-5 4.5-5s3.9 1.8 4.5 5'/%3E%3Cpath d='M13.8 14.6c.8-.6 1.7-.9 2.7-.9 1.9 0 3.4 1.6 4 4.3'/%3E%3C/svg%3E");--pa-tint:#e4f4e9}
+.pa-ico--project{--pa-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230055a5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h16'/%3E%3Cpath d='M6 20v-5M10 20v-8M14 20v-6M18 20V8'/%3E%3Cpath d='M5 10.5 10 6l3.5 3L19 4'/%3E%3Cpath d='M15.5 4H19v3.5'/%3E%3C/svg%3E");--pa-tint:#e6eef8}
+.pa-ico--events{--pa-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c8102e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15' rx='2'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3Cpath d='m10 14.5 1.5 1.5 3-3'/%3E%3C/svg%3E");--pa-tint:#fde8ea}
+.pa-ico--volunteer{--pa-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313843a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 13.5h3.5l3.2 1.6h3.4a1.4 1.4 0 0 1 0 2.8H9.5'/%3E%3Cpath d='M13 17.9h4.2l3.3-2.4a1.3 1.3 0 0 0-1.6-2.1l-2.9 1.7'/%3E%3Cpath d='M14.5 4.6c.7-1.3 2.7-1.3 3.3.1.6 1.4-1.4 2.9-3.3 4.2-1.9-1.3-3.9-2.8-3.3-4.2.6-1.4 2.6-1.4 3.3-.1z'/%3E%3C/svg%3E");--pa-tint:#e4f4e9}
+.pa-ico--language{--pa-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230055a5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h9a1.5 1.5 0 0 1 1.5 1.5v5A1.5 1.5 0 0 1 13 13H8l-3 2.5V13H4a1.5 1.5 0 0 1-1.5-1.5v-5A1.5 1.5 0 0 1 4 5z'/%3E%3Cpath d='M14.5 9.5H20a1.5 1.5 0 0 1 1.5 1.5v5A1.5 1.5 0 0 1 20 17.5h-1V20l-3-2.5h-4a1.5 1.5 0 0 1-1.5-1.5v-1'/%3E%3C/svg%3E");--pa-tint:#e6eef8}
+.pa-ico--heart{--pa-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c8102e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z'/%3E%3C/svg%3E");--pa-tint:#fde8ea}
+.pa-ico--shield{--pa-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230055a5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 5 6v5.5c0 4.3 3 7.7 7 9.5 4-1.8 7-5.2 7-9.5V6z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");--pa-tint:#e6eef8}
+.ec-pathways .pa-ico::before{box-shadow:0 0 0 1px #ffffff40}
+
+/* Buttons: Polish red for the main action, navy outline for the second. */
+.ec-preset--youth .wp-block-button:not(.is-style-outline) .wp-block-button__link{background:#c8102e;color:#fff;border:1px solid #c8102e}
+.ec-preset--youth .wp-block-button:not(.is-style-outline) .wp-block-button__link:hover{background:#a50d26;border-color:#a50d26;color:#fff}
+.ec-preset--youth .ec-hero-overlay .is-style-outline .wp-block-button__link,.ec-preset--youth .ec-open-room .is-style-outline .wp-block-button__link{color:#fff;border-color:#ffffffb3}
+.ec-preset--youth .ec-textlink a{color:var(--ec-ink);border-bottom:2px solid #c8102e;padding-bottom:1px}
+.ec-pathways .ec-textlink a,.ec-hero-overlay .ec-textlink a{color:#fff}
+
+/* Cards: white sheet, brand ribbon (red, blue, green in turn), quiet shadow, image zoom on hover. */
+.ec-preset--youth .ec-programme-records>li,.ec-preset--youth .ec-story-gallery>li{position:relative;background:#fff;border:1px solid var(--ec-line);border-radius:6px;overflow:hidden;box-shadow:0 10px 30px #0b2a4f0f;transition:box-shadow .2s,transform .2s}
+.ec-preset--youth .ec-programme-records>li::before,.ec-preset--youth .ec-story-gallery>li::before{content:'';position:absolute;inset:0 0 auto;height:4px;background:#c8102e;z-index:2}
+.ec-preset--youth .ec-programme-records>li:nth-child(3n+2)::before,.ec-preset--youth .ec-story-gallery>li:nth-child(3n+2)::before{background:#0055a5}
+.ec-preset--youth .ec-programme-records>li:nth-child(3n)::before,.ec-preset--youth .ec-story-gallery>li:nth-child(3n)::before{background:#1baa48}
+.ec-preset--youth .ec-programme-records>li:hover,.ec-preset--youth .ec-story-gallery>li:hover{box-shadow:0 18px 40px #0b2a4f1f;transform:translateY(-2px)}
+.ec-preset--youth .ec-programme-records>li::after,.ec-preset--youth .ec-story-gallery>li::after{display:none}
+.ec-preset--youth .ec-programme-records img,.ec-preset--youth .ec-story-gallery img{transition:transform .5s}
+.ec-preset--youth .ec-programme-records>li:hover img,.ec-preset--youth .ec-story-gallery>li:hover img{transform:scale(1.03)}
+.ec-preset--youth .ec-story-gallery>li{background:#fff;color:var(--ec-ink)}
+.ec-preset--youth .ec-story-gallery .wp-block-post-title a{color:var(--ec-ink)}
+.ec-preset--youth .ec-story-gallery .wp-block-post-date{font:600 12px/1 var(--ec-sans);letter-spacing:.14em;text-transform:uppercase;color:#c8102e}
+@media (prefers-reduced-motion:reduce){.ec-preset--youth .ec-programme-records>li,.ec-preset--youth .ec-story-gallery>li,.ec-preset--youth .ec-programme-records img,.ec-preset--youth .ec-story-gallery img{transition:none;transform:none!important}}
+
+/* Forms: a white enquiry card with clear labels, roomy fields, blue focus and a red send button. */
+.ec-preset--youth .ecs-request-form,.ec-preset--youth .ecs-service-link form{background:#fff;border:1px solid var(--ec-line);border-top:4px solid #0055a5;border-radius:6px;padding:clamp(22px,3vw,40px);max-width:760px;box-shadow:0 14px 34px #0b2a4f12}
+.ec-preset--youth .ecs-service-link form :is(h2,h3){font-family:var(--ec-serif);font-weight:400;margin-top:0}
+.ec-preset--youth .ecs-service-link label{font:700 14px/1.3 var(--ec-sans);color:var(--ec-ink)}
+.ec-preset--youth .ecs-service-link :is(input[type=text],input[type=email],textarea,select){width:100%;min-height:48px;padding:12px 14px;border:1px solid #b9c1cd;border-radius:4px;background:#fbfbfa;font:16px/1.4 var(--ec-sans);color:var(--ec-ink)}
+.ec-preset--youth .ecs-service-link textarea{min-height:150px}
+.ec-preset--youth .ecs-service-link :is(input,textarea,select):focus{outline:3px solid #0055a540;border-color:#0055a5;background:#fff}
+.ec-preset--youth .ecs-service-link input[type=checkbox]{width:20px;height:20px;accent-color:#c8102e;vertical-align:middle}
+.ec-preset--youth .ecs-service-link :is(button,input[type=submit]){min-height:48px;padding:0 26px;border:0;border-radius:2px;background:#c8102e;color:#fff;font:700 15px/1 var(--ec-sans);letter-spacing:.04em;cursor:pointer}
+.ec-preset--youth .ecs-service-link :is(button,input[type=submit]):hover{background:#a50d26}
+.ec-preset--youth .ecs-service-link :is(button,input[type=submit]):focus-visible{outline:3px solid #0055a5;outline-offset:3px}
+.ec-preset--youth .ec-status{border-inline-start:4px solid #0055a5;background:#e9f0f8;padding:12px 16px;border-radius:2px}
+
+/* Activity cards use the site's own icons, in the order of the Our work pages (school, support, community, project). */
+body .ec-preset--youth .ec-programme-records .ec-card-copy::before{content:'';width:48px;height:48px;border-radius:50%;-webkit-mask:none;mask:none;background:var(--pa-ico) center/24px no-repeat,var(--pa-tint)}
+.ec-preset--youth .ec-programme-records>li:nth-child(1){--pa-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c8102e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6.5 12 3l9 3.5-9 3.5z'/%3E%3Cpath d='M7 8.2V13c0 1.6 2.2 3 5 3s5-1.4 5-3V8.2'/%3E%3Cpath d='M21 6.5v6'/%3E%3Cpath d='M9.5 19.5h5M12 16v3.5'/%3E%3C/svg%3E");--pa-tint:#fde8ea}
+.ec-preset--youth .ec-programme-records>li:nth-child(2){--pa-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230055a5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18'/%3E%3Cpath d='M12 5h6.5l2 2.5-2 2.5H12'/%3E%3Cpath d='M12 12H5.5l-2 2.5 2 2.5H12'/%3E%3C/svg%3E");--pa-tint:#e6eef8}
+.ec-preset--youth .ec-programme-records>li:nth-child(3){--pa-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313843a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='2.6'/%3E%3Ccircle cx='16.5' cy='9' r='2.2'/%3E%3Cpath d='M3.5 19c.6-3.2 2.4-5 4.5-5s3.9 1.8 4.5 5'/%3E%3Cpath d='M13.8 14.6c.8-.6 1.7-.9 2.7-.9 1.9 0 3.4 1.6 4 4.3'/%3E%3C/svg%3E");--pa-tint:#e4f4e9}
+.ec-preset--youth .ec-programme-records>li:nth-child(4){--pa-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230055a5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h16'/%3E%3Cpath d='M6 20v-5M10 20v-8M14 20v-6M18 20V8'/%3E%3Cpath d='M5 10.5 10 6l3.5 3L19 4'/%3E%3Cpath d='M15.5 4H19v3.5'/%3E%3C/svg%3E");--pa-tint:#e6eef8}
+body .ec-preset--youth .ec-programme-records .wp-block-read-more{background:#c8102e;border-color:#c8102e;color:#fff;border-radius:2px}
+body .ec-preset--youth .ec-programme-records .wp-block-read-more:hover{background:#a50d26;border-color:#a50d26}
+.ec-preset--youth .ec-story-copy .wp-block-read-more{border-radius:2px}
