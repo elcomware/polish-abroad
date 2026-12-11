@@ -52,7 +52,7 @@ function pa_content(): array {
         ['title'=>['en'=>$title[0],'pl'=>$title[1]],'slug'=>['en'=>$slug[0],'pl'=>$slug[1]],'excerpt'=>['en'=>$excerpt[0],'pl'=>$excerpt[1]]],$extra);
     return [
     'pages'=>[
-        'home'=>$p(['Home','Strona główna'],['home','strona-glowna'],['Polish Abroad, Derry/Londonderry','Polish Abroad, Derry/Londonderry']),
+        'home'=>$p(['Home','Strona główna'],['home','strona-glowna'],['Polish community charity in Derry/Londonderry: Polish Saturday School, information and support, and community events, in English and Polish.','Polska organizacja charytatywna w Derry/Londonderry: szkoła sobotnia, informacja i wsparcie oraz wydarzenia społeczności, po polsku i po angielsku.']),
         'about'=>$p(['About us','O nas'],['about','o-nas'],['Our history, mission, team and volunteers.','Nasza historia, misja, zespół i wolontariusze.'],['image'=>'community']),
         'work'=>$p(['Our work','Nasze działania'],['our-work','nasze-dzialania'],['Activities and projects that connect our community.','Działania i projekty, które łączą naszą społeczność.']),
         'school'=>$p(['Saturday School','Szkoła sobotnia'],['saturday-school','szkola-sobotnia'],
