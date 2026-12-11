@@ -1,0 +1,164 @@
+<?php
+/**
+ * Polish Abroad on Elcomware Studio: replace Harbour's sample content with Polish Abroad's
+ * bilingual content, using Harbour's own block vocabulary. Run once on a fresh Harbour setup,
+ * while Studio is still installed (it supplies the ecs_youth_* markup helpers).
+ * Everything written here is ordinary editable WordPress content: no theme or plugin code.
+ */
+defined('ABSPATH') || exit;
+wp_set_current_user(1);
+require_once ABSPATH.'wp-admin/includes/file.php';
+require_once ABSPATH.'wp-admin/includes/media.php';
+require_once ABSPATH.'wp-admin/includes/image.php';
+require_once __DIR__.'/content.php';
+
+$langs=['en','pl'];
+$C=pa_content();
+
+/* ---------- 1. Site identity ---------- */
+update_option('blogname','Polish Abroad');
+update_option('blogdescription','Polish community, Saturday School and support in Derry/Londonderry');
+
+/* ---------- 2. Media (real Polish Abroad images only) ---------- */
+function pa_media(string $file,string $title,string $alt,string $credit): int {
+    $found=get_posts(['post_type'=>'attachment','post_status'=>'inherit','numberposts'=>1,'meta_key'=>'_pa_asset','meta_value'=>$file]);
+    if ($found) { return (int)$found[0]->ID; }
+    $tmp=wp_tempnam($file); copy(__DIR__.'/media/'.$file,$tmp);
+    $id=media_handle_sideload(['name'=>$file,'tmp_name'=>$tmp],0,$title);
+    if (is_wp_error($id)) { throw new RuntimeException($id->get_error_message()); }
+    update_post_meta($id,'_wp_attachment_image_alt',$alt);
+    update_post_meta($id,'_pa_asset',$file);
+    wp_update_post(['ID'=>$id,'post_excerpt'=>$credit]);
+    return (int)$id;
+}
+$M=[];
+foreach (pa_media_catalogue() as $key=>$m) { $M[$key]=pa_media($m['file'],$m['title'],$m['alt'],$m['credit']); }
+set_theme_mod('custom_logo',$M['logo']);
+update_option('site_logo',$M['logo']);
+
+/* ---------- 3. Retire Harbour sample records (moved to Trash, recoverable) ---------- */
+$retire=['get-help','resources','guide-support','sample-page'];
+foreach ($retire as $slug) { $p=get_page_by_path($slug); if ($p) { wp_trash_post($p->ID); } }
+foreach (['a-kitchen-a-team','a-first-step','finding-the-right-support','hello-world'] as $slug) {
+    $p=get_page_by_path($slug,OBJECT,'post'); if ($p) { wp_trash_post($p->ID); }
+}
+
+/* ---------- 4. Pages: reuse Harbour records for English, create linked Polish records ---------- */
+// Harbour records are found by Studio's stored catalogue identity, never by a path that this script renames.
+$harbour=['home'=>'home','about'=>'about','work'=>'programmes','school'=>'learning-labs','support'=>'mentoring',
+    'community'=>'young-voices','project'=>'reading-circles','news'=>'stories','involved'=>'get-involved',
+    'give'=>'donate','contact'=>'contact','policies'=>'safeguarding'];
+$catalogue=static function(string $key): int {
+    $found=get_posts(['post_type'=>'page','post_status'=>'any','numberposts'=>1,'meta_key'=>'_ecs_catalogue_id','meta_value'=>'youth.'.$key]);
+    return $found?(int)$found[0]->ID:0;
+};
+$ids=['en'=>[],'pl'=>[]];
+foreach ($C['pages'] as $key=>$page) {
+    foreach ($langs as $lang) {
+        $existing=get_posts(['post_type'=>'page','post_status'=>'any','numberposts'=>1,'meta_key'=>'_pa_key','meta_value'=>$lang.'.'.$key]);
+        $id=$existing?(int)$existing[0]->ID:0;
+        if (!$id && $lang==='en' && isset($harbour[$key])) { $id=$catalogue($harbour[$key]); }
+        if (!$id && $lang==='en' && $key==='privacy') { $id=(int)get_option('wp_page_for_privacy_policy'); }
+        $parent=!empty($page['parent'])?($ids[$lang][$page['parent']]??0):0;
+        $args=['post_type'=>'page','post_status'=>'publish','post_title'=>$page['title'][$lang],'post_name'=>$page['slug'][$lang],
+            'post_parent'=>$parent,'menu_order'=>$page['order']??0,'post_excerpt'=>$page['excerpt'][$lang]??'','comment_status'=>'closed'];
+        if ($id) { $args['ID']=$id; $id=wp_update_post(wp_slash($args),true); }
+        else { $args['post_content']=''; $id=wp_insert_post(wp_slash($args),true); }
+        if (is_wp_error($id)) { throw new RuntimeException($key.': '.$id->get_error_message()); }
+        update_post_meta($id,'_pa_key',$lang.'.'.$key);
+        update_post_meta($id,'_wp_page_template',$page['template']??'preset-page');
+        if (!empty($page['image'])) { set_post_thumbnail($id,$M[$page['image']]); }
+        $ids[$lang][$key]=(int)$id;
+        $r=ecs_localization_assign($id,$lang,$lang==='pl'?$ids['en'][$key]:null);
+        if (is_wp_error($r)) { throw new RuntimeException($key.' '.$lang.': '.$r->get_error_message()); }
+    }
+}
+update_option('show_on_front','page');
+update_option('page_on_front',$ids['en']['home']);
+update_option('wp_page_for_privacy_policy',$ids['en']['privacy']);
+
+/* ---------- 5. News and events: one category per language so lists never mix languages ---------- */
+function pa_term(string $slug,string $name): int {
+    $t=get_term_by('slug',$slug,'category');
+    if ($t) { wp_update_term($t->term_id,'category',['name'=>$name]); return (int)$t->term_id; }
+    $t=wp_insert_term($name,'category',['slug'=>$slug]); if (is_wp_error($t)) { throw new RuntimeException($t->get_error_message()); }
+    return (int)$t['term_id'];
+}
+$stories=get_term_by('slug','harbour-stories','category');
+if ($stories) { wp_update_term($stories->term_id,'category',['name'=>'News','slug'=>'news']); }
+$terms=['en'=>['news'=>pa_term('news','News'),'events'=>pa_term('events','Events')],
+        'pl'=>['news'=>pa_term('aktualnosci','Aktualności'),'events'=>pa_term('wydarzenia','Wydarzenia')]];
+$posts=['en'=>[],'pl'=>[]];
+foreach ($C['posts'] as $key=>$post) {
+    foreach ($langs as $lang) {
+        $existing=get_posts(['post_type'=>'post','post_status'=>'any','numberposts'=>1,'meta_key'=>'_pa_key','meta_value'=>$lang.'.'.$key]);
+        $args=['post_type'=>'post','post_status'=>'publish','post_title'=>$post['title'][$lang],'post_name'=>$post['slug'][$lang],
+            'post_excerpt'=>$post['excerpt'][$lang],'post_date'=>$post['date'],'comment_status'=>'closed',
+            'post_content'=>pa_render_post($post,$lang)];
+        if ($existing) { $args['ID']=$existing[0]->ID; }
+        $id=$existing?wp_update_post(wp_slash($args),true):wp_insert_post(wp_slash($args),true);
+        if (is_wp_error($id)) { throw new RuntimeException($id->get_error_message()); }
+        update_post_meta($id,'_pa_key',$lang.'.'.$key);
+        wp_set_post_categories($id,[$terms[$lang][$post['kind']]]);
+        if (!empty($post['image'])) { set_post_thumbnail($id,$M[$post['image']]); }
+        $posts[$lang][$key]=(int)$id;
+        $r=ecs_localization_assign($id,$lang,$lang==='pl'?$posts['en'][$key]:null);
+        if (is_wp_error($r)) { throw new RuntimeException($r->get_error_message()); }
+    }
+}
+$cat=get_term_by('slug','uncategorized','category'); if ($cat) { wp_update_term($cat->term_id,'category',['name'=>'General']); }
+
+/* ---------- 6. Render page bodies now that every URL exists ---------- */
+$urls=[];
+foreach ($langs as $lang) {
+    foreach ($ids[$lang] as $key=>$id) { $urls[$lang][$key]=get_permalink($id); }
+    foreach ($posts[$lang] as $key=>$id) { $urls[$lang]['post-'.$key]=get_permalink($id); }
+}
+$features=['icons'=>true,'presentation'=>'grid'];
+foreach ($langs as $lang) {
+    $ctx=['lang'=>$lang,'urls'=>$urls[$lang],'media'=>$M,'ids'=>$ids[$lang],'terms'=>$terms[$lang],'features'=>$features];
+    foreach ($C['pages'] as $key=>$page) {
+        $body=pa_render_page($key,$page,$ctx);
+        $r=wp_update_post(wp_slash(['ID'=>$ids[$lang][$key],'post_content'=>$body]),true);
+        if (is_wp_error($r)) { throw new RuntimeException($r->get_error_message()); }
+    }
+}
+
+/* ---------- 7. Header and footer, one native template part per language ---------- */
+function pa_part(string $slug,string $title,string $area,string $content): void {
+    $theme=get_stylesheet();
+    $found=get_posts(['post_type'=>'wp_template_part','post_status'=>'any','name'=>$slug,'numberposts'=>1,
+        'tax_query'=>[['taxonomy'=>'wp_theme','field'=>'name','terms'=>$theme]]]);
+    $args=['post_type'=>'wp_template_part','post_status'=>'publish','post_name'=>$slug,'post_title'=>$title,'post_content'=>$content];
+    if ($found) { $args['ID']=$found[0]->ID; $id=wp_update_post(wp_slash($args),true); }
+    else { $id=wp_insert_post(wp_slash($args),true); }
+    if (is_wp_error($id)) { throw new RuntimeException($id->get_error_message()); }
+    wp_set_object_terms($id,$theme,'wp_theme');
+    wp_set_object_terms($id,$area,'wp_template_part_area');
+}
+foreach ($langs as $lang) {
+    $ctx=['lang'=>$lang,'urls'=>$urls[$lang],'media'=>$M,'ids'=>$ids[$lang],'posts'=>$posts[$lang]];
+    $suffix=$lang==='en'?'':'-'.$lang;
+    pa_part('header'.$suffix,'Polish Abroad header ('.strtoupper($lang).')','header',pa_header($ctx));
+    pa_part('footer'.$suffix,'Polish Abroad footer ('.strtoupper($lang).')','footer',pa_footer($ctx));
+}
+
+
+/* ---------- 7b. Client-owned template override: drop Harbour's sample kicker and demo note ---------- */
+$source=file_get_contents(get_theme_file_path('templates/programme-detail.html'));
+$source=preg_replace('~<!-- wp:paragraph \{"className":"ec-kicker"\} --><p class="ec-kicker">Programme / Harbour</p><!-- /wp:paragraph -->\s*~','',$source);
+$source=preg_replace('~<!-- wp:group \{"className":"ec-wrap","layout":\{"type":"default"\}\} -->\s*<div class="wp-block-group ec-wrap"><!-- wp:paragraph \{"className":"ec-dynamic-note"\}.*?</div><!-- /wp:group -->\s*~s','',$source);
+$theme=get_stylesheet();
+$found=get_posts(['post_type'=>'wp_template','post_status'=>'any','name'=>'programme-detail','numberposts'=>1,'tax_query'=>[['taxonomy'=>'wp_theme','field'=>'name','terms'=>$theme]]]);
+$args=['post_type'=>'wp_template','post_status'=>'publish','post_name'=>'programme-detail','post_title'=>'Programme detail','post_content'=>$source];
+if ($found) { $args['ID']=$found[0]->ID; }
+$tid=$found?wp_update_post(wp_slash($args),true):wp_insert_post(wp_slash($args),true);
+if (is_wp_error($tid)) { throw new RuntimeException($tid->get_error_message()); }
+wp_set_object_terms($tid,$theme,'wp_theme');
+
+/* ---------- 8. Translated site name/description for Polish ---------- */
+if (function_exists('ecs_localization_set_site_text')) {
+    ecs_localization_set_site_text('pl',['blogname'=>'Polish Abroad','blogdescription'=>'Polska społeczność, szkoła sobotnia i wsparcie w Derry/Londonderry']);
+}
+flush_rewrite_rules();
+echo 'Pages: ',count($ids['en'])+count($ids['pl']),'; posts: ',count($posts['en'])+count($posts['pl']),'; media: ',count($M),PHP_EOL;
