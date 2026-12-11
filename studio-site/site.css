@@ -940,3 +940,25 @@ body .ec-pathways-section .ec-pathways{margin-top:0 !important}
   body .pa-cine .pa-dashes{top:32px}
   body .ec-pathways-section .ec-pathways,body .ec-pathways-section .ec-path{border-left:0 !important;border-right:0 !important}
 }
+
+/* top bar v3: no divider, icon + text links, full language name */
+.ec-mast .ec-utility-links .ec-utility-item+.ec-utility-item{border-left:0 !important}
+.ec-mast .ec-utility-links a{gap:8px}
+.ec-mast .ec-utility-links a::before{content:"";flex:0 0 15px;width:15px;height:15px;background:currentColor;opacity:.85;-webkit-mask:var(--pa-tb) center/contain no-repeat;mask:var(--pa-tb) center/contain no-repeat}
+.ec-mast .ec-quick-school{--pa-tb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z'/%3E%3Cpath d='M4 19a2 2 0 0 1 2-2h13'/%3E%3C/svg%3E")}
+.ec-mast .ec-quick-safeguarding{--pa-tb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E")}
+header.wp-block-template-part > .ec-language-picker--disclosure summary span::before{content:"English"}
+html[lang^="pl"] header.wp-block-template-part > .ec-language-picker--disclosure summary span::before{content:"Polski"}
+header.wp-block-template-part > .ec-language-picker--disclosure summary span::before{font-size:13px;letter-spacing:.02em;font-weight:600}
+body header.wp-block-template-part .ec-mast .ec-utility-links,.ec-mast.ec-preset--youth .ec-utility-links{margin-right:112px !important}
+@media (max-width:700px){
+  body header.wp-block-template-part .ec-mast .ec-utility-links{margin-right:100px !important}
+  .ec-mast .ec-utility-links a{gap:6px;padding:0 6px !important}
+  .ec-mast .ec-utility-links a::before{flex-basis:13px;width:13px;height:13px}
+  header.wp-block-template-part > .ec-language-picker--disclosure summary{padding:0 8px}
+}
+@media (max-width:380px){
+  body header.wp-block-template-part .ec-mast .ec-utility-links{margin-right:92px !important}
+  .ec-mast .ec-utility-links a{font-size:11px !important;padding:0 4px !important}
+  header.wp-block-template-part > .ec-language-picker--disclosure summary svg{display:none}
+}
