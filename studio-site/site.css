@@ -461,3 +461,7 @@ header.wp-block-template-part > .ec-language-picker--disclosure ul a{min-block-s
 header.wp-block-template-part > .ec-language-picker--disclosure ul a[aria-current=page]::after{width:8px;height:4px}
 header.wp-block-template-part:has(> .ec-language-picker--disclosure) .ec-utility-links{margin-right:90px}
 @media (max-width:781px){header.wp-block-template-part:has(> .ec-language-picker--disclosure) .ec-utility-links{margin-right:0}}
+/* Slim language menu: no heading, narrow, short rows */
+header.wp-block-template-part > .ec-language-picker--disclosure ul::before{content:none;display:none}
+header.wp-block-template-part > .ec-language-picker--disclosure ul{min-width:0;width:max-content;top:100%;padding:2px 0;box-shadow:0 6px 16px #0b2a4f1f}
+header.wp-block-template-part > .ec-language-picker--disclosure ul a{min-block-size:30px;gap:14px;padding:0 12px;font-size:13px}
