@@ -89,6 +89,7 @@ foreach ($C['pages'] as $key=>$page) {
         update_post_meta($id,'_wp_page_template',$page['template']??'preset-page');
         // Search description for this language edition (Site Features Localization SEO field).
         update_post_meta($id,'_ecs_locale_seo_summary',wp_slash($key==='home'?$page['excerpt'][$lang]:trim(($page['excerpt'][$lang]??'').' Polish Abroad, Derry/Londonderry.')));
+        if ($key==='home') { update_post_meta($id,'_ecs_locale_seo_title',wp_slash($lang==='pl'?'Polish Abroad – polska społeczność, szkoła sobotnia i wsparcie w Derry/Londonderry':'Polish Abroad – Polish community, Saturday School and support in Derry/Londonderry')); }
         // Site Features matches its native enquiry form to this stored identity (a language suffix is allowed).
         if (!empty($page['form_id'])) { update_post_meta($id,'_ecs_catalogue_id',$page['form_id'].($lang==='pl'?'-pl':'')); }
         if (!empty($page['image'])) { set_post_thumbnail($id,$M[$page['image']]); }
@@ -102,6 +103,17 @@ update_option('page_on_front',$ids['en']['home']);
 update_option('wp_page_for_privacy_policy',$ids['en']['privacy']);
 // Local enquiry intake for the contact and volunteer forms (private WordPress inbox, spam trap, 30-day retention).
 update_option('ecs_site_contact_requests_v1',['harbour-contact'=>1],false);
+
+/* ---------- 5a. Website launch settings (Site Features rc.25+): organisation details and sharing image ----------
+   Author privacy and sharing cards stay on (defaults). Analytics stays off until Polish Abroad chooses a provider. */
+if (defined('ECS_SITE_LAUNCH_OPTION') && function_exists('ecs_site_launch_settings')) {
+    update_option(ECS_SITE_LAUNCH_OPTION,array_replace(ecs_site_launch_settings(),[
+        'protect_authors'=>1,'sharing'=>1,'share_image'=>(int)($M['hero-1']??0),
+        'name'=>'Polish Abroad','charity_number'=>'NIC102361','logo'=>(int)($M['logo']??0),
+        'street'=>'Holywell DiverseCity Community Partnership, 10–14 Bishop Street','city'=>'Derry/Londonderry',
+        'region'=>'Northern Ireland','postal'=>'BT48 6PW','country'=>'GB','facebook'=>'https://www.facebook.com/polishabroadNI/',
+    ]));
+}
 
 /* ---------- 5b. Policy documents (Publications): placeholders until the real PDFs are uploaded ---------- */
 $pubs=['en'=>[],'pl'=>[]]; $n=0;

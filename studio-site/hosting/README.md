@@ -12,6 +12,6 @@ Search and AI checklist (done in the site content, no extra plugin):
 - `hreflang` links for English and Polish, and canonical URLs, come from Site Features Localization.
 - The WordPress sitemap is at `/wp-sitemap.xml`; `robots.txt` points to it.
 
-Still open as Studio items (reported to Elcomware, not patched here): hiding the users sitemap and author pages, social sharing cards (Open Graph), organisation structured data, and a cookie-free analytics slot.
+From Site Features rc.25, **Settings → Website launch** handles author privacy (users sitemap, author pages and the public users API are blocked), sharing cards (Open Graph and X), and the organisation record (JSON-LD on the home page). `02-content.php` fills in Polish Abroad's name, address, charity number, logo, Facebook page and default sharing image. Analytics stays **off** until Polish Abroad chooses a cookie-free provider; update the privacy page when it is switched on.
 
 After launch: verify the site in Google Search Console and Bing Webmaster Tools and submit the sitemap. Bing also feeds several AI assistants.
