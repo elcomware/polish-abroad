@@ -430,3 +430,5 @@ body .ec-page-policies .elco-pub-cover{width:40px;height:40px;min-height:0;aspec
 body .ec-page-policies .elco-pub-grid{gap:0 !important}
 body .ec-page-policies .elco-pub-document{all:unset;display:grid;place-items:center}
 body .ec-page-policies .elco-pub-document::before,body .ec-page-policies .elco-pub-document::after{display:none !important}
+.pa-glance th{width:28%;text-align:left;font:700 12px/1.4 var(--ec-sans);letter-spacing:.12em;text-transform:uppercase;color:#0b2a4f;background:#f7f6f2;padding:16px 20px;border-bottom:1px solid #eceef2;vertical-align:top}
+@media (max-width:700px){.pa-glance th{display:block;width:auto;background:none;padding:0 0 2px;border:0;color:#c8102e}}

@@ -174,6 +174,22 @@ function pa_policy_docs(): array {
     ];
 }
 
+/** Saturday School facts as an editable table. DEMO values until Polish Abroad confirms them. */
+function pa_school_facts(array $ctx): string {
+    $l=$ctx['lang']; $rows=[
+        [['When','Kiedy'],['Saturdays in term time, 10:00 – 13:00','Soboty w czasie roku szkolnego, 10:00 – 13:00']],
+        [['Where','Gdzie'],['Holywell DiverseCity, 10–14 Bishop Street, Derry/Londonderry BT48 6PW','Holywell DiverseCity, 10–14 Bishop Street, Derry/Londonderry BT48 6PW']],
+        [['Age groups','Grupy wiekowe'],['Ages 4 to 16, in small groups by age and level','Od 4 do 16 lat, w małych grupach według wieku i poziomu']],
+        [['Fee','Opłata'],['£60 per term per child, with help available for families who need it','60 £ za semestr za dziecko, z możliwością wsparcia dla rodzin w potrzebie']],
+        [['To join','Zapisy'],['Email info@polishabroad.co.uk or use the contact form','Napisz na info@polishabroad.co.uk lub użyj formularza kontaktowego']],
+    ];
+    $body='';
+    foreach ($rows as $r) { $body.='<tr><th scope="row">'.esc_html(pa_t($r[0],$l)).'</th><td>'.esc_html(pa_t($r[1],$l)).'</td></tr>'; }
+    return get_comment_delimited_block_content('core/table',['className'=>'pa-dates pa-glance','hasFixedLayout'=>false],
+        '<figure class="wp-block-table pa-dates pa-glance"><table><tbody>'.$body.'</tbody></table></figure>')
+        .pa_note($ctx,['Demo values for review. Polish Abroad will confirm times, venue, age groups and fees before launch.','Przykładowe dane do przeglądu. Polish Abroad potwierdzi godziny, miejsce, grupy wiekowe i opłaty przed uruchomieniem strony.']);
+}
+
 /** Saturday School key dates as an editable table. DEMO dates until Polish Abroad confirms them. */
 function pa_dates(array $ctx): string {
     $l=$ctx['lang']; $rows=[
@@ -294,17 +310,18 @@ function pa_render_page(string $key,array $page,array $ctx): string {
     case 'school':
         return pa_wrap('school',pa_signal($ctx,'school',[['Every Saturday in term time','W soboty w czasie roku szkolnego'],['Polish language, culture and heritage','Język polski, kultura i dziedzictwo'],['Ask the school team about places','Zapytaj zespół szkoły o miejsca']])
             .pa_desk($ctx)
+            .ecs_youth_section($t(['At a glance','W skrócie']),$t(['The school in five lines.','Szkoła w pięciu punktach.']),pa_school_facts($ctx),'pa-glance-section')
             .ecs_youth_section($t(['01 / Families','01 / Rodziny']),$t(['How the school works.','Jak działa szkoła.']),pa_panels($ctx,[
                 [['New families','Nowe rodziny'],['Joining the school','Zapisy do szkoły'],['Ask about classes, age groups, places and how enrolment works. We only need a parent or carer’s contact details to start.','Zapytaj o zajęcia, grupy wiekowe, wolne miejsca i zapisy. Na początek potrzebujemy tylko danych kontaktowych rodzica lub opiekuna.'],'contact',['Contact the school team','Skontaktuj się ze szkołą']],
                 [['Current families','Obecne rodziny'],['Term dates and updates','Terminy i informacje'],['Find school news, term dates and community events in one place.','Aktualności szkolne, terminy i wydarzenia w jednym miejscu.'],'events',['See events','Zobacz wydarzenia']],
                 [['Pupils','Uczniowie'],['Learning together','Wspólna nauka'],['Lessons in Polish, creative projects, celebrations and competitions with friends.','Lekcje po polsku, projekty plastyczne, święta i konkursy razem z przyjaciółmi.'],'news',['Read pupil news','Aktualności uczniów']]],'ec-process-steps'),'ec-process ec-workbench')
             .ecs_youth_section($t(['02 / Good to know','02 / Warto wiedzieć']),$t(['Before your first Saturday.','Przed pierwszą sobotą.']),pa_faqs($ctx,[
                 [['Who can join?','Kto może dołączyć?'],['Children and young people who want to learn or keep up their Polish. Ask the school team about the current age groups.','Dzieci i młodzież, które chcą uczyć się języka polskiego lub go podtrzymywać. O aktualne grupy wiekowe zapytaj zespół szkoły.']],
-                [['When and where are classes?','Kiedy i gdzie odbywają się zajęcia?'],['Classes run on Saturdays in term time in Derry/Londonderry. The venue, times and term dates will be published here.','Zajęcia odbywają się w soboty w czasie roku szkolnego w Derry/Londonderry. Miejsce, godziny i terminy opublikujemy tutaj.']],
-                [['Is there a fee?','Czy zajęcia są płatne?'],['Please ask the school team about current fees and any support available.','O aktualne opłaty i dostępne wsparcie zapytaj zespół szkoły.']],
+                [['When and where are classes?','Kiedy i gdzie odbywają się zajęcia?'],['Saturdays in term time, 10:00 to 13:00, at Holywell DiverseCity on Bishop Street (demo details). Term dates are on our events page.','W soboty w czasie roku szkolnego, 10:00–13:00, w Holywell DiverseCity przy Bishop Street (dane przykładowe). Terminy znajdziesz na stronie wydarzeń.']],
+                [['Is there a fee?','Czy zajęcia są płatne?'],['£60 per term per child (demo figure). Ask the school team about support if cost is a barrier.','60 £ za semestr za dziecko (kwota przykładowa). Jeśli koszt jest przeszkodą, zapytaj zespół szkoły o wsparcie.']],
                 [['How do you keep children safe?','Jak dbacie o bezpieczeństwo dzieci?'],['Our safeguarding policy applies to all school activities. You can read it on our policies page.','Nasza polityka ochrony dzieci obowiązuje podczas wszystkich zajęć. Znajdziesz ją na stronie z zasadami.']]])
                 .pa_link($ctx,'policies',$t(['Read our policies','Przeczytaj nasze zasady']))
-                .pa_note($ctx,['Class times, venue, term dates and fees to be confirmed by Polish Abroad.','Godziny, miejsce, terminy i opłaty do potwierdzenia przez Polish Abroad.']),'ec-sage')
+                ,'ec-sage')
             .pa_cta($ctx,['Ready to join us on a Saturday?','Chcesz dołączyć do nas w sobotę?'],['Send the school team a short message and we will get back to you.','Wyślij krótką wiadomość do zespołu szkoły, a odezwiemy się.'],'contact',['Contact the school','Napisz do szkoły']));
 
     case 'support':
@@ -388,7 +405,7 @@ function pa_render_page(string $key,array $page,array $ctx): string {
                 [['Time','Czas'],['Volunteer','Wolontariat'],['Share a skill at the school or at events.','Podziel się umiejętnościami w szkole lub przy wydarzeniach.'],'involved',['Get involved','Dołącz do nas']],
                 [['Partnership','Partnerstwo'],['Work with us','Współpracuj z nami'],['Partner on a project or event.','Współpracuj przy projekcie lub wydarzeniu.'],'contact',['Contact us','Kontakt']],
                 [['Donations','Darowizny'],['Give to our work','Wesprzyj finansowo'],['Ask us how to make a donation.','Zapytaj nas, jak przekazać darowiznę.'],'contact',['Ask about donating','Zapytaj o darowiznę']]]))
-            .pa_note($ctx,['Online donations are not connected. Polish Abroad will confirm its preferred giving method before launch.','Darowizny online nie są podłączone. Polish Abroad potwierdzi preferowaną formę przed uruchomieniem strony.']));
+            .pa_note($ctx,['Demo: donations by bank transfer, with details sent on request from info@polishabroad.co.uk. Polish Abroad will confirm its giving method, and whether to add an online donation button, before launch.','Przykład: darowizny przelewem, dane wysyłamy na prośbę z adresu info@polishabroad.co.uk. Polish Abroad potwierdzi formę wsparcia i ewentualny przycisk darowizn online przed uruchomieniem strony.']));
 
     case 'contact':
         return pa_wrap('contact',ecs_youth_intro($t(['Contact','Kontakt']),$t(['Let’s start a conversation.','Zacznijmy rozmowę.']),$t(['Questions about the school, community activities or volunteering? Get in touch with Polish Abroad in Polish or English.','Masz pytania o szkołę, działania społeczne lub wolontariat? Napisz do Polish Abroad po polsku lub po angielsku.']))
