@@ -6,6 +6,7 @@
  * (class times, fees, venues, policy files) must come from the organisation.
  */
 defined('ABSPATH') || exit;
+require_once __DIR__.'/components.php';
 
 /** Photo albums for the Gallery page. Files live in media/gallery/ and are filed under "Gallery" in Media folders. */
 function pa_gallery_albums(): array {
@@ -231,16 +232,18 @@ function pa_icon(string $key): string { return get_comment_delimited_block_conte
 
 /** Native post list, scoped to one category (and so one language). */
 function pa_posts(array $ctx,string $kind,int $limit=6): string {
+    // One feed for News, Events, Past events and the home page: the same compact card everywhere (pa-feed).
     $l=$ctx['lang']; $ids=$kind==='latest'?[(int)$ctx['terms']['news'],(int)$ctx['terms']['events']]:[(int)$ctx['terms'][$kind]];
+    $event=in_array($kind,['events','past'],true);
     $query=['perPage'=>$limit,'pages'=>0,'offset'=>0,'postType'=>'post','order'=>'desc','orderBy'=>'date','inherit'=>false,'sticky'=>'','taxQuery'=>['category'=>$ids]];
-    $card=get_comment_delimited_block_content('core/post-featured-image',['isLink'=>false,'aspectRatio'=>'4/3'],'')
-        .ecs_youth_group(get_comment_delimited_block_content('core/post-date',['format'=>$l==='pl'?'d.m.Y':'j F Y'],'')
-        .get_comment_delimited_block_content('core/post-title',['level'=>3,'isLink'=>true],'')
-        .get_comment_delimited_block_content('core/post-excerpt',['moreText'=>'','excerptLength'=>30],'')
-        .get_comment_delimited_block_content('core/read-more',['content'=>pa_t(in_array($kind,['events','past'],true)?['See event details','Szczegóły wydarzenia']:['Read more','Czytaj dalej'],$l)],''),'ec-story-copy');
-    $template=get_comment_delimited_block_content('core/post-template',['className'=>'ec-story-gallery','layout'=>['type'=>'default']],$card);
-    $empty=get_comment_delimited_block_content('core/query-no-results',[],ecs_youth_group(ecs_youth_text(pa_t($kind==='past'?['No past events yet.','Brak minionych wydarzeń.']:($kind==='events'?['No upcoming events are published yet. Check back soon or follow us on Facebook.','Nie ma jeszcze opublikowanych wydarzeń. Zajrzyj wkrótce lub obserwuj nas na Facebooku.']:['No news yet.','Brak aktualności.']),$l)),'ec-empty'));
-    return get_comment_delimited_block_content('core/query',['queryId'=>['events'=>32,'latest'=>33,'past'=>34][$kind]??31,'query'=>$query,'className'=>'ec-query ec-query-stories'],'<div class="wp-block-query ec-query ec-query-stories">'.$template.$empty.'</div>');
+    $card=get_comment_delimited_block_content('core/post-featured-image',['isLink'=>true,'aspectRatio'=>'3/2','className'=>'pa-feed-media'],'')
+        .ecs_youth_group(get_comment_delimited_block_content('core/post-date',['format'=>$l==='pl'?'d.m.Y':'j F Y','className'=>'pa-feed-date'.($event?' pa-feed-date--event':'')],'')
+        .get_comment_delimited_block_content('core/post-title',['level'=>3,'isLink'=>true,'className'=>'pa-feed-title'],'')
+        .get_comment_delimited_block_content('core/post-excerpt',['moreText'=>'','excerptLength'=>20,'className'=>'pa-feed-excerpt'],''),'pa-feed-body');
+    $template=get_comment_delimited_block_content('core/post-template',['className'=>'pa-feed-grid','layout'=>['type'=>'default']],$card);
+    $empty=get_comment_delimited_block_content('core/query-no-results',[],pa_notice(pa_t($kind==='past'?['No past events yet.','Brak minionych wydarzeń.']:($kind==='events'?['No upcoming events are published yet. Check back soon or follow us on Facebook.','Nie ma jeszcze zaplanowanych wydarzeń. Zajrzyj wkrótce lub obserwuj nas na Facebooku.']:['No news yet.','Brak aktualności.']),$l)));
+    $class='pa-feed pa-feed--'.$kind;
+    return get_comment_delimited_block_content('core/query',['queryId'=>['events'=>32,'latest'=>33,'past'=>34][$kind]??31,'query'=>$query,'className'=>$class],'<div class="wp-block-query '.$class.'">'.$template.$empty.'</div>');
 }
 /** Policy documents shown through Site Features Publications. Placeholders until Polish Abroad uploads the real PDFs. */
 function pa_policy_docs(): array {
@@ -620,7 +623,7 @@ function pa_page_privacy(array $page,array $ctx): string {
             .$text(['Form messages are kept in the website’s private inbox, which only our administrators can open, and are deleted automatically after 30 days. Please do not send documents, health details or other sensitive information through the forms.','Wiadomości z formularzy trafiają do prywatnej skrzynki strony, do której dostęp mają tylko nasi administratorzy, i są automatycznie usuwane po 30 dniach. Prosimy nie przesyłać przez formularze dokumentów, informacji o zdrowiu ani innych danych wrażliwych.'])
             .$text(['If you join the newsletter, we use your email address with your consent to send about one email a month. You can unsubscribe at any time.','Jeśli zapiszesz się do newslettera, za Twoją zgodą wysyłamy na Twój adres e-mail mniej więcej jedną wiadomość w miesiącu. Możesz zrezygnować w dowolnym momencie.']))
         .ecs_youth_section($t(['03 / Cookies','03 / Pliki cookie']),$t(['No tracking cookies.','Żadnych śledzących plików cookie.']),
-            $text(['This website does not set cookies for visitors and does not use analytics, advertising or social media trackers. Our Facebook, YouTube and LinkedIn icons are plain links. Staff who sign in to edit the site receive WordPress’s own sign-in cookies, which are strictly necessary. If we ever add optional cookies, we will ask for your consent first and update this page.','Ta strona nie zapisuje plików cookie u odwiedzających i nie używa narzędzi analitycznych, reklamowych ani śledzących z mediów społecznościowych. Ikony Facebooka, YouTube i LinkedIn to zwykłe linki. Osoby z zespołu, które logują się, aby edytować stronę, otrzymują niezbędne pliki cookie logowania WordPress. Jeśli kiedyś dodamy opcjonalne pliki cookie, najpierw poprosimy o zgodę i zaktualizujemy tę stronę.']))
+            $text(['This website does not set cookies for visitors and does not use analytics, advertising or social media trackers. Our Facebook, YouTube and LinkedIn icons are plain links. Staff who sign in to edit the site receive WordPress’s own sign-in cookies, which are strictly necessary. Your cookie choices, and announcements you close, are remembered in your own browser’s storage, not in a cookie. Change your choices at any time with Cookie settings at the bottom of every page. If we ever add optional cookies, we will ask for your consent first and update this page.','Ta strona nie zapisuje plików cookie u odwiedzających i nie używa narzędzi analitycznych, reklamowych ani śledzących z mediów społecznościowych. Ikony Facebooka, YouTube i LinkedIn to zwykłe linki. Osoby z zespołu, które logują się, aby edytować stronę, otrzymują niezbędne pliki cookie logowania WordPress. Twój wybór dotyczący plików cookie oraz zamknięte ogłoszenia są zapamiętywane w pamięci Twojej przeglądarki, a nie w pliku cookie. Wybór możesz zmienić w dowolnym momencie, klikając Ustawienia cookie na dole każdej strony. Jeśli kiedyś dodamy opcjonalne pliki cookie, najpierw poprosimy o zgodę i zaktualizujemy tę stronę.']))
         .ecs_youth_section($t(['04 / Your rights','04 / Twoje prawa']),$t(['Ask, correct or delete.','Zapytaj, popraw lub usuń.']),
             $text(['Under UK data protection law you can ask for a copy of your data, ask us to correct or delete it, or object to how we use it. Email info@polishabroad.co.uk. If you are unhappy with our answer, you can complain to the Information Commissioner’s Office at ico.org.uk.','Zgodnie z brytyjskim prawem ochrony danych możesz poprosić o kopię swoich danych, ich poprawienie lub usunięcie albo sprzeciwić się ich wykorzystaniu. Napisz na info@polishabroad.co.uk. Jeśli nasza odpowiedź Cię nie zadowoli, możesz złożyć skargę do brytyjskiego urzędu ochrony danych (Information Commissioner’s Office): ico.org.uk.'])
             .pa_note($ctx,['Draft for Polish Abroad to approve before launch, including the hosting company and how long email replies are kept.','Projekt do zatwierdzenia przez Polish Abroad przed uruchomieniem strony, w tym nazwa firmy hostingowej i czas przechowywania korespondencji e-mail.'])));
@@ -736,6 +739,64 @@ function pa_menu(array $ctx): array {
     ];
 }
 
+// Announcements: a slim bar at the top of every page and an optional pop-up. Both are ordinary blocks in the
+// header/footer template parts (Appearance → Editor → Patterns → Header/Footer), so admins change the text there,
+// or delete the block to switch it off. Closing either one is remembered until its text changes (site.js).
+if (!defined('PA_ANNOUNCE')) { define('PA_ANNOUNCE',true); }
+if (!defined('PA_POPUP')) { define('PA_POPUP',true); }
+
+function pa_announce(array $ctx): string {
+    if (!PA_ANNOUNCE) { return ''; }
+    $l=$ctx['lang']; $u=$ctx['urls']; $t=static fn(array $p)=>pa_t($p,$l);
+    $text='<p class="pa-announce-text"><strong>'.esc_html($t(['Saturday School','Szkoła sobotnia'])).'</strong> '
+        .esc_html($t(['Enrolment for 2026–27 is open.','Trwają zapisy na rok 2026–27.']))
+        .' <a href="'.esc_url($u['school'].'#enrolment').'">'.esc_html($t(['How to join','Jak dołączyć'])).'</a></p>';
+    $close='<button type="button" class="pa-announce-close" hidden aria-label="'.esc_attr($t(['Close announcement','Zamknij ogłoszenie'])).'"><span aria-hidden="true">×</span></button>';
+    return ecs_youth_group(ecs_youth_group(get_comment_delimited_block_content('core/paragraph',['className'=>'pa-announce-text'],$text)
+        .get_comment_delimited_block_content('core/html',[],$close),'ec-wrap pa-announce-inner'),'pa-announce');
+}
+
+function pa_popup(array $ctx): string {
+    if (!PA_POPUP) { return ''; }
+    $l=$ctx['lang']; $u=$ctx['urls']; $t=static fn(array $p)=>pa_t($p,$l);
+    $close='<button type="button" class="pa-popup-close" hidden aria-label="'.esc_attr($t(['Close','Zamknij'])).'"><span aria-hidden="true">×</span></button>';
+    return ecs_youth_group(get_comment_delimited_block_content('core/html',[],$close)
+        .ecs_youth_text($t(['Coming up','Wkrótce']),'pa-popup-kicker')
+        .ecs_youth_heading($t(['Community meet-up','Spotkanie społeczności']),2)
+        .ecs_youth_text($t(['Families, volunteers and friends are welcome. Date and venue to be confirmed.','Zapraszamy rodziny, wolontariuszy i przyjaciół. Data i miejsce zostaną potwierdzone.']))
+        .pa_actions($ctx,['events'=>$t(['See events','Zobacz wydarzenia'])]),'pa-popup');
+}
+
+/** Cookie choices panel. The site sets no cookies for visitors today; the switches decide whether optional
+ *  statistics or embedded media may be added later (they must check window.paConsent()). */
+function pa_consent(array $ctx): string {
+    $l=$ctx['lang']; $u=$ctx['urls']; $t=static fn(array $p)=>pa_t($p,$l);
+    $sw=static fn(string $name,array $title,array $help,bool $locked=false)=>'<label class="pa-switch"><input type="checkbox" role="switch"'
+        .($locked?' checked disabled':' name="'.$name.'"').'><span class="pa-switch-text"><span class="pa-switch-title">'.esc_html($t($title)).'</span>'
+        .'<span class="pa-switch-help">'.esc_html($t($help)).'</span></span></label>';
+    $html='<section class="pa-consent" hidden aria-label="'.esc_attr($t(['Cookie choices','Ustawienia plików cookie'])).'"><form class="pa-consent-form">'
+        .'<div class="pa-consent-copy"><p class="pa-consent-title">'.esc_html($t(['Your privacy','Twoja prywatność'])).'</p>'
+        .'<p>'.esc_html($t(['We only use what the site needs to work. Statistics and videos or maps from other sites stay off unless you allow them.','Używamy tylko tego, co niezbędne do działania strony. Statystyki oraz filmy i mapy z innych serwisów pozostają wyłączone, dopóki na nie nie pozwolisz.']))
+        .' <a href="'.esc_url($u['privacy']).'">'.esc_html($t(['Privacy and cookies','Prywatność i pliki cookie'])).'</a></p></div>'
+        .'<fieldset class="pa-consent-options" hidden><legend>'.esc_html($t(['Choose what you allow','Wybierz, na co się zgadzasz'])).'</legend>'
+        .$sw('necessary',['Necessary','Niezbędne'],['Keeps the site working and remembers this choice. Always on.','Zapewniają działanie strony i zapamiętują ten wybór. Zawsze włączone.'],true)
+        .$sw('analytics',['Statistics','Statystyki'],['Anonymous visit counts that help us improve the site.','Anonimowe statystyki odwiedzin, które pomagają ulepszać stronę.'])
+        .$sw('media',['Videos and maps','Filmy i mapy'],['Content from YouTube, Facebook or map services, which may set their own cookies.','Treści z YouTube, Facebooka lub map, które mogą zapisywać własne pliki cookie.'])
+        .'</fieldset><div class="pa-consent-actions">'
+        .'<button type="button" class="pa-btn pa-btn--ghost" data-consent="choose" aria-expanded="false">'.esc_html($t(['Choose','Wybierz'])).'</button>'
+        .'<button type="submit" class="pa-btn pa-btn--ghost" data-consent="save" hidden>'.esc_html($t(['Save choices','Zapisz wybór'])).'</button>'
+        .'<button type="button" class="pa-btn pa-btn--ghost" data-consent="reject">'.esc_html($t(['Reject optional','Odrzuć opcjonalne'])).'</button>'
+        .'<button type="button" class="pa-btn" data-consent="accept">'.esc_html($t(['Accept all','Akceptuj wszystkie'])).'</button>'
+        .'</div></form></section>';
+    return get_comment_delimited_block_content('core/html',[],$html);
+}
+
+/** Behaviour for the bar, pop-up and cookie panel (site.js), inlined so no theme or plugin file is needed. */
+function pa_site_script(): string {
+    $js=(string)file_get_contents(__DIR__.'/site.js');
+    return get_comment_delimited_block_content('core/html',[],'<script>'.str_replace('</','<\/',$js).'</script>');
+}
+
 function pa_header(array $ctx): string {
     $l=$ctx['lang']; $u=$ctx['urls']; $t=static fn(array $p)=>pa_t($p,$l);
     $menu=pa_menu($ctx);
@@ -758,7 +819,7 @@ function pa_header(array $ctx): string {
     $nav=get_comment_delimited_block_content('elcomware/mega-navigation',['menu'=>$menu,'hover'=>false,'label'=>$t(['Main navigation','Menu główne'])],'')
         .ecs_youth_group(get_comment_delimited_block_content('core/navigation',['overlayMenu'=>'mobile','ariaLabel'=>$t(['Main navigation','Menu główne']),'className'=>'ec-navigation','openSubmenusOnClick'=>true],$native),'ec-native-nav');
     $action=$p('ec-support-action','<a href="'.esc_url($u['contact']).'">'.esc_html($t(['Send an enquiry','Wyślij zapytanie'])).'</a>');
-    $inner=$utility.ecs_youth_group($brand.$nav.$action,'ec-wrap ec-nav-row');
+    $inner=pa_announce($ctx).$utility.ecs_youth_group($brand.$nav.$action,'ec-wrap ec-nav-row');
     return get_comment_delimited_block_content('core/group',['anchor'=>'ec-top','className'=>'ec-mast ec-preset--youth','layout'=>['type'=>'default']],'<div id="ec-top" class="wp-block-group ec-mast ec-preset--youth">'.$inner.'</div>');
 }
 
@@ -834,7 +895,7 @@ function pa_footer(array $ctx): string {
     $main=ecs_youth_group($brand.$cols,'ec-wrap pa-foot-main');
     $legal=ecs_youth_group(ecs_youth_group(
         $para('pa-foot-copy','© '.gmdate('Y').' Polish Abroad · '.esc_html($t(['Registered charity NIC102361','Organizacja charytatywna nr NIC102361'])))
-        .$para('pa-foot-small pa-fi pa-fi--shield',$a($u['privacy'],$t(['Privacy and cookies','Prywatność i cookie'])).' · '.$a($u['accessibility'],$t(['Accessibility','Dostępność'])).' · '.$a($u['policies'],$t(['Policies','Zasady'])))
+        .$para('pa-foot-small pa-fi pa-fi--shield',$a($u['privacy'],$t(['Privacy and cookies','Prywatność i cookie'])).' · '.$a('#cookie-settings',$t(['Cookie settings','Ustawienia cookie'])).' · '.$a($u['accessibility'],$t(['Accessibility','Dostępność'])).' · '.$a($u['policies'],$t(['Policies','Zasady'])))
         .$para('pa-foot-credit',esc_html($t(['Designed by','Projekt:'])).' '.$a('https://github.com/elcomware','Elcomware')),'ec-wrap pa-foot-legal-inner'),'pa-foot-legal');
     // Side rail (Canopy pattern): quick links on wide screens, plus a Back to top button that always works (#top = top of the page).
     $rail='<nav class="pa-rail-links" aria-label="'.esc_attr($t(['Quick links','Szybkie linki'])).'"><p class="pa-rail-label">'.esc_html($t(['Quick links','Na skróty'])).'</p>'
@@ -843,5 +904,5 @@ function pa_footer(array $ctx): string {
         .'<a href="'.esc_url($u['contact']).'">'.esc_html($t(['Enquire','Zapytaj'])).'</a></nav>'
         .'<p class="ec-back-top"><a href="#top"><span aria-hidden="true">↑</span> '.esc_html($t(['Top','Na górę'])).'</a></p>';
     $top=get_comment_delimited_block_content('core/html',[],'<div class="pa-rail">'.$rail.'</div>');
-    return ecs_youth_group($band.$main.$legal.$top,'ec-footer pa-foot ec-preset--youth');
+    return ecs_youth_group($band.$main.$legal.$top.pa_popup($ctx).pa_consent($ctx).pa_site_script(),'ec-footer pa-foot ec-preset--youth');
 }

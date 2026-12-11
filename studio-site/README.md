@@ -20,6 +20,10 @@ On Windows with Laragon, follow [LARAGON.md](LARAGON.md).
 - **Film**: put `hero-loop.mp4` (wide), `hero-loop-mobile.mp4` (portrait, used on phones) and `hero-poster.jpg` in `media/hero/` and run `02-content.php` again. The hero then plays the film, silent and looping, with a Pause button. `PA_HERO_MODE` (`auto`, `video`, `images`) forces one or the other; admins can also switch in the hero block's settings.
 - The film in `media/hero/` is a client demo (Polish Saturday School archive photographs, made by Codex). It shows identifiable pupils: confirm Polish Abroad's photo consent before it goes on a live site, and remove it from this repository after the review.
 
+## Page foundation
+
+Pages, patterns, the announcement bar, the pop-up and the cookie panel are described in [COMPONENTS.md](COMPONENTS.md).
+
 ## What is still needed from Polish Abroad
 
 - YouTube and LinkedIn links in the top bar are placeholders (polishabroad.co.uk has none yet). Replace them with real channels or remove them.
