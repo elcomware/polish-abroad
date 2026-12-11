@@ -496,3 +496,180 @@ body .ec-inner-hero .wp-block-button:nth-child(2) .wp-block-button__link{backgro
 body.single-post .wp-block-post-title{font:400 clamp(34px,4.2vw,56px)/1.08 var(--ec-serif) !important;letter-spacing:-.01em !important;max-width:22ch}
 body.single-post .ec-event-facts .ec-kicker{font-size:11px;letter-spacing:.14em;color:#ff8f99}
 body.single-post .ec-event-facts .ec-signal-item{padding:16px 20px}
+
+/* =====================================================================
+   MATURE DESIGN LAYER (informed by the Canopy Commons preset)
+   Warm paper surfaces, navy ink, Polish red as the single accent,
+   serif display type, hairline structure, arrow text links.
+   ===================================================================== */
+body{--pa-ink:#0b2a4f;--pa-deep:#08203d;--pa-red:#b5122c;--pa-red-soft:#f3b1b9;--pa-paper:#f7f4ee;--pa-card:#fcfaf6;--pa-sand:#eee8dc;--pa-line:#d9d1c2;--pa-muted:#545e6c;--pa-cream:#efe2c8}
+body,.ec-preset--youth{background:var(--pa-paper)}
+.ec-preset--youth{--ec-paper:var(--pa-paper);--ec-line:var(--pa-line)}
+
+/* --- Type: one display voice --- */
+body .ec-preset--youth :is(h1,h2).wp-block-heading,body .ec-dynamic-hero .wp-block-post-title,body .ec-inner-hero h1{font-family:var(--ec-serif,Georgia,serif) !important;font-weight:400 !important;letter-spacing:-.025em !important;color:var(--pa-ink)}
+body .ec-section h2.wp-block-heading,body .pa-home-intro h2,body .pa-home-work h2,body .pa-home-news h2,body .pa-home-project h2{font-size:clamp(36px,4.4vw,60px) !important;line-height:1.02 !important}
+body .ec-kicker,body .pa-kicker,body .elco-menu .elco-menu-eyebrow{font:700 11px/1.3 var(--ec-sans) !important;letter-spacing:.16em !important;text-transform:uppercase;color:var(--pa-red) !important}
+body .ec-section>.ec-wrap>.ec-kicker::before,body .pa-kicker::before,body .ec-cta-copy .ec-kicker::before,body .ec-inner-copy>.ec-kicker::before{content:"— ";letter-spacing:0}
+
+/* --- Text links: underline + arrow --- */
+body .ec-textlink a,body .pa-work-card a,body .pa-intro-copy a,body .pa-head-links a,body .pa-fund a,body .ec-panel a,body .wp-block-read-more{color:var(--pa-ink) !important;font-weight:700;text-decoration:none;border-bottom:1px solid var(--pa-red) !important;padding-bottom:3px}
+body .ec-textlink a::after,body .pa-work-card a::after,body .pa-intro-copy a::after,body .pa-head-links a::after,body .pa-fund a::after,body .ec-panel a::after,body .wp-block-read-more::after{content:" ↗";color:var(--pa-red);font-weight:400}
+body .ec-textlink a:hover,body .pa-work-card a:hover,body .ec-panel a:hover,body .wp-block-read-more:hover{color:var(--pa-red) !important}
+
+/* --- Header: paper surface, red active bar --- */
+body .ec-mast .ec-masthead,body header.wp-block-template-part .ec-masthead{background:var(--pa-paper) !important;border-bottom:1px solid var(--pa-line)}
+body .ec-utility{background:var(--pa-deep) !important}
+
+/* --- Mega menu (Canopy structure) --- */
+@media (min-width:701px){
+  body .ec-preset--youth .elco-menu-panel{background:var(--pa-paper) !important;border-top:1px solid var(--pa-line) !important;box-shadow:0 18px 30px -18px #0b2a4f40 !important}
+  body .ec-preset--youth .elco-menu-panel-inner{padding-block:28px 30px !important;gap:36px !important}
+  body .ec-preset--youth .elco-menu-panel-inner.has-lead{grid-template-columns:minmax(220px,.8fr) minmax(0,2.2fr) !important}
+  body .ec-preset--youth .elco-menu-panel-inner.has-lead.has-feature{grid-template-columns:minmax(220px,.8fr) minmax(0,1.9fr) minmax(200px,.75fr) !important}
+  body .ec-preset--youth .elco-menu-lead{background:none !important;border:0 !important;border-right:1px solid var(--pa-line) !important;padding:0 32px 0 0 !important}
+  body .ec-preset--youth .elco-menu .elco-menu-eyebrow::before{content:"— "}
+  body .ec-preset--youth .elco-menu-lead h2{font:400 30px/1.05 var(--ec-serif) !important;letter-spacing:-.02em !important;margin:8px 0 10px !important}
+  body .ec-preset--youth .elco-menu-lead>p:not(.elco-menu-eyebrow){font-size:14px !important;line-height:1.55 !important;margin:0 0 16px !important}
+  body .ec-preset--youth .elco-menu .elco-menu-overview{color:var(--pa-red) !important;font-size:14px !important;border-bottom:1px solid var(--pa-red) !important;padding-bottom:3px !important}
+  body .ec-preset--youth .elco-menu .elco-menu-overview::after{content:" ↗" !important;transform:none !important}
+  body .ec-preset--youth .elco-menu .elco-menu-group-title{font:700 11px/1.3 var(--ec-sans) !important;letter-spacing:.16em !important;color:var(--pa-muted) !important;border:0 !important;padding:0 0 10px !important;margin:0 !important}
+  body .ec-preset--youth .elco-menu .elco-menu-grid{gap:0 !important;border-top:1px solid var(--pa-line)}
+  body .ec-preset--youth .elco-menu .elco-menu-grid>li{border-bottom:1px solid var(--pa-line)}
+  body .ec-preset--youth .elco-menu .elco-menu-link{position:relative;gap:12px !important;padding:10px 28px 10px 0 !important;margin:0 !important;min-height:0 !important;background:none !important;align-items:flex-start}
+  body .ec-preset--youth .elco-menu .elco-menu-link::after{content:"↗";position:absolute;right:4px;top:12px;font-size:14px;color:var(--pa-muted);transition:color .15s,transform .15s}
+  body .ec-preset--youth .elco-menu .elco-menu-icon{flex:0 0 18px !important;width:18px !important;height:18px !important;margin-top:2px;background:none !important;color:var(--pa-red) !important;border-radius:0 !important}
+  body .ec-preset--youth .elco-menu .elco-menu-icon svg{width:18px;height:18px}
+  body .ec-preset--youth .elco-menu .elco-menu-link strong{font-size:15px !important;margin:0 0 1px !important}
+  body .ec-preset--youth .elco-menu .elco-menu-link small{font-size:13px !important;line-height:1.4 !important}
+  body .ec-preset--youth .elco-menu .elco-menu-panel .elco-menu-grid .elco-menu-link:hover strong{color:var(--pa-red) !important}
+  body .ec-preset--youth .elco-menu .elco-menu-panel .elco-menu-grid .elco-menu-link:hover::after{color:var(--pa-red);transform:translate(2px,-2px)}
+  body .ec-preset--youth .elco-menu .elco-menu-panel .elco-menu-grid .elco-menu-link:hover .elco-menu-icon{background:none !important;color:var(--pa-red) !important}
+  body .ec-preset--youth .elco-menu .elco-menu-feature{background:var(--pa-sand) !important;color:var(--pa-ink) !important;align-self:start}
+  body .ec-preset--youth .elco-menu .elco-menu-feature img{aspect-ratio:16/10 !important}
+  body .ec-preset--youth .elco-menu .elco-menu-feature-copy{padding:10px 12px 12px !important}
+  body .ec-preset--youth .elco-menu .elco-menu-feature-copy>small{color:var(--pa-red) !important;font-size:10px !important;letter-spacing:.16em}
+  body .ec-preset--youth .elco-menu .elco-menu-feature-copy>strong{font:700 15px/1.3 var(--ec-sans) !important;color:var(--pa-ink) !important}
+  body .ec-preset--youth .elco-menu .elco-menu-feature-copy>strong::after{content:" ↗";font-weight:400}
+  body .ec-preset--youth .elco-menu .elco-menu-feature-copy>span{display:none}
+  body .ec-preset--youth .elco-menu .elco-menu-bar .elco-menu-disclosure[open]>.elco-menu-trigger{color:var(--pa-red) !important}
+  body .ec-preset--youth .elco-menu .elco-menu-bar .elco-menu-disclosure[open]>.elco-menu-trigger::after{background:var(--pa-red) !important;height:2px !important}
+}
+
+/* --- Home hero: no pink; cream italic, mature buttons --- */
+body .ec-hero-fullbleed .ec-campaign-title em{color:var(--pa-cream) !important}
+body .ec-hero .wp-block-button__link{background:var(--pa-cream) !important;color:var(--pa-ink) !important;border:1px solid var(--pa-cream) !important;font-weight:700}
+body .ec-hero .wp-block-button:nth-child(2) .wp-block-button__link{background:transparent !important;color:#fff !important;border-color:#ffffffb3 !important}
+body .ec-hero .wp-block-button__link::after{content:" ↗";font-weight:400}
+body .ec-hero .ec-kicker{color:var(--pa-cream) !important}
+
+/* --- Section rhythm: paper, then sand; no pale blue --- */
+body .ec-sage,body .ec-section.ec-sage,body .pa-home-work,body .pa-home-project{background:var(--pa-sand) !important}
+body .pa-home-intro,body .pa-home-news{background:var(--pa-paper) !important}
+body .ec-section{padding-block:clamp(56px,7vw,104px)}
+body .ec-section+.ec-section:not(.ec-sage){border-top:1px solid var(--pa-line)}
+
+/* --- Cards: one family everywhere --- */
+body .ec-panel,body .pa-work-card,body .pa-home-news .ec-story-gallery>li,body .ec-stories .ec-story-gallery>li,body .pa-fund,body .ec-process-steps .ec-panel{background:var(--pa-card) !important;border:1px solid var(--pa-line) !important;border-top:2px solid var(--pa-red) !important;box-shadow:none !important;border-radius:0 !important}
+body .pa-work-grid{border:0 !important;background:none !important;gap:14px !important}
+body .pa-work-card+.pa-work-card{border-left:1px solid var(--pa-line) !important}
+body .pa-work-card h3,body .ec-panel h3,body .ec-story-gallery .wp-block-post-title{font:400 24px/1.15 var(--ec-serif) !important;letter-spacing:-.01em;color:var(--pa-ink) !important}
+body .ec-panel .ec-kicker::before{content:"— "}
+body .ec-process-steps{gap:14px !important}
+body .ec-process-steps .ec-panel{padding:24px 24px 26px !important}
+body .pa-ico::before{width:36px !important;height:36px !important;background-size:20px,auto !important;border-radius:0 !important;background-color:transparent !important;background-image:var(--pa-ico) !important;background-position:left center !important;margin-bottom:12px !important}
+body .ec-story-gallery>li{transition:transform .2s}
+body .ec-story-gallery>li:hover{transform:translateY(-2px)}
+body .ec-story-gallery .wp-block-post-date{color:var(--pa-red) !important;font:700 11px/1.3 var(--ec-sans) !important;letter-spacing:.14em;text-transform:uppercase}
+body .ec-story-gallery .wp-block-post-featured-image img{border-radius:0 !important}
+
+/* --- Programme pages: Canopy-style interior opening and fact strip --- */
+body .ec-dynamic-hero{background:var(--pa-paper) !important;padding-block:clamp(40px,6vw,80px) clamp(28px,4vw,48px) !important}
+body .ec-dynamic-hero .wp-block-post-title{font-size:clamp(44px,6vw,84px) !important;line-height:.98 !important;max-width:14ch !important}
+body .ec-dynamic-hero .wp-block-post-excerpt{color:var(--pa-muted) !important;max-width:44ch}
+body .ec-signal{background:var(--pa-paper) !important;color:var(--pa-ink) !important;border-top:1px solid var(--pa-line);border-bottom:1px solid var(--pa-line);padding:0 !important}
+body .ec-signal .ec-signal-grid{gap:0 !important}
+body .ec-signal .ec-signal-item{background:none !important;border:0 !important;border-left:1px solid var(--pa-line) !important;padding:22px 28px !important;color:var(--pa-ink) !important}
+body .ec-signal .ec-signal-item:first-child{border-left:0 !important;padding-left:0 !important}
+body .ec-signal .ec-signal-item p:not(.ec-kicker){font:400 20px/1.3 var(--ec-serif) !important;color:var(--pa-ink) !important;margin:6px 0 0}
+body .ec-signal .ec-signal-item::before{display:none !important}
+body .ec-section>.ec-wrap>figure:first-of-type.ec-section-icon,body .ec-section .ec-section-icon{display:none}
+
+/* --- Inner page opening (About, Get involved...) --- */
+body .ec-inner-hero{background:var(--pa-paper) !important}
+body .ec-inner-hero h1{font-size:clamp(44px,6vw,84px) !important;line-height:.98 !important}
+body .ec-breadcrumb a{color:var(--pa-muted) !important;font-size:13px;border-bottom:1px solid var(--pa-line)}
+
+/* --- Closing call to action: dark band (Canopy "Take the next step") --- */
+body .ec-mini-cta.ec-open-room{background:var(--pa-deep) !important;padding-block:clamp(48px,6vw,80px) !important;margin:0 !important}
+body .ec-mini-cta .ec-cta-grid{background:none !important;border:0 !important;padding:0 !important;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center}
+body .ec-mini-cta .ec-kicker{color:var(--pa-red-soft) !important}
+body .ec-mini-cta h2.wp-block-heading{color:#fff !important;font-size:clamp(36px,4.6vw,64px) !important;line-height:1.02 !important;margin:6px 0 10px !important}
+body .ec-mini-cta p:not(.ec-kicker){color:#d5dbe4 !important}
+body .ec-mini-cta .wp-block-button__link{background:var(--pa-cream) !important;color:var(--pa-ink) !important;border:1px solid var(--pa-cream) !important}
+body .ec-mini-cta .wp-block-button__link::after{content:" ↗";font-weight:400}
+@media (max-width:781px){body .ec-mini-cta .ec-cta-grid{grid-template-columns:1fr}}
+
+/* --- Status notes: quiet, not blue --- */
+body .ec-status,body .ec-demo-note{background:transparent !important;border:0 !important;border-left:2px solid var(--pa-line) !important;color:var(--pa-muted) !important;font-size:13px !important;padding:4px 0 4px 12px !important}
+
+/* --- FAQs --- */
+body .ec-faq{border-color:var(--pa-line) !important}
+body .ec-faq summary{font:400 22px/1.3 var(--ec-serif) !important;color:var(--pa-ink)}
+
+/* --- Footer band + side rail --- */
+body .pa-footer-band{background:var(--pa-deep) !important}
+.pa-rail{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.pa-rail .ec-back-top{position:static !important;animation:none !important;opacity:1 !important}
+.pa-rail .ec-back-top a{flex-direction:column;justify-content:center;gap:2px;min-width:56px;min-height:56px;padding:6px 8px;background:var(--pa-deep) !important;color:#fff !important;font-size:12px;box-shadow:0 6px 18px #0b2a4f40}
+.pa-rail .ec-back-top a span{font-size:16px;line-height:1}
+.pa-rail-links{display:none;flex-direction:column;background:var(--pa-card);border:1px solid var(--pa-line);box-shadow:0 6px 18px #0b2a4f1f;min-width:110px}
+.pa-rail-label{margin:0;padding:8px 10px 6px;font:700 10px/1.2 var(--ec-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--pa-muted);border-bottom:1px solid var(--pa-line)}
+.pa-rail-links a{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;font:700 13px/1.2 var(--ec-sans);color:var(--pa-ink);text-decoration:none;border-bottom:1px solid var(--pa-line)}
+.pa-rail-links a:last-child{border-bottom:0}
+.pa-rail-links a::after{content:"↗";font-weight:400;color:var(--pa-red)}
+.pa-rail-links a:hover{color:var(--pa-red)}
+.pa-rail a:focus-visible{outline:2px solid var(--pa-red);outline-offset:2px}
+@media (min-width:1200px){.pa-rail{bottom:auto;top:50%;transform:translateY(-10%)}.pa-rail-links{display:flex}}
+@supports (animation-timeline:scroll()){.pa-rail{animation:pa-back-top linear both;animation-timeline:scroll(root);animation-range:0 260px}}
+@media print{.pa-rail{display:none}}
+
+/* --- Corrections: dark surfaces keep light type --- */
+body .ec-hero .ec-campaign-title,body .ec-hero h1.wp-block-heading{color:#fff !important}
+body .pa-home-school h2.wp-block-heading,body .pa-home-school h2{color:#fff !important}
+body :is(.ec-hero,.ec-pathways-section,.pa-home-school,.ec-mini-cta,.pa-footer) :is(.ec-kicker,.pa-kicker){color:var(--pa-red-soft) !important}
+body .ec-hero .ec-kicker{color:var(--pa-cream) !important}
+body .pa-footer h2,body .pa-footer h3,body .pa-footer .wp-block-heading{font:700 11px/1.3 var(--ec-sans) !important;letter-spacing:.16em !important;text-transform:uppercase;color:var(--pa-red-soft) !important}
+body .pa-footer-band h2,body .pa-footer-band .wp-block-heading{font:400 clamp(26px,2.4vw,34px)/1.1 var(--ec-serif) !important;letter-spacing:-.01em !important;text-transform:none;color:#fff !important}
+body .ec-pathways-section .ec-path h2,body .ec-pathways-section .ec-path h3{color:#fff !important}
+body .ec-section h2.wp-block-heading::before{display:none !important}
+body .ec-mast,body .ec-mast .ec-nav-row{background:var(--pa-paper) !important}
+body .ec-mini-cta.ec-open-room .ec-cta-grid,body .ec-mini-cta .ec-wrap.ec-cta-grid{background:transparent !important;border:0 !important;box-shadow:none !important}
+.pa-rail-links{min-width:0}
+.pa-rail-links a{font-size:12px;padding:7px 9px}
+@media (min-width:1200px) and (max-width:1499px){.pa-rail-links{display:none}}
+body .pa-kicker::before,body .ec-section>.ec-wrap>.ec-kicker::before,body .ec-cta-copy .ec-kicker::before,body .ec-inner-copy>.ec-kicker::before,body .ec-panel .ec-kicker::before{content:"—\00a0"}
+body .ec-dynamic-hero figure::before,body .ec-dynamic-hero .wp-block-post-featured-image::before,body .ec-inner-hero figure::before{display:none !important}
+body .ec-dynamic-hero .wp-block-post-featured-image img{border-radius:0 !important}
+body .pa-footer.ec-preset--youth :is(h2,h3).wp-block-heading{font:700 11px/1.3 var(--ec-sans) !important;letter-spacing:.16em !important;text-transform:uppercase;color:var(--pa-red-soft) !important}
+body .pa-footer.ec-preset--youth .pa-footer-band :is(h2,h3).wp-block-heading{font:400 clamp(26px,2.4vw,34px)/1.1 var(--ec-serif) !important;letter-spacing:-.01em !important;text-transform:none;color:#fff !important}
+body .ec-story-gallery>li::before{display:none !important}
+body .ec-story-gallery>li{border-top:2px solid var(--pa-red) !important}
+body .pa-footer-band{border-top:1px solid #ffffff1f}
+@media (max-width:781px){
+  body .ec-signal .ec-signal-item{border-left:0 !important;border-top:1px solid var(--pa-line) !important;padding:14px 0 !important}
+  body .ec-signal .ec-signal-item:first-child{border-top:0 !important}
+}
+@media (max-width:700px){
+  body .ec-preset--youth .elco-menu-panel,body .ec-preset--youth .elco-menu-panel-inner{background:var(--pa-paper) !important}
+  body .ec-preset--youth .elco-menu .elco-menu-overview{color:var(--pa-red) !important;border-bottom:1px solid var(--pa-red) !important}
+  body .ec-preset--youth .elco-menu .elco-menu-overview::after{content:" ↗" !important}
+  body .ec-preset--youth .elco-menu .elco-menu-group-title{border:0 !important;padding-bottom:6px !important;margin-top:14px !important}
+  body .ec-preset--youth .elco-menu .elco-menu-grid{gap:0 !important;border-top:1px solid var(--pa-line)}
+  body .ec-preset--youth .elco-menu .elco-menu-grid>li{border-bottom:1px solid var(--pa-line)}
+  body .ec-preset--youth .elco-menu .elco-menu-link{padding:12px 0 !important;min-height:0 !important;gap:12px !important;background:none !important}
+  body .ec-preset--youth .elco-menu .elco-menu-icon{flex:0 0 18px !important;width:18px !important;height:18px !important;background:none !important;color:var(--pa-red) !important;margin-top:2px}
+  body .ec-preset--youth .elco-menu .elco-menu-link strong{font-size:16px !important}
+  body .ec-preset--youth .elco-menu .elco-menu-link small{font-size:13px !important}
+  body .ec-preset--youth .elco-menu .elco-menu-disclosure[open]>.elco-menu-trigger{background:none !important;box-shadow:inset 2px 0 var(--pa-red) !important}
+}

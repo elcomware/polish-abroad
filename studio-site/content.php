@@ -34,6 +34,7 @@ function pa_media_catalogue(): array {
         'arch/moorlough-angling-2013'=>['file'=>'archive/moorlough-angling-2013.jpg','title'=>'Angling day at Moorlough','alt'=>'An angler standing in the water at Moorlough lake.','credit'=>'Polski Magazyn NI, issue 25, May 2013. Confirm reuse permission before launch.','folder'=>'Events'],
         'arch/wosp-2014'=>['file'=>'archive/wosp-2014.jpg','title'=>'School fundraiser for WOŚP','alt'=>'Volunteers and parents holding a sign with the amount raised for the Great Orchestra of Christmas Charity.','credit'=>'Polski Magazyn NI, issue 34, February 2014. Confirm reuse permission before launch.','folder'=>'Events'],
         'arch/out-and-about-2025'=>['file'=>'archive/out-and-about-2025.jpg','title'=>'Out and About project residential','alt'=>'Participants from several community organisations at the Out and About residential, holding a thank-you sign for project funders.','credit'=>'Ireland Live / Derry Now, September 2025. Confirm reuse permission before launch.','folder'=>'News'],
+        'arch/community-meeting-2015'=>['file'=>'archive/community-meeting-2015.jpg','title'=>'Community meeting, 2015','alt'=>'Polish Abroad representatives with community and civic leaders outside a historic stone building.','credit'=>'Derry Now, July 2015. Confirm reuse permission before launch.','folder'=>'Community'],
         'arch/workshop-council'=>['file'=>'archive/workshop-council.jpg','title'=>'Craft workshop','alt'=>'Children and a volunteer making crafts at a table covered with paper and decorations.','credit'=>'Derry City and Strabane District Council community directory, 2017. Confirm reuse permission before launch.','folder'=>'Community'],
         'logo'=>['file'=>'polish-abroad-logo.png','title'=>'Polish Abroad logo','alt'=>'Polish Abroad','credit'=>'Polish Abroad current logo.','folder'=>'Brand'],
         'hero-1'=>['file'=>'community-day.jpg','title'=>'Polish Abroad community day',
@@ -69,13 +70,13 @@ function pa_content(): array {
             ['parent'=>'work','order'=>1,'template'=>'programme-detail','image'=>'school']),
         'support'=>$p(['Community information and support','Informacja i wsparcie'],['community-support','wsparcie'],
             ['Help to find information, access services and understand your rights.','Pomoc w znalezieniu informacji, dostępie do usług i poznaniu swoich praw.'],
-            ['parent'=>'work','order'=>2,'template'=>'programme-detail']),
+            ['parent'=>'work','order'=>2,'template'=>'programme-detail','image'=>'arch/community-meeting-2015']),
         'community'=>$p(['Community life and volunteering','Życie społeczności i wolontariat'],['community-life','zycie-spolecznosci'],
             ['Events, celebrations and ways to take part in local life.','Wydarzenia, święta i sposoby na udział w życiu lokalnym.'],
             ['parent'=>'work','order'=>3,'template'=>'programme-detail','image'=>'community']),
         'project'=>$p(['Stronger for Tomorrow','Stronger for Tomorrow'],['stronger-for-tomorrow','stronger-for-tomorrow'],
             ['Our capacity-building project, supported through Dormant Assets NI.','Nasz projekt rozwoju organizacji, wspierany przez Dormant Assets NI.'],
-            ['parent'=>'work','order'=>4,'template'=>'programme-detail']),
+            ['parent'=>'work','order'=>4,'template'=>'programme-detail','image'=>'arch/out-and-about-2025']),
         'news'=>$p(['News','Aktualności'],['news','aktualnosci'],['Stories and updates from our community.','Historie i informacje z naszej społeczności.']),
         'events'=>$p(['Events','Wydarzenia'],['events','wydarzenia'],['Community events and how to take part.','Wydarzenia społeczności i jak wziąć w nich udział.']),
         'gallery'=>$p(['Gallery','Galeria'],['gallery','galeria'],['Photographs from our school and community events.','Zdjęcia z życia szkoły i wydarzeń społeczności.']),
@@ -572,7 +573,7 @@ function pa_signal(array $ctx,string $icon,array $rows): string {
     $l=$ctx['lang']; $labels=[['When','Kiedy'],['Focus','Zakres'],['Start here','Na początek']];
     if ($icon!=='school') { $labels[0]=['Format','Forma']; }
     $o='';
-    foreach ($rows as $i=>$r) { $o.=ecs_youth_group(ecs_youth_text(pa_t($labels[$i],$l),'ec-kicker').ecs_youth_text(pa_t($r,$l)),'ec-signal-item'.($i===0?' pa-ico pa-ico--'.$icon:'')); }
+    foreach ($rows as $i=>$r) { $o.=ecs_youth_group(ecs_youth_text(pa_t($labels[$i],$l),'ec-kicker').ecs_youth_text(pa_t($r,$l)),'ec-signal-item'); }
     return ecs_youth_group(ecs_youth_group($o,'ec-wrap ec-signal-grid'),'ec-signal','section');
 }
 
@@ -686,6 +687,12 @@ function pa_footer(array $ctx): string {
         $para('pa-footer-copy','© '.gmdate('Y').' Polish Abroad. '.esc_html($t(['Registered charity NIC102361.','Organizacja charytatywna nr NIC102361.'])))
         .$para('pa-footer-small',$a($u['privacy'],$t(['Privacy and cookies','Prywatność i cookie'])).$a($u['accessibility'],$t(['Accessibility','Dostępność'])).$a($u['policies'],$t(['Policies','Zasady'])))
         .$para('pa-footer-credit',esc_html($t(['Website by','Strona:'])).' '.$a('https://github.com/elcomware','Elcomware')),'ec-wrap pa-footer-legal-inner'),'pa-footer-legal');
-    $top=get_comment_delimited_block_content('core/paragraph',['className'=>'ec-back-top'],'<p class="ec-back-top"><a href="#ec-top">'.esc_html($t(['Back to top','Na górę'])).'</a></p>');
+    // Side rail (Canopy pattern): quick links on wide screens, plus a Back to top button that always works (#top = top of the page).
+    $rail='<nav class="pa-rail-links" aria-label="'.esc_attr($t(['Quick links','Szybkie linki'])).'"><p class="pa-rail-label">'.esc_html($t(['Quick links','Na skróty'])).'</p>'
+        .'<a href="'.esc_url($u['school']).'">'.esc_html($t(['School','Szkoła'])).'</a>'
+        .'<a href="'.esc_url($u['events']).'">'.esc_html($t(['Events','Wydarzenia'])).'</a>'
+        .'<a href="'.esc_url($u['contact']).'">'.esc_html($t(['Contact','Kontakt'])).'</a></nav>'
+        .'<p class="ec-back-top"><a href="#top"><span aria-hidden="true">↑</span> '.esc_html($t(['Top','Na górę'])).'</a></p>';
+    $top=get_comment_delimited_block_content('core/html',[],'<div class="pa-rail">'.$rail.'</div>');
     return ecs_youth_group($band.$main.$legal.$top,'ec-footer pa-footer ec-preset--youth');
 }
