@@ -1,0 +1,67 @@
+{
+  "checked_on": "2026-12-11",
+  "purpose": "Continuation of public partner-photo and social-account discovery",
+  "platform_queries": {
+    "Instagram": [
+      {
+        "engine": "system2",
+        "query": "\"Polish Abroad\" instagram",
+        "result": "No verified official organisation Instagram account in returned results."
+      },
+      {
+        "engine": "system1",
+        "query": "site:instagram.com (\"polishabroadNI\" OR \"polish.abroadni\" OR \"Polish Abroad\") Derry",
+        "result": "No verified official organisation account in returned results."
+      },
+      {
+        "engine": "system2",
+        "query": "\"Polish Abroad\" site:instagram.com",
+        "result": "No verified official organisation account in returned results."
+      },
+      {
+        "engine": "system2",
+        "query": "\"polishabroadni\" site:instagram.com",
+        "result": "No verified official organisation account in returned results."
+      }
+    ],
+    "LinkedIn": [
+      {
+        "engine": "system2",
+        "query": "\"Polish Abroad\" LinkedIn Derry",
+        "result": "Personal-profile mentions and unrelated pages; no verified official organisation account."
+      },
+      {
+        "engine": "system1",
+        "query": "site:linkedin.com/company/ \"Polish Abroad\"",
+        "result": "No verified official organisation company page in returned results."
+      },
+      {
+        "engine": "system2",
+        "query": "\"Polish Abroad\" site:linkedin.com/company",
+        "result": "Unrelated company pages and individual posts; no verified official organisation company page."
+      }
+    ]
+  },
+  "additional_queries": [
+    {
+      "engine": "system2",
+      "query": "\"Polish Abroad\" Northern Ireland photos"
+    },
+    {
+      "engine": "system1",
+      "query": "\"Polish Abroad\" photographs Derry school community"
+    },
+    {
+      "engine": "system2",
+      "query": "\"Polish Abroad\" site:polskieni.com pdf"
+    }
+  ],
+  "additional_photographs": 7,
+  "partner_photograph_total": 13,
+  "source_pdfs_reviewed": [
+    "https://polskieni.com/numer25.pdf#page=12",
+    "https://polskieni.com/numer29.pdf#page=3",
+    "https://polskieni.com/numer34.pdf#page=8"
+  ],
+  "extraction_notes": "Source PDF downloads and review-page renders are research-only. Published assets are standalone attributed image objects; full magazine pages and unrelated advertisements were not copied into the repository."
+}

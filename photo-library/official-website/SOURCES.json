@@ -1,0 +1,2706 @@
+{
+  "coverage": {
+    "source_origin": "http://polishabroad.co.uk/",
+    "retrieved_on": "2026-12-11",
+    "method": "Unauthenticated public WordPress REST media/pages/posts plus published homepage/page HTML image links. Original public source URLs were downloaded without authentication.",
+    "endpoints": [
+      "http://polishabroad.co.uk/wp-json/wp/v2/media?per_page=100&page=1",
+      "http://polishabroad.co.uk/wp-json/wp/v2/media?per_page=100&page=2",
+      "http://polishabroad.co.uk/wp-json/wp/v2/pages?per_page=100",
+      "http://polishabroad.co.uk/wp-json/wp/v2/posts?per_page=100"
+    ],
+    "api_reported_media_total": 117,
+    "api_reported_media_pages": 2,
+    "api_returned_media_records": 112,
+    "published_posts": 57,
+    "published_pages": 22,
+    "candidate_records": 100,
+    "downloaded_records": 88,
+    "unique_image_files": 85,
+    "unavailable_records": 12,
+    "non_image_media_skipped": 24,
+    "notes": [
+      "The HTTPS origin and HTTPS REST/robots/sitemap probes returned HTTP 503 during the initial collection; the existing public HTTP origin worked.",
+      "The full media API reports 117 items, but its two accessible response pages contain 112 distinct records (95 + 17). The image-only endpoint reports 92 images but returns the same 88 accessible image records. No authenticated or hidden records were requested, and these count mismatches prevent an absolute completeness claim.",
+      "The public wp-sitemap.xml URL returned HTTP 404. robots.txt disallows wp-admin; no admin routes were accessed.",
+      "Original image source_url is preferred; explicitly advertised size variants are fallback choices after a failed original. The downloaded image bytes are preserved.",
+      "A public media-library record may have no parent post or current page placement. Such assets are grouped under media-library and retain their attachment-page and media-record URLs.",
+      "All 85 unique files were visually reviewed. The images/ folder contains 12 photographs; graphics/ contains 73 supporting logos, posters, maps, screenshots, composites and illustrative images. These are source-content categories, not an ownership assertion.",
+      "Twelve historic 2012 image URLs linked from guide pages returned HTTP 404 in the initial collection. A second public check confirmed the benefits.jpg URL is absent on both the published www host and canonical bare host, and praca1.jpg is also absent on the canonical host. No image paths or missing media IDs were enumerated.",
+      "Image publication does not establish ownership, reuse permission or consent. This is an attributed research collection for review, not automatically approved production artwork."
+    ],
+    "observed_social_links": [
+      "https://www.facebook.com/events/913658795420140/?ref=3&ref_newsfeed_story_type=regular&action_history=null&source=3&source_newsfeed_story_type=regular",
+      "https://www.facebook.com/media/set/?set=a.468440810015668.1073741848.355572504635833&type=3",
+      "https://www.facebook.com/polish.abroadni",
+      "https://www.facebook.com/polishabroadNI/"
+    ],
+    "errors": [],
+    "api_image_only_recheck": {
+      "url": "http://polishabroad.co.uk/wp-json/wp/v2/media?media_type=image&per_page=100&page=1",
+      "checked_on": "2026-12-11",
+      "status": 200,
+      "api_reported_image_total": 92,
+      "api_reported_pages": 1,
+      "returned_records": 88,
+      "new_records": 0
+    },
+    "visual_review": {
+      "reviewed_on": "2026-12-11",
+      "unique_files_reviewed": 85,
+      "photograph_files": 12,
+      "supporting_graphic_and_illustrative_files": 73
+    },
+    "classification_counts_unique_files": {
+      "poster-or-illustrative-graphic": 54,
+      "logo-or-funder-graphic": 19,
+      "photograph": 12
+    },
+    "validation": {
+      "verified_on": "2026-12-11",
+      "unique_files": 85,
+      "total_image_bytes": 20297613,
+      "all_sha256_byte_counts_and_dimensions_match": true
+    }
+  },
+  "images": [
+    {
+      "wordpress_media_id": 248,
+      "source_title": "BTele",
+      "attachment_page_url": "http://polishabroad.co.uk/a-demand-to-remove-an-anti-polish-article-from-the-belfast-telegraph-website/btele/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/248",
+      "uploaded": "2015-10-12T21:16:42",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/a-demand-to-remove-an-anti-polish-article-from-the-belfast-telegraph-website/",
+          "title": "A demand to remove an anti-Polish article from the Belfast Telegraph website",
+          "published": "2015-10-12T21:15:00"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/a-demand-to-remove-an-anti-polish-article-from-the-belfast-telegr/btele--wp248.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/10/BTele.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/10/BTele.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 10832,
+      "width": 225,
+      "height": 225,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "411211bc4b4a24038d980602186e4c3169ce93f8ae77901ebda92a70d14518b0",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 125,
+      "source_title": "under construction",
+      "attachment_page_url": "http://polishabroad.co.uk/polish-abroad/about-us-o-nas/under-construction/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/125",
+      "uploaded": "2015-07-26T21:38:32",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad/about-us-o-nas/",
+          "title": "About us / O nas",
+          "published": "2015-07-26T21:40:12"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/about-us-o-nas/under-construction--wp125.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/07/under-construction.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/07/under-construction.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 12702,
+      "width": 374,
+      "height": 135,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "aeda4fa1f004b9a0cccdb1de735cf21a8198d3c3ff494915829462f26ee4d07a",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 7,
+      "source_title": "cropped-polishabroad_logo_small.jpg",
+      "attachment_page_url": "http://polishabroad.co.uk/cropped-polishabroad_logo_small-jpg/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/7",
+      "uploaded": "2015-01-14T00:15:47",
+      "source_pages": [],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/media-library/cropped-polishabroad-logo-small-jpg--wp7.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/01/cropped-polishabroad_logo_small.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/01/cropped-polishabroad_logo_small.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 207411,
+      "width": 954,
+      "height": 1300,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "4fa2356c162112920d2360058837f150995fde28b1fce1e63b0931fde7b20bd5",
+      "classification": "logo-or-funder-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 51,
+      "source_title": "favicon",
+      "attachment_page_url": "http://polishabroad.co.uk/favicon-2/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/51",
+      "uploaded": "2015-02-15T22:28:34",
+      "source_pages": [],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/media-library/favicon--wp51.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/favicon1.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/favicon1.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 21702,
+      "width": 96,
+      "height": 100,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "223527cca11a7103b7387b212c460ab704bd12229f0456df8d2ba115a9605d17",
+      "classification": "logo-or-funder-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 32,
+      "source_title": "favicon",
+      "attachment_page_url": "http://polishabroad.co.uk/favicon/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/32",
+      "uploaded": "2015-02-10T23:23:49",
+      "source_pages": [],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/media-library/favicon--wp51.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/favicon.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/favicon.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 21702,
+      "width": 96,
+      "height": 100,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "223527cca11a7103b7387b212c460ab704bd12229f0456df8d2ba115a9605d17",
+      "classification": "logo-or-funder-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": [],
+      "duplicate_of": "graphics/2015/media-library/favicon--wp51.png"
+    },
+    {
+      "wordpress_media_id": 17,
+      "source_title": "logo",
+      "attachment_page_url": "http://polishabroad.co.uk/logo/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/17",
+      "uploaded": "2015-02-06T21:31:58",
+      "source_pages": [],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/media-library/logo--wp17.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/logo.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/logo.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 4576,
+      "width": 180,
+      "height": 87,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "12a6082b4dcc469aabc9b8433d96d25dacfb1709a3be5b6170382eee22286e59",
+      "classification": "logo-or-funder-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 44,
+      "source_title": "polishabroad_logo_LARGE",
+      "attachment_page_url": "http://polishabroad.co.uk/polishabroad_logo_large-3/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/44",
+      "uploaded": "2015-02-10T23:44:16",
+      "source_pages": [],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/media-library/polishabroad-logo-large--wp44.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/polishabroad_logo_LARGE1.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/polishabroad_logo_LARGE1.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 254181,
+      "width": 2126,
+      "height": 945,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "962b2424db7d1ce2becc95d6a85d42417bac0580bc1f859cfc8a9c61d0fe2dc4",
+      "classification": "logo-or-funder-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 50,
+      "source_title": "polishabroad_logo_LARGE",
+      "attachment_page_url": "http://polishabroad.co.uk/polishabroad_logo_large-4/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/50",
+      "uploaded": "2015-02-15T22:27:52",
+      "source_pages": [],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/media-library/polishabroad-logo-large--wp44.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/polishabroad_logo_LARGE2.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/polishabroad_logo_LARGE2.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 254181,
+      "width": 2126,
+      "height": 945,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "962b2424db7d1ce2becc95d6a85d42417bac0580bc1f859cfc8a9c61d0fe2dc4",
+      "classification": "logo-or-funder-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": [],
+      "duplicate_of": "graphics/2015/media-library/polishabroad-logo-large--wp44.jpg"
+    },
+    {
+      "wordpress_media_id": 16,
+      "source_title": "polishabroad_logo_LARGE",
+      "attachment_page_url": "http://polishabroad.co.uk/polishabroad_logo_large-2/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/16",
+      "uploaded": "2015-02-06T21:31:23",
+      "source_pages": [],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/media-library/polishabroad-logo-large--wp44.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/polishabroad_logo_LARGE.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/polishabroad_logo_LARGE.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 254181,
+      "width": 2126,
+      "height": 945,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "962b2424db7d1ce2becc95d6a85d42417bac0580bc1f859cfc8a9c61d0fe2dc4",
+      "classification": "logo-or-funder-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": [],
+      "duplicate_of": "graphics/2015/media-library/polishabroad-logo-large--wp44.jpg"
+    },
+    {
+      "wordpress_media_id": 5,
+      "source_title": "polishabroad_logo_LARGE",
+      "attachment_page_url": "http://polishabroad.co.uk/polishabroad_logo_large/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/5",
+      "uploaded": "2015-01-14T00:15:08",
+      "source_pages": [],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/media-library/polishabroad-logo-large--wp5.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/01/polishabroad_logo_LARGE.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/01/polishabroad_logo_LARGE.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 783278,
+      "width": 2126,
+      "height": 945,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "da5f3fc51fbbddf7d415fda415350dbe566e92c8d21a25d94923515e44303de7",
+      "classification": "logo-or-funder-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 6,
+      "source_title": "polishabroad_logo_small",
+      "attachment_page_url": "http://polishabroad.co.uk/polishabroad_logo_small/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/6",
+      "uploaded": "2015-01-14T00:15:36",
+      "source_pages": [],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/media-library/polishabroad-logo-small--wp6.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/01/polishabroad_logo_small.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/01/polishabroad_logo_small.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 10529,
+      "width": 225,
+      "height": 100,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "70d1cb20d53d465f102db2f4dd0ee481a115f354293c9590c672578b0e79a92d",
+      "classification": "logo-or-funder-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 261,
+      "source_title": "msze swiete",
+      "attachment_page_url": "http://polishabroad.co.uk/msze-swiete-w-czasie-swiat-bozego-narodzenia/msze-swiete/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/261",
+      "uploaded": "2015-12-18T20:01:00",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/msze-swiete-w-czasie-swiat-bozego-narodzenia/",
+          "title": "Msze Święte w czasie Świąt Bożego Narodzenia",
+          "published": "2015-12-18T20:01:08"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/msze-swiete-w-czasie-swiat-bozego-narodzenia/msze-swiete--wp261.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/12/msze-swiete.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/12/msze-swiete.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 88642,
+      "width": 894,
+      "height": 594,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "f3343b4651843cdfce78cc1fd8acb2c0f26566835b9d7f289d60325588ebfb64",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 64,
+      "source_title": "www logo",
+      "attachment_page_url": "http://polishabroad.co.uk/www-logo/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/64",
+      "uploaded": "2015-02-16T23:05:31",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/",
+          "title": "Polish Abroad — homepage",
+          "published": null
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/polish-abroad-homepage/www-logo--wp64.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/www-logo.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/www-logo.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 658939,
+      "width": 2126,
+      "height": 945,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "b23a0738afdfb7ea0c5f680517b021f34fdd21e4f582e701db52d86081daa7cf",
+      "classification": "logo-or-funder-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 142,
+      "source_title": "about us",
+      "attachment_page_url": "http://polishabroad.co.uk/polish-abroad/about-us/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/142",
+      "uploaded": "2015-08-27T22:52:03",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad/",
+          "title": "Polish Abroad",
+          "published": "2015-01-27T21:08:38"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/polish-abroad/about-us--wp142.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/01/about-us.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/01/about-us.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 4751,
+      "width": 225,
+      "height": 225,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "f2100f5b81979dc72b91096c8ffa79605b6fc9571214ada4cab7a1304d3c134b",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 211,
+      "source_title": "about us",
+      "attachment_page_url": "http://polishabroad.co.uk/polish-abroad/about-us-2/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/211",
+      "uploaded": "2015-09-03T12:50:38",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad/",
+          "title": "Polish Abroad",
+          "published": "2015-01-27T21:08:38"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/polish-abroad/about-us--wp211.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/01/about-us1.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/01/about-us1.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 13532,
+      "width": 895,
+      "height": 122,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "fbafa2e1a475ed33aa1df92ade0f79852a05307eccc1ac8b58045a463cca79e8",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 145,
+      "source_title": "advice",
+      "attachment_page_url": "http://polishabroad.co.uk/polish-abroad/advice/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/145",
+      "uploaded": "2015-08-27T22:55:34",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad/",
+          "title": "Polish Abroad",
+          "published": "2015-01-27T21:08:38"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/polish-abroad/advice--wp145.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/01/advice.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/01/advice.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 11883,
+      "width": 269,
+      "height": 188,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "561a8fc3d19e939a41aa18c7adceb49061dc53952020c1fa344d470088164b9e",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 144,
+      "source_title": "policies",
+      "attachment_page_url": "http://polishabroad.co.uk/polish-abroad/policies/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/144",
+      "uploaded": "2015-08-27T22:52:49",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad/",
+          "title": "Polish Abroad",
+          "published": "2015-01-27T21:08:38"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/polish-abroad/policies--wp144.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/01/policies.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/01/policies.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 11004,
+      "width": 320,
+      "height": 158,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "3e08a8c7b39347749b8928e8170df69cc30d7ee9c8546df5a145c55146a76efb",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 213,
+      "source_title": "policies",
+      "attachment_page_url": "http://polishabroad.co.uk/polish-abroad/policies-2/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/213",
+      "uploaded": "2015-09-03T12:56:51",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad/",
+          "title": "Polish Abroad",
+          "published": "2015-01-27T21:08:38"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/polish-abroad/policies--wp213.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/01/policies1.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/01/policies1.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 18921,
+      "width": 895,
+      "height": 121,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "cc89cf97acad52b2e7eeb1ce6bed747cff5780ebf559f7dd5e324d2bb8d3f293",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 214,
+      "source_title": "poradnik",
+      "attachment_page_url": "http://polishabroad.co.uk/polish-abroad/poradnik-2/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/214",
+      "uploaded": "2015-09-03T12:57:23",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad/",
+          "title": "Polish Abroad",
+          "published": "2015-01-27T21:08:38"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/polish-abroad/poradnik--wp214.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/01/poradnik.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/01/poradnik.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 7880,
+      "width": 895,
+      "height": 121,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "4136959427e82a95248207036620fca9afb914c5a75dfb4d971b1eb3a46e09ba",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 23,
+      "source_title": "logo small",
+      "attachment_page_url": "http://polishabroad.co.uk/pani/logo-small/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/23",
+      "uploaded": "2015-02-06T21:47:25",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/pani/",
+          "title": "Polish Anglers NI",
+          "published": "2015-02-06T21:37:53"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/polish-anglers-ni/logo-small--wp23.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/logo-small.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/logo-small.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 70400,
+      "width": 294,
+      "height": 220,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "606ece26548606cf3c68de710cb66c9f8f082a6a00005dd5ba9fb2af72ef7779",
+      "classification": "logo-or-funder-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 27,
+      "source_title": "logo small",
+      "attachment_page_url": "http://polishabroad.co.uk/pani/logo-small-2/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/27",
+      "uploaded": "2015-02-06T21:53:39",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/pani/",
+          "title": "Polish Anglers NI",
+          "published": "2015-02-06T21:37:53"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/polish-anglers-ni/logo-small--wp27.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/logo-small1.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/logo-small1.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 64010,
+      "width": 245,
+      "height": 192,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "0ba6c7d805d97f1cf227e9c1dda7874f3b045681d8b4fe6caaaeb405c8ca10d4",
+      "classification": "logo-or-funder-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 28,
+      "source_title": "logo www",
+      "attachment_page_url": "http://polishabroad.co.uk/pani/logo-www/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/28",
+      "uploaded": "2015-02-06T21:59:31",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/pani/",
+          "title": "Polish Anglers NI",
+          "published": "2015-02-06T21:37:53"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/polish-anglers-ni/logo-www--wp28.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/logo-www.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/logo-www.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 78536,
+      "width": 255,
+      "height": 200,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "19e42e525eaba49b12c1479049f034f0c9f4146b1c29e8e085d69362ef17a489",
+      "classification": "logo-or-funder-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 19,
+      "source_title": "unnamed",
+      "attachment_page_url": "http://polishabroad.co.uk/pani/unnamed/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/19",
+      "uploaded": "2015-02-06T21:37:35",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/pani/",
+          "title": "Polish Anglers NI",
+          "published": "2015-02-06T21:37:53"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/polish-anglers-ni/unnamed--wp19.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/unnamed-e1423259085447.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/unnamed-e1423259085447.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 54996,
+      "width": 270,
+      "height": 202,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "126c6096eff7f9d945eda8ebf3c7646c272cd741e58b5d1eca56266d8b330e33",
+      "classification": "logo-or-funder-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 264,
+      "source_title": "wesolych swiat",
+      "attachment_page_url": "http://polishabroad.co.uk/wesolych-swiat-merry-christmas/wesolych-swiat/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/264",
+      "uploaded": "2015-12-23T14:27:45",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/wesolych-swiat-merry-christmas/",
+          "title": "Wesołych Świąt / Merry Christmas",
+          "published": "2015-12-23T14:28:05"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/wesoych-swiat-merry-christmas/wesolych-swiat--wp264.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/12/wesolych-swiat.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/12/wesolych-swiat.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 75270,
+      "width": 794,
+      "height": 1201,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "dcff5866561a543a2a71e3c2b68a97780c021b2a8150ef7b0aa44348f2f57167",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 158,
+      "source_title": "witaj-szkolo",
+      "attachment_page_url": "http://polishabroad.co.uk/witaj-szkolo/witaj-szkolo-2/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/158",
+      "uploaded": "2015-08-31T16:26:22",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/witaj-szkolo/",
+          "title": "Witaj szkoło!",
+          "published": "2015-08-31T16:20:10"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/witaj-szkoo/witaj-szkolo--wp158.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/08/witaj-szkolo.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/08/witaj-szkolo.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 8741,
+      "width": 272,
+      "height": 186,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "fc8cb9927bd0637ab112e89f872ad7dbc1ce450cdfaa9653fb412cb7f0f5558a",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 250,
+      "source_title": "wybory",
+      "attachment_page_url": "http://polishabroad.co.uk/wybory/wybory/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/250",
+      "uploaded": "2015-10-12T21:59:14",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/wybory/",
+          "title": "Wybory",
+          "published": "2015-10-12T21:59:33"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/wybory/wybory--wp250.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/10/wybory.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/10/wybory.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 3169,
+      "width": 118,
+      "height": 56,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "26132e018f7532386dd839c9d0a6433f7cf3eae1873345939c133e2a8975d6e8",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 156,
+      "source_title": "zapisy 1.0",
+      "attachment_page_url": "http://polishabroad.co.uk/zapisy-do-szkoly-trwaja/zapisy-1-0/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/156",
+      "uploaded": "2015-08-31T16:24:33",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/zapisy-do-szkoly-trwaja/",
+          "title": "Zapisy do szkoły trwają!",
+          "published": "2015-08-31T16:24:43"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/zapisy-do-szkoy-trwaja/zapisy-1-0--wp156.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/08/zapisy-1.0.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/08/zapisy-1.0.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 187881,
+      "width": 851,
+      "height": 593,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "2fb917db15806f52e7d2f0df8e6aca4e260a1a153ff9abdd24c9aed8d200bd19",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 270,
+      "source_title": "seminar",
+      "attachment_page_url": "http://polishabroad.co.uk/minority-rights-nicems-seminar/seminar/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/270",
+      "uploaded": "2016-01-14T13:41:21",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/minority-rights-nicems-seminar/",
+          "title": "Minority Rights?  – NICEM’s seminar",
+          "published": "2016-01-14T13:41:30"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2016/minority-rights-nicems-seminar/seminar--wp270.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2016/01/seminar.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2016/01/seminar.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 9062,
+      "width": 276,
+      "height": 182,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "643d0feae3bf0df301bf7adeaa4c1929c308f85b633cf565c37b05b8ab44df3f",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 364,
+      "source_title": "dobry-dzien-1",
+      "attachment_page_url": "http://polishabroad.co.uk/play-poland-festival-w-derrylondonderry/dobry-dzien-1/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/364",
+      "uploaded": "2016-10-22T17:56:27",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/play-poland-festival-w-derrylondonderry/",
+          "title": "Play Poland Festival w Derry~Londonderry",
+          "published": "2016-10-22T17:46:05"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "images/2016/play-poland-festival-w-derry-londonderry/dobry-dzien-1--wp364.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2016/10/Dobry-dzień-1.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2016/10/Dobry-dzie%C5%84-1.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 67232,
+      "width": 1280,
+      "height": 720,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "787a43449cf50c1cb89949a90c79ebd497e72d007f871b22d0592260e49a3dfa",
+      "classification": "photograph",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": [],
+      "description": "Black-and-white stage-performance photograph published with the Play Poland Festival article."
+    },
+    {
+      "wordpress_media_id": 360,
+      "source_title": "pass-poszukuje-nauczyciela",
+      "attachment_page_url": "http://polishabroad.co.uk/praca-w-pass/pass-poszukuje-nauczyciela/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/360",
+      "uploaded": "2016-10-22T17:22:21",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/praca-w-pass/",
+          "title": "Praca w PASS",
+          "published": "2016-10-22T17:22:29"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2016/praca-w-pass/pass-poszukuje-nauczyciela--wp360.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2016/10/PASS-poszukuje-nauczyciela.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2016/10/PASS-poszukuje-nauczyciela.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 157805,
+      "width": 1044,
+      "height": 782,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "8fe2ad7f3eed59bbfc966dd5323d28b3b1590bf8cf8fc948ec31542dc4fd6b0e",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 344,
+      "source_title": "Polish Embassy fb concern",
+      "attachment_page_url": "http://polishabroad.co.uk/przestepstwa-na-tle-rasowym-dostepna-pomoc/polish-embassy-fb-concern/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/344",
+      "uploaded": "2016-06-28T10:12:41",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/przestepstwa-na-tle-rasowym-dostepna-pomoc/",
+          "title": "Przestępstwa na tle rasowym – dostępna pomoc",
+          "published": "2016-06-28T10:12:51"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2016/przestepstwa-na-tle-rasowym-dostepna-pomoc/polish-embassy-fb-concern--wp344.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2016/06/Polish-Embassy-fb-concern.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2016/06/Polish-Embassy-fb-concern.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 19438,
+      "width": 435,
+      "height": 293,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "a6f209f8ba4c459d32189f8e20f5ff96817cc2f0775fce9d038399d878d8c10d",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 293,
+      "source_title": "spring festival",
+      "attachment_page_url": "http://polishabroad.co.uk/spring-festival/spring-festival/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/293",
+      "uploaded": "2016-03-15T10:35:43",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/spring-festival/",
+          "title": "SPRING FESTIVAL!",
+          "published": "2016-03-15T10:35:51"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2016/spring-festival/spring-festival--wp293.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2016/03/spring-festival.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2016/03/spring-festival.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 89146,
+      "width": 502,
+      "height": 541,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "e7121fe7e98b116f4c31f225bc5917e69409f8dac2d9f236a9d7b87fbb8cb26c",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 368,
+      "source_title": "paczka",
+      "attachment_page_url": "http://polishabroad.co.uk/szlachetna-paczka/paczka/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/368",
+      "uploaded": "2016-11-22T22:28:38",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/szlachetna-paczka/",
+          "title": "Szlachetna Paczka",
+          "published": "2016-11-22T22:28:48"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2016/szlachetna-paczka/paczka--wp368.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2016/11/paczka.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2016/11/paczka.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 22498,
+      "width": 437,
+      "height": 118,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "1e8831bd1bfda1c951632267aca691ba7af9a427dc5492e9ad6ff05da7fe748b",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 297,
+      "source_title": "easter 1",
+      "attachment_page_url": "http://polishabroad.co.uk/wesolych-swiat-wielkanocnych/easter-1/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/297",
+      "uploaded": "2016-03-27T15:37:09",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/wesolych-swiat-wielkanocnych/",
+          "title": "Wesołych Świąt Wielkanocnych!",
+          "published": "2016-03-27T15:37:18"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2016/wesoych-swiat-wielkanocnych/easter-1--wp297.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2016/03/easter-1.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2016/03/easter-1.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 14329,
+      "width": 259,
+      "height": 194,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "86a564f1c917e73d7e582dbc04b07ce0780f85d1920793874b9e482519a9894c",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 286,
+      "source_title": "nicem logo master vector",
+      "attachment_page_url": "http://polishabroad.co.uk/zarejestruj-sie-zapytaj-zaglosuj/nicem-logo-master-vector/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/286",
+      "uploaded": "2016-03-09T16:32:26",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/zarejestruj-sie-zapytaj-zaglosuj/",
+          "title": "Zarejestruj się *** Zapytaj *** Zagłosuj",
+          "published": "2016-03-09T16:33:02"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2016/zarejestruj-sie-zapytaj-zagosuj/nicem-logo-master-vector--wp286.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2016/03/Nicem_logo.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2016/03/Nicem_logo.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 95724,
+      "width": 1365,
+      "height": 561,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "94c18207e9abe9ddd79991a5c878942473a222587457bb6a9ad5aee2a9c41db3",
+      "classification": "logo-or-funder-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 287,
+      "source_title": "NICEM north west for docs",
+      "attachment_page_url": "http://polishabroad.co.uk/zarejestruj-sie-zapytaj-zaglosuj/nicem-north-west-for-docs/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/287",
+      "uploaded": "2016-03-09T16:32:52",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/zarejestruj-sie-zapytaj-zaglosuj/",
+          "title": "Zarejestruj się *** Zapytaj *** Zagłosuj",
+          "published": "2016-03-09T16:33:02"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2016/zarejestruj-sie-zapytaj-zagosuj/nicem-north-west-for-docs--wp287.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2016/03/NICEM-north-west-for-docs.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2016/03/NICEM-north-west-for-docs.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 52321,
+      "width": 398,
+      "height": 198,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "aa0811adebe2e54f05cacd3f06396adfa4ac4675ad2b0c8f1dfd8dd30f2d3462",
+      "classification": "logo-or-funder-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 277,
+      "source_title": "directions nicem",
+      "attachment_page_url": "http://polishabroad.co.uk/zmiana-lokalizacji-zajec-pass-w-dniach-3001-oraz-0602/directions-nicem/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/277",
+      "uploaded": "2016-01-27T19:01:14",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/zmiana-lokalizacji-zajec-pass-w-dniach-3001-oraz-0602/",
+          "title": "ZMIANA LOKALIZACJI ZAJĘĆ PASS W DNIU 27/2/2016",
+          "published": "2016-01-27T19:01:43"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2016/zmiana-lokalizacji-zajec-pass-w-dniu-27-2-2016/directions-nicem--wp277.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2016/01/directions-nicem.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2016/01/directions-nicem.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 92632,
+      "width": 907,
+      "height": 561,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "0b64dde8a0a15f81d32a824f8dc0fbc980b97ac73388861c0c128368f546c114",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 278,
+      "source_title": "directions nicem2",
+      "attachment_page_url": "http://polishabroad.co.uk/zmiana-lokalizacji-zajec-pass-w-dniach-3001-oraz-0602/directions-nicem2/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/278",
+      "uploaded": "2016-01-27T19:01:33",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/zmiana-lokalizacji-zajec-pass-w-dniach-3001-oraz-0602/",
+          "title": "ZMIANA LOKALIZACJI ZAJĘĆ PASS W DNIU 27/2/2016",
+          "published": "2016-01-27T19:01:43"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2016/zmiana-lokalizacji-zajec-pass-w-dniu-27-2-2016/directions-nicem2--wp278.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2016/01/directions-nicem2.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2016/01/directions-nicem2.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 87555,
+      "width": 601,
+      "height": 374,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "539bd2a896e49f9abeeff957978e65459c9b0841712d62fc3c43d82cad8c98e9",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 414,
+      "source_title": "Eng ver",
+      "attachment_page_url": "http://polishabroad.co.uk/eng-ver/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/414",
+      "uploaded": "2017-12-05T22:01:50",
+      "source_pages": [],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2017/media-library/eng-ver--wp414.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2017/12/Eng-ver-.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2017/12/Eng-ver-.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 446432,
+      "width": 967,
+      "height": 1257,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "35839fd8b9480e8cfc7b852f6034bc3b6c1a063726c83b0a847dd64f8e3f14a9",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 372,
+      "source_title": "odwolane zajecia",
+      "attachment_page_url": "http://polishabroad.co.uk/odwolane-zajecia-w-dniu-14012017/odwolane-zajecia/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/372",
+      "uploaded": "2017-01-12T19:15:52",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/odwolane-zajecia-w-dniu-14012017/",
+          "title": "ODWOŁANE ZAJĘCIA W DNIU 14/01/2017",
+          "published": "2017-01-12T19:15:57"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2017/odwoane-zajecia-w-dniu-14-01-2017/odwolane-zajecia--wp372.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2017/01/odwolane-zajecia.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2017/01/odwolane-zajecia.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 116944,
+      "width": 730,
+      "height": 467,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "a7b984f9847aeff5ccef3ee20a7a48d13c1c034760c7361e7360aa1f0b8fe97a",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 393,
+      "source_title": "kliniki",
+      "attachment_page_url": "http://polishabroad.co.uk/392/kliniki/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/393",
+      "uploaded": "2017-04-13T21:00:21",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/392/",
+          "title": "Ogłoszenie grzecznościowe Migrant Centre NI",
+          "published": "2017-04-13T21:00:25"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2017/ogoszenie-grzecznosciowe-migrant-centre-ni/kliniki--wp393.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2017/04/kliniki.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2017/04/kliniki.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 71479,
+      "width": 949,
+      "height": 585,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "5cbd9885bcd5a33f692ca3bb18c06bf3035ae251b9d8d654d9def62a15ce9533",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 390,
+      "source_title": "easter msze",
+      "attachment_page_url": "http://polishabroad.co.uk/swiecenie-pokarmow-i-msze-swiete-w-jezyku-polskim/easter-msze/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/390",
+      "uploaded": "2017-04-13T20:59:11",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/swiecenie-pokarmow-i-msze-swiete-w-jezyku-polskim/",
+          "title": "Święcenie pokarmów i msze święte w języku polskim",
+          "published": "2017-04-13T20:59:17"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2017/swiecenie-pokarmow-i-msze-swiete-w-jezyku-polskim/easter-msze--wp390.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2017/04/easter-msze.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2017/04/easter-msze.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 151289,
+      "width": 625,
+      "height": 625,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "e8819297a645fffdc8b64dffe888fb67d12520ac7d8e50cdf9da765c70a2f13e",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 412,
+      "source_title": "Zaproszenie z logo",
+      "attachment_page_url": "http://polishabroad.co.uk/zapraszamy-2/zaproszenie-z-logo/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/412",
+      "uploaded": "2017-12-05T21:59:37",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/zapraszamy-2/",
+          "title": "Zapraszamy!",
+          "published": "2017-12-05T22:00:25"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2017/zapraszamy/zaproszenie-z-logo--wp412.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2017/12/Zaproszenie-z-logo.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2017/12/Zaproszenie-z-logo.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 462635,
+      "width": 979,
+      "height": 1269,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "f5ac7e657e18361504adf9684a32794485db1a254b70516b69389ce42d76710a",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 424,
+      "source_title": "AGM PA 2108",
+      "attachment_page_url": "http://polishabroad.co.uk/annual-general-meeting-2/agm-pa-2108/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/424",
+      "uploaded": "2018-01-31T10:24:30",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/annual-general-meeting-2/",
+          "title": "Annual General Meeting",
+          "published": "2018-01-01T10:24:08"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2018/annual-general-meeting/agm-pa-2108--wp424.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2018/01/AGM-PA-2108.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2018/01/AGM-PA-2108.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 548115,
+      "width": 829,
+      "height": 1253,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "246b93e5de0c3834935a3fe5713902e1ba1f8c6bad595b46116dfda09300561f",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 445,
+      "source_title": "fundatorzy",
+      "attachment_page_url": "http://polishabroad.co.uk/polish-abroad/fundatorzy/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/445",
+      "uploaded": "2018-05-04T11:21:02",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad/",
+          "title": "Polish Abroad",
+          "published": "2015-01-27T21:08:38"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2018/polish-abroad/fundatorzy--wp445.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/01/fundatorzy.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/01/fundatorzy.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 4813,
+      "width": 1238,
+      "height": 204,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "7de5853521153f8c0785e808b0cca26d3806fead3f217a535185787f302deb85",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 446,
+      "source_title": "fundatorzy",
+      "attachment_page_url": "http://polishabroad.co.uk/polish-abroad/fundatorzy-2/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/446",
+      "uploaded": "2018-05-04T11:23:09",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad/",
+          "title": "Polish Abroad",
+          "published": "2015-01-27T21:08:38"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2018/polish-abroad/fundatorzy--wp446.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/01/fundatorzy.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/01/fundatorzy.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 17855,
+      "width": 895,
+      "height": 121,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "c2a6f08ebf1fd8ae03d4f465a46250fc3ab7172a227270930c3f5ff0571373a6",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 444,
+      "source_title": "o nas",
+      "attachment_page_url": "http://polishabroad.co.uk/polish-abroad/o-nas/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/444",
+      "uploaded": "2018-05-04T11:17:53",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad/",
+          "title": "Polish Abroad",
+          "published": "2015-01-27T21:08:38"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2018/polish-abroad/o-nas--wp444.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/01/o-nas.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/01/o-nas.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 89251,
+      "width": 1144,
+      "height": 138,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "f0bbf31fe9f6535702c0dc5affb4d972c29497e92efb78f41eff9c86d507fc74",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 432,
+      "source_title": "Untitled design",
+      "attachment_page_url": "http://polishabroad.co.uk/wesolego-alleluja/untitled-design/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/432",
+      "uploaded": "2018-03-29T14:36:39",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/wesolego-alleluja/",
+          "title": "Wesołego Alleluja!",
+          "published": "2018-03-26T14:26:23"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2018/wesoego-alleluja/untitled-design--wp432.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2018/03/Untitled-design.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2018/03/Untitled-design.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 2572115,
+      "width": 1920,
+      "height": 1080,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "8161241ce85b1816e1fbdd9cce63a493f79d62ac60309b0a6b3e4a40706e1aa2",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": [],
+      "description": "Decorative Easter image of coloured eggs, published with a seasonal greeting; retained among supporting illustrations rather than event photographs."
+    },
+    {
+      "wordpress_media_id": 472,
+      "source_title": "Polish Abroad Zaprasza na_",
+      "attachment_page_url": "http://polishabroad.co.uk/intercultural-childrens-day/polish-abroad-zaprasza-na_/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/472",
+      "uploaded": "2019-03-07T21:26:55",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/intercultural-childrens-day/",
+          "title": "Intercultural Children’s Day",
+          "published": "2019-03-07T21:27:26"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2019/intercultural-childrens-day/polish-abroad-zaprasza-na--wp472.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2019/03/Polish-Abroad-Zaprasza-na_.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2019/03/Polish-Abroad-Zaprasza-na_.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 181345,
+      "width": 940,
+      "height": 788,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "252143b6b555014c44f4be0cd266db81997ae474cb50759b528b5e8ca9da3da2",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 473,
+      "source_title": "Polish Abroad Zaprasza na_-2",
+      "attachment_page_url": "http://polishabroad.co.uk/intercultural-childrens-day/polish-abroad-zaprasza-na_-2/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/473",
+      "uploaded": "2019-03-07T21:27:12",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/intercultural-childrens-day/",
+          "title": "Intercultural Children’s Day",
+          "published": "2019-03-07T21:27:26"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2019/intercultural-childrens-day/polish-abroad-zaprasza-na-2--wp473.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2019/03/Polish-Abroad-Zaprasza-na_-2.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2019/03/Polish-Abroad-Zaprasza-na_-2.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 188386,
+      "width": 940,
+      "height": 788,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "64189d2e4df3527bf23a16e2842e5877b8a5ad8ecc4f42fe4544fbcfb88910fc",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 455,
+      "source_title": ">>>KLIKNIJ TUTAJ I POBIEŻ<<<",
+      "attachment_page_url": "http://polishabroad.co.uk/kalendarz-zajec-szkolnych/kalendarz-szkolny-pass-2018-2019/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/455",
+      "uploaded": "2019-01-16T13:23:24",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/kalendarz-zajec-szkolnych/",
+          "title": "Kalendarz Zajęć Szkolnych",
+          "published": "2019-01-16T13:25:03"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2019/kalendarz-zajec-szkolnych/kliknij-tutaj-i-pobiez--wp455.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2019/01/kalendarz-szkolny-PASS-2018-2019.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2019/01/kalendarz-szkolny-PASS-2018-2019.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 76965,
+      "width": 1098,
+      "height": 748,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "18ddab3630e143dd4471bef33302c05a72a3a2b5753d795472b9ab94a748bda8",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 460,
+      "source_title": "You’re invited to",
+      "attachment_page_url": "http://polishabroad.co.uk/polish-abroad-agm/youre-invited-to/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/460",
+      "uploaded": "2019-01-16T13:37:51",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad-agm/",
+          "title": "Polish Abroad AGM",
+          "published": "2018-12-16T13:30:01"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2019/polish-abroad-agm/youre-invited-to--wp460.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2018/12/Youre-invited-to.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2018/12/Youre-invited-to.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 58204,
+      "width": 940,
+      "height": 788,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "c4756bd9b2dd1ac1637b77d47823bb8fea7b4c332612e225c5b159f450b7c3b7",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 479,
+      "source_title": "1",
+      "attachment_page_url": "http://polishabroad.co.uk/rozpoczecie-roku-szkolnego-2019-2020-w-nowej-lokalizacji/attachment/1/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/479",
+      "uploaded": "2019-09-01T12:11:03",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/rozpoczecie-roku-szkolnego-2019-2020-w-nowej-lokalizacji/",
+          "title": "Rozpoczęcie Roku Szkolnego 2019/2020 – w nowej lokalizacji!",
+          "published": "2019-09-01T12:11:11"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2019/rozpoczecie-roku-szkolnego-2019-2020-w-nowej-lokalizacji/1--wp479.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2019/09/1.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2019/09/1.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 156595,
+      "width": 559,
+      "height": 397,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "ff86487504f9666182db5deeaeba26cd80a44836ed6d6b968cd52bc8091cae07",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 478,
+      "source_title": "3",
+      "attachment_page_url": "http://polishabroad.co.uk/rozpoczecie-roku-szkolnego-2019-2020-w-nowej-lokalizacji/attachment/3/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/478",
+      "uploaded": "2019-09-01T12:10:46",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/rozpoczecie-roku-szkolnego-2019-2020-w-nowej-lokalizacji/",
+          "title": "Rozpoczęcie Roku Szkolnego 2019/2020 – w nowej lokalizacji!",
+          "published": "2019-09-01T12:11:11"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2019/rozpoczecie-roku-szkolnego-2019-2020-w-nowej-lokalizacji/3--wp478.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2019/09/3.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2019/09/3.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 121767,
+      "width": 559,
+      "height": 397,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "ce89ee712d3df6f53483386fec13aef1b439ebf81d375f727f2f5c9c8670d51b",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 491,
+      "source_title": "Rozpoczęcie Roku Szkolnego",
+      "attachment_page_url": "http://polishabroad.co.uk/rozpoczecie-roku-szkolnego-2020-2021/rozpocze%cc%a8cie-roku-szkolnego/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/491",
+      "uploaded": "2020-09-11T20:08:45",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/rozpoczecie-roku-szkolnego-2020-2021/",
+          "title": "Rozpoczęcie Roku Szkolnego 2020/2021",
+          "published": "2020-09-11T20:08:53"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2020/rozpoczecie-roku-szkolnego-2020-2021/rozpoczecie-roku-szkolnego--wp491.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2020/09/Rozpoczęcie-Roku-Szkolnego.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2020/09/Rozpocze%CC%A8cie-Roku-Szkolnego.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 248695,
+      "width": 560,
+      "height": 400,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "f4a9d5cc8c74d65d8d1c0d783396313c394f3cba1b3a5e95e8e3ecdbb529286e",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 511,
+      "source_title": "7",
+      "attachment_page_url": "http://polishabroad.co.uk/polish-abroad/attachment/7/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/511",
+      "uploaded": "2022-08-01T17:09:34",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad/",
+          "title": "Polish Abroad",
+          "published": "2015-01-27T21:08:38"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2022/polish-abroad/7--wp511.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2022/08/7.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2022/08/7.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 6233,
+      "width": 200,
+      "height": 200,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "85497028b1fbaf8fa42b433d0a0361f228844392f9b81d2cd99b57a7bd52915e",
+      "classification": "logo-or-funder-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 512,
+      "source_title": "8",
+      "attachment_page_url": "http://polishabroad.co.uk/polish-abroad/attachment/8/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/512",
+      "uploaded": "2022-08-01T17:10:06",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad/",
+          "title": "Polish Abroad",
+          "published": "2015-01-27T21:08:38"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2022/polish-abroad/8--wp512.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2022/08/8.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2022/08/8.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 9825,
+      "width": 200,
+      "height": 200,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "4881e8a1fe3cc0f418aaeb1e73de18957a2f8bea57eaef92c82e0744aaa96ecf",
+      "classification": "logo-or-funder-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 510,
+      "source_title": "9",
+      "attachment_page_url": "http://polishabroad.co.uk/polish-abroad/attachment/9/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/510",
+      "uploaded": "2022-08-01T17:08:12",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad/",
+          "title": "Polish Abroad",
+          "published": "2015-01-27T21:08:38"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2022/polish-abroad/9--wp510.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2022/08/9.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2022/08/9.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 9050,
+      "width": 200,
+      "height": 200,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "3f514388d26622d864a65cd072aa1ee29d066f5e98c6572aae32aa9bb828f97b",
+      "classification": "logo-or-funder-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 523,
+      "source_title": "Annual General Meeting 04022022 @8pm via ZOOM-3",
+      "attachment_page_url": "http://polishabroad.co.uk/agm-2/annual-general-meeting-04022022-8pm-via-zoom-3/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/523",
+      "uploaded": "2024-01-17T21:10:36",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/agm-2/",
+          "title": "AGM",
+          "published": "2024-01-17T21:10:48"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2024/agm/annual-general-meeting-04022022-8pm-via-zoom-3--wp523.png",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2024/01/Annual-General-Meeting-04022022-@8pm-via-ZOOM-3.png",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2024/01/Annual-General-Meeting-04022022-@8pm-via-ZOOM-3.png",
+      "retrieved_on": "2026-12-11",
+      "bytes": 175403,
+      "width": 940,
+      "height": 788,
+      "mime_type": "image/png",
+      "image_format": "PNG",
+      "sha256": "d8e46048c874aa2f480987e43abb0b04e90bce871f73e37aa247323b15f5f9ab",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 222,
+      "source_title": "bus szkolny",
+      "attachment_page_url": "http://polishabroad.co.uk/bus-szkolny/bus-szkolny/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/222",
+      "uploaded": "2015-09-10T18:43:17",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/bus-szkolny/",
+          "title": "Bus szkolny",
+          "published": "2015-09-10T18:44:16"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/bus-szkolny/bus-szkolny--wp222.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/09/bus-szkolny.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/09/bus-szkolny.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 27820,
+      "width": 481,
+      "height": 396,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "49dc675c2fb78dfcc30f212eb16c74ec0e11d6e24fd2b44e20e02a2c508cbf09",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 254,
+      "source_title": "0001 male",
+      "attachment_page_url": "http://polishabroad.co.uk/kurs-filip/0001-male/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/254",
+      "uploaded": "2015-12-07T20:51:39",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/kurs-filip/",
+          "title": "Kurs “Filip”",
+          "published": "2015-12-07T20:51:57"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/kurs-filip/0001-male--wp254.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/12/0001-male.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/12/0001-male.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 181118,
+      "width": 500,
+      "height": 707,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "6386b808e88c36190371cd9b7a9fa5f92d0fb027f30aefcb811e809f6489cb98",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 109,
+      "source_title": "11108368_910775725633050_4773730328524555872_n",
+      "attachment_page_url": "http://polishabroad.co.uk/11108368_910775725633050_4773730328524555872_n/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/109",
+      "uploaded": "2015-07-22T23:09:46",
+      "source_pages": [],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "images/2015/media-library/11108368-910775725633050-4773730328524555872-n--wp109.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/07/11108368_910775725633050_4773730328524555872_n-e1437607313511.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/07/11108368_910775725633050_4773730328524555872_n-e1437607313511.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 158253,
+      "width": 960,
+      "height": 597,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "2b899ad05f2e0b0248e1aab425bd9b538dea123bb500a8b9fa502c10e5d6acb0",
+      "classification": "photograph",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": [],
+      "description": "Outdoor group photograph from a public media-library record; current published-page placement was not established."
+    },
+    {
+      "wordpress_media_id": 54,
+      "source_title": "46726_410960935656994_1584134610_n – Copy",
+      "attachment_page_url": "http://polishabroad.co.uk/46726_410960935656994_1584134610_n-copy/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/54",
+      "uploaded": "2015-02-15T22:43:35",
+      "source_pages": [],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "images/2015/media-library/46726-410960935656994-1584134610-n-copy--wp54.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/46726_410960935656994_1584134610_n-Copy.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/46726_410960935656994_1584134610_n-Copy.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 226845,
+      "width": 960,
+      "height": 540,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "ec7efe8f2248bcf7efd100495c4337415ed280b0064d3e90c63d061a04d22952",
+      "classification": "photograph",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": [],
+      "description": "Angling photograph from a public media-library record; current published-page placement was not established."
+    },
+    {
+      "wordpress_media_id": 52,
+      "source_title": "Agnieszka Marusarz (1)",
+      "attachment_page_url": "http://polishabroad.co.uk/agnieszka-marusarz-1/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/52",
+      "uploaded": "2015-02-15T22:30:01",
+      "source_pages": [],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "images/2015/media-library/agnieszka-marusarz-1--wp52.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/Agnieszka-Marusarz-1.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/Agnieszka-Marusarz-1.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 4006146,
+      "width": 4965,
+      "height": 3110,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "9e1348af26aaee9e74338674eb1ebaca7f86097d2e6ae8de1d30c4aebee4ea3b",
+      "classification": "photograph",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": [],
+      "description": "Urban evening photograph from a public media-library record; current published-page placement was not established."
+    },
+    {
+      "wordpress_media_id": 117,
+      "source_title": "cover pa",
+      "attachment_page_url": "http://polishabroad.co.uk/cover-pa/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/117",
+      "uploaded": "2015-07-23T09:08:15",
+      "source_pages": [],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "images/2015/media-library/cover-pa--wp117.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/07/cover-pa.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/07/cover-pa.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 442607,
+      "width": 1440,
+      "height": 895,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "701c8987e102ba42746f8af11d4f17ac493dd19c756e46fd0d32ccf123e07358",
+      "classification": "photograph",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": [],
+      "description": "Outdoor group photograph from a public media-library record; current published-page placement was not established."
+    },
+    {
+      "wordpress_media_id": 4,
+      "source_title": "Ireland-Sightseeing",
+      "attachment_page_url": "http://polishabroad.co.uk/ireland-sightseeing/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/4",
+      "uploaded": "2015-01-14T00:12:37",
+      "source_pages": [],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "images/2015/media-library/ireland-sightseeing--wp4.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/01/Ireland-Sightseeing.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/01/Ireland-Sightseeing.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 538278,
+      "width": 1920,
+      "height": 1080,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "716a9fc23330c21b615481daffdf5693d9c81748837cbd23f4e979568e15a522",
+      "classification": "photograph",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": [],
+      "description": "Castle and landscape photograph from a public media-library record; current published-page placement was not established."
+    },
+    {
+      "wordpress_media_id": 53,
+      "source_title": "P1010259",
+      "attachment_page_url": "http://polishabroad.co.uk/p1010259/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/53",
+      "uploaded": "2015-02-15T22:42:40",
+      "source_pages": [],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "images/2015/media-library/p1010259--wp53.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/P1010259-e1424040708735.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/P1010259-e1424040708735.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 399380,
+      "width": 1400,
+      "height": 1050,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "fcec95209a8b9f12a68c47448ce45228fc28274d1e65a9c1c71972db81aad4a9",
+      "classification": "photograph",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": [],
+      "description": "Outdoor community group and anniversary-cake photograph from a public media-library record."
+    },
+    {
+      "wordpress_media_id": 55,
+      "source_title": "slider pass",
+      "attachment_page_url": "http://polishabroad.co.uk/slider-pass/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/55",
+      "uploaded": "2015-02-15T22:54:47",
+      "source_pages": [],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "images/2015/media-library/slider-pass--wp55.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/slider-pass.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/slider-pass.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 475377,
+      "width": 1400,
+      "height": 699,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "4e9c715f3e861edaf4a0102dac6f3abcd295afbfd9d133f7ba3b3413d0080aea",
+      "classification": "photograph",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": [],
+      "description": "Outdoor community group and anniversary-cake photograph from a public media-library record."
+    },
+    {
+      "wordpress_media_id": 185,
+      "source_title": "Holywell building 2",
+      "attachment_page_url": "http://polishabroad.co.uk/nowy-adres-new-address-of-polish-abroad/holywell-building-2/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/185",
+      "uploaded": "2015-09-01T09:16:18",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/nowy-adres-new-address-of-polish-abroad/",
+          "title": "Nowy adres / New address of Polish Abroad",
+          "published": "2015-09-01T09:17:09"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "images/2015/nowy-adres-new-address-of-polish-abroad/holywell-building-2--wp185.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/09/Holywell-building-2-e1441099007183.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/09/Holywell-building-2-e1441099007183.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 51055,
+      "width": 300,
+      "height": 200,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "f7604bf3a6e76a48cd5185f10c71afcb7f76694503c9e62498cba8aa24dc6db5",
+      "classification": "photograph",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": [],
+      "description": "Holywell building photograph published with the organisation's new-address announcement."
+    },
+    {
+      "wordpress_media_id": 235,
+      "source_title": "CR-week",
+      "attachment_page_url": "http://polishabroad.co.uk/pokaz-filmu-film-screening/cr-week/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/235",
+      "uploaded": "2015-09-21T21:00:16",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/pokaz-filmu-film-screening/",
+          "title": "Pokaz filmu / Film screening",
+          "published": "2015-09-21T21:00:31"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/pokaz-filmu-film-screening/cr-week--wp235.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/09/CR-week.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/09/CR-week.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 56805,
+      "width": 600,
+      "height": 308,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "b10351906aad738cb0d64e6d8c9227e93a324da61bcd35cc821c4ddbc24fe97e",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 243,
+      "source_title": "psni",
+      "attachment_page_url": "http://polishabroad.co.uk/police-is-recruiting-praca-w-policji/psni/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/243",
+      "uploaded": "2015-09-29T08:51:40",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/police-is-recruiting-praca-w-policji/",
+          "title": "Police is recruiting / Praca w policji",
+          "published": "2015-09-29T08:51:52"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/police-is-recruiting-praca-w-policji/psni--wp243.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/09/psni.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/09/psni.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 11074,
+      "width": 225,
+      "height": 225,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "778ff8ba9bd75a3f801bf5176e5d99d2ddac885ea565eb33572f92e733184849",
+      "classification": "logo-or-funder-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 110,
+      "source_title": "images",
+      "attachment_page_url": "http://polishabroad.co.uk/polish-abroad/policies-and-procedures/images/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/110",
+      "uploaded": "2015-07-22T23:31:47",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad/policies-and-procedures/",
+          "title": "Policies and procedures",
+          "published": "2015-07-22T23:37:11"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/policies-and-procedures/images--wp110.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/07/images-e1437608055586.jpeg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/07/images-e1437608055586.jpeg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 6280,
+      "width": 170,
+      "height": 113,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "81bcf388a8af05849f697d96e2beb30ee18ccf6654861d4823ea68b759ee29c9",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 25,
+      "source_title": "PASS 1 very small",
+      "attachment_page_url": "http://polishabroad.co.uk/polish-abroad-saturday-school/pass-1-very-small/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/25",
+      "uploaded": "2015-02-06T21:49:34",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad-saturday-school/",
+          "title": "Polish Abroad Saturday School",
+          "published": "2015-02-06T21:49:42"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/polish-abroad-saturday-school/pass-1-very-small--wp25.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/PASS-1-very-small.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/PASS-1-very-small.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 11172,
+      "width": 249,
+      "height": 74,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "f8f7e0e5890c205beec9af7c27ae0569942ad3cbfbb596d5bcc181c0d527b3fd",
+      "classification": "logo-or-funder-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 257,
+      "source_title": "swieta na fb i www",
+      "attachment_page_url": "http://polishabroad.co.uk/swiatecznie-w-pass/swieta-na-fb-i-www/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/257",
+      "uploaded": "2015-12-09T16:55:47",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/swiatecznie-w-pass/",
+          "title": "Świątecznie w PASS",
+          "published": "2015-12-09T16:56:52"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/swiatecznie-w-pass/swieta-na-fb-i-www--wp257.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/12/swieta-na-fb-i-www.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/12/swieta-na-fb-i-www.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 104789,
+      "width": 838,
+      "height": 549,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "497657a8192a116bc35999062f0045e3462878d10f4a2078f1938346fe8a6533",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 57,
+      "source_title": "info event pl www",
+      "attachment_page_url": "http://polishabroad.co.uk/wedkarskie-spotkanie-informacyjne/info-event-pl-www/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/57",
+      "uploaded": "2015-02-15T23:11:18",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/wedkarskie-spotkanie-informacyjne/",
+          "title": "Wędkarskie spotkanie informacyjne",
+          "published": "2015-02-15T23:11:26"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2015/wedkarskie-spotkanie-informacyjne/info-event-pl-www--wp57.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/info-event-pl-www.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2015/02/info-event-pl-www.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 63814,
+      "width": 499,
+      "height": 353,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "f097aa23fa9ee9cb2c106b1ba02ed194d0203d27d03a13a719680777312c9341",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 273,
+      "source_title": "Slide1",
+      "attachment_page_url": "http://polishabroad.co.uk/annual-general-meeting/slide1/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/273",
+      "uploaded": "2016-01-19T01:09:26",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/annual-general-meeting/",
+          "title": "Annual General Meeting",
+          "published": "2016-01-19T01:10:13"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2016/annual-general-meeting/slide1--wp273.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2016/01/Slide1-e1453165793964.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2016/01/Slide1-e1453165793964.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 25079,
+      "width": 500,
+      "height": 281,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "622c93b4fe47c390ec36e648a06d6c159be7ad152c5f27531a893695dc8164b4",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 356,
+      "source_title": "14480493_525601327632949_7847347601216027893_o",
+      "attachment_page_url": "http://polishabroad.co.uk/darmowy-kurs-angielskiego/14480493_525601327632949_7847347601216027893_o/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/356",
+      "uploaded": "2016-09-29T21:01:46",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/darmowy-kurs-angielskiego/",
+          "title": "Darmowy kurs angielskiego",
+          "published": "2016-09-29T21:01:54"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2016/darmowy-kurs-angielskiego/14480493-525601327632949-7847347601216027893-o--wp356.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2016/09/14480493_525601327632949_7847347601216027893_o.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2016/09/14480493_525601327632949_7847347601216027893_o.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 51775,
+      "width": 1280,
+      "height": 720,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "073723514eb1d62b009eac138e46d5a46273ae56072b476e828a743e5c0e88ec",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 350,
+      "source_title": "14479607_525586717634410_7460342044671819402_n",
+      "attachment_page_url": "http://polishabroad.co.uk/grupa-mam-z-dziecmi/14479607_525586717634410_7460342044671819402_n/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/350",
+      "uploaded": "2016-09-29T20:55:54",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/grupa-mam-z-dziecmi/",
+          "title": "Grupa mam z dziećmi!",
+          "published": "2016-09-29T20:56:29"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2016/grupa-mam-z-dziecmi/14479607-525586717634410-7460342044671819402-n--wp350.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2016/09/14479607_525586717634410_7460342044671819402_n.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2016/09/14479607_525586717634410_7460342044671819402_n.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 98174,
+      "width": 793,
+      "height": 834,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "ff69673e4307b7f981605409e963f5c01e5935a66cab35555ae3926057c9792b",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 338,
+      "source_title": "P1020494",
+      "attachment_page_url": "http://polishabroad.co.uk/koniec-roku-szkolnego-w-pass/p1020494/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/338",
+      "uploaded": "2016-06-18T21:33:51",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/koniec-roku-szkolnego-w-pass/",
+          "title": "Koniec Roku Szkolnego w PASS",
+          "published": "2016-06-18T21:34:09"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "images/2016/koniec-roku-szkolnego-w-pass/p1020494--wp338.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2016/06/P1020494.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2016/06/P1020494.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 1255826,
+      "width": 2516,
+      "height": 1197,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "5502ae476a781d5df729c3f4359b2f9ed8ec813cf54ced6e8a97daa690efc08b",
+      "classification": "photograph",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": [],
+      "description": "Indoor group photograph published with the Saturday School end-of-year article."
+    },
+    {
+      "wordpress_media_id": 323,
+      "source_title": "domestic violence",
+      "attachment_page_url": "http://polishabroad.co.uk/przemoc-domowa-jako-przestepstwo-oraz-program-ujawniania-przemocy-domowej-konsultacje/domestic-violence/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/323",
+      "uploaded": "2016-05-03T16:51:46",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/przemoc-domowa-jako-przestepstwo-oraz-program-ujawniania-przemocy-domowej-konsultacje/",
+          "title": "Przemoc domowa jako przestępstwo oraz program ujawniania przemocy domowej — konsultacje",
+          "published": "2016-05-03T16:51:58"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2016/przemoc-domowa-jako-przestepstwo-oraz-program-ujawniania-przemocy/domestic-violence--wp323.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2016/05/domestic-violence.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2016/05/domestic-violence.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 20925,
+      "width": 279,
+      "height": 180,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "3b31729d4f6dac3168b442e7274690bb3042ef9741c6bf1643448383e5177b7c",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 353,
+      "source_title": "14433088_525590657634016_9172299136208734092_n",
+      "attachment_page_url": "http://polishabroad.co.uk/warsztaty-dj-skie/14433088_525590657634016_9172299136208734092_n/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/353",
+      "uploaded": "2016-09-29T20:59:38",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/warsztaty-dj-skie/",
+          "title": "Warsztaty DJ-skie !!!",
+          "published": "2016-09-29T20:59:45"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2016/warsztaty-dj-skie/14433088-525590657634016-9172299136208734092-n--wp353.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2016/09/14433088_525590657634016_9172299136208734092_n.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2016/09/14433088_525590657634016_9172299136208734092_n.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 135883,
+      "width": 758,
+      "height": 960,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "e1fb8f80a5d01aaa511db631af1a4a8c2591c03736c5ea7f2cfec1fa76fd44db",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 312,
+      "source_title": "12439415_10154066338049813_4348276154131692140_n",
+      "attachment_page_url": "http://polishabroad.co.uk/wycieczka-edukacyjna-do-lublina-i-krakowa/12439415_10154066338049813_4348276154131692140_n/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/312",
+      "uploaded": "2016-04-10T17:53:43",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/wycieczka-edukacyjna-do-lublina-i-krakowa/",
+          "title": "Wycieczka edukacyjna do Lublina i Krakowa",
+          "published": "2016-04-10T17:53:55"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "images/2016/wycieczka-edukacyjna-do-lublina-i-krakowa/12439415-10154066338049813-4348276154131692140-n--wp312.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2016/04/12439415_10154066338049813_4348276154131692140_n.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2016/04/12439415_10154066338049813_4348276154131692140_n.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 89691,
+      "width": 960,
+      "height": 720,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "6606c4d68dede05cf0ab19fd5aea27a6458e53334d8e4af087872e0eebc97b02",
+      "classification": "photograph",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": [],
+      "description": "Group photograph published with the educational trip to Lublin and Krakow article."
+    },
+    {
+      "wordpress_media_id": 305,
+      "source_title": "12376666_460579490801800_1077918711618640868_n",
+      "attachment_page_url": "http://polishabroad.co.uk/wycieczka-szkolna/12376666_460579490801800_1077918711618640868_n/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/305",
+      "uploaded": "2016-04-04T20:10:02",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/wycieczka-szkolna/",
+          "title": "Wycieczka szkolna!",
+          "published": "2016-03-22T20:09:21"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "images/2016/wycieczka-szkolna/12376666-460579490801800-1077918711618640868-n--wp305.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2016/04/12376666_460579490801800_1077918711618640868_n.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2016/04/12376666_460579490801800_1077918711618640868_n.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 14154,
+      "width": 416,
+      "height": 121,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "3c2200a20d9ce893bf1986114dca5ab3a03af7b49716b1cfeeba1338879ed9cd",
+      "classification": "photograph",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": [],
+      "description": "Photograph at W5 published with the school-trip article."
+    },
+    {
+      "wordpress_media_id": 333,
+      "source_title": "13415517_488050231388059_5807411416709970262_o",
+      "attachment_page_url": "http://polishabroad.co.uk/zakonczenie-roku-szkolnegow-pass/13415517_488050231388059_5807411416709970262_o/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/333",
+      "uploaded": "2016-06-14T20:22:24",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/zakonczenie-roku-szkolnegow-pass/",
+          "title": "Zakończenie Roku Szkolnego w PASS",
+          "published": "2016-06-14T20:22:43"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2016/zakonczenie-roku-szkolnego-w-pass/13415517-488050231388059-5807411416709970262-o--wp333.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2016/06/13415517_488050231388059_5807411416709970262_o.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2016/06/13415517_488050231388059_5807411416709970262_o.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 76186,
+      "width": 1280,
+      "height": 720,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "c2af623a07c690d7a6b9241eb248ed10e21c5c3ab834131d4904a0e7388afb2e",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 377,
+      "source_title": "w5",
+      "attachment_page_url": "http://polishabroad.co.uk/uwaga-wycieczka/w5/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/377",
+      "uploaded": "2017-01-27T18:38:18",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/uwaga-wycieczka/",
+          "title": "UWAGA! WYCIECZKA!",
+          "published": "2017-01-27T18:38:23"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2017/uwaga-wycieczka/w5--wp377.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2017/01/w5.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2017/01/w5.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 6183,
+      "width": 208,
+      "height": 116,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "4edd89786d383b61391050e7c12096b60ce5540e09e83877cd3245349f3c84d1",
+      "classification": "logo-or-funder-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 399,
+      "source_title": "Untitled",
+      "attachment_page_url": "http://polishabroad.co.uk/zapraszamy/untitled/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/399",
+      "uploaded": "2017-06-14T23:12:30",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/zapraszamy/",
+          "title": "Zapraszamy!",
+          "published": "2017-06-14T23:12:37"
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2017/zapraszamy/untitled--wp399.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2017/06/Untitled.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2017/06/Untitled.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 101701,
+      "width": 949,
+      "height": 585,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "1905fa9165eec30f7ae09a50a717bc15fb6a18737faf0d4ec6e8b01c5248a756",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 498,
+      "source_title": "Purple Modern and Neon Explore Metaverse Website-2",
+      "attachment_page_url": "http://polishabroad.co.uk/purple-modern-and-neon-explore-metaverse-website-2/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/498",
+      "uploaded": "2022-05-18T14:40:07",
+      "source_pages": [],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2022/media-library/purple-modern-and-neon-explore-metaverse-website-2--wp498.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2022/05/Purple-Modern-and-Neon-Explore-Metaverse-Website-2.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2022/05/Purple-Modern-and-Neon-Explore-Metaverse-Website-2.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 1284110,
+      "width": 6912,
+      "height": 3456,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "ea41ec99653deee973189475a075cdda701a59c82e9f6b1854ab5c0cf0eb9caf",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    },
+    {
+      "wordpress_media_id": 500,
+      "source_title": "Purple Modern and Neon Explore Metaverse Website-3",
+      "attachment_page_url": "http://polishabroad.co.uk/purple-modern-and-neon-explore-metaverse-website-3/",
+      "media_record_url": "http://polishabroad.co.uk/wp-json/wp/v2/media/500",
+      "uploaded": "2022-05-18T14:42:48",
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/",
+          "title": "Polish Abroad — homepage",
+          "published": null
+        }
+      ],
+      "source_kind": "public-wordpress-media-record",
+      "local_file": "graphics/2022/polish-abroad-homepage/purple-modern-and-neon-explore-metaverse-website-3--wp500.jpg",
+      "original_url": "http://polishabroad.co.uk/wp-content/uploads/2022/05/Purple-Modern-and-Neon-Explore-Metaverse-Website-3.jpg",
+      "download_url": "http://polishabroad.co.uk/wp-content/uploads/2022/05/Purple-Modern-and-Neon-Explore-Metaverse-Website-3.jpg",
+      "retrieved_on": "2026-12-11",
+      "bytes": 1292209,
+      "width": 6912,
+      "height": 3456,
+      "mime_type": "image/jpeg",
+      "image_format": "JPEG",
+      "sha256": "105d57c8242c1d1bf9207f71a8bd564ec85148ab91c79d5fec23400429e67e21",
+      "classification": "poster-or-illustrative-graphic",
+      "classification_note": "Visually reviewed on 11 December 2026. This labels visible content, not authorship, ownership or reuse permission. No individual is identified.",
+      "attempts_before_success": []
+    }
+  ],
+  "unavailable_images": [
+    {
+      "wordpress_media_id": null,
+      "source_title": "benefits",
+      "attachment_page_url": null,
+      "media_record_url": null,
+      "uploaded": null,
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad/poradnik/praca/zasilki-i-dodatki/",
+          "title": "Zasiłki i dodatki",
+          "published": "2015-09-01T09:33:58"
+        }
+      ],
+      "source_kind": "published-page-image-link",
+      "unavailable": true,
+      "attempts": [
+        {
+          "url": "http://www.polishabroad.co.uk/wp-content/uploads/2012/01/benefits.jpg",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ]
+    },
+    {
+      "wordpress_media_id": null,
+      "source_title": "ni-card-150x150",
+      "attachment_page_url": null,
+      "media_record_url": null,
+      "uploaded": null,
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad/poradnik/praca/podatek-i-ubezpieczenie-spoleczne/",
+          "title": "Podatek i ubezpieczenie społeczne",
+          "published": "2015-09-01T09:32:13"
+        }
+      ],
+      "source_kind": "published-page-image-link",
+      "unavailable": true,
+      "attempts": [
+        {
+          "url": "http://www.polishabroad.co.uk/wp-content/uploads/2012/01/ni-card-150x150.jpg",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ]
+    },
+    {
+      "wordpress_media_id": null,
+      "source_title": "ni-card",
+      "attachment_page_url": null,
+      "media_record_url": null,
+      "uploaded": null,
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad/poradnik/praca/podatek-i-ubezpieczenie-spoleczne/",
+          "title": "Podatek i ubezpieczenie społeczne",
+          "published": "2015-09-01T09:32:13"
+        }
+      ],
+      "source_kind": "published-page-image-link",
+      "unavailable": true,
+      "attempts": [
+        {
+          "url": "http://www.polishabroad.co.uk/wp-content/uploads/2012/01/ni-card.jpg",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ]
+    },
+    {
+      "wordpress_media_id": null,
+      "source_title": "praca1-e1327358606339",
+      "attachment_page_url": null,
+      "media_record_url": null,
+      "uploaded": null,
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad/poradnik/praca/",
+          "title": "Praca",
+          "published": "2015-09-01T09:22:55"
+        }
+      ],
+      "source_kind": "published-page-image-link",
+      "unavailable": true,
+      "attempts": [
+        {
+          "url": "http://www.polishabroad.co.uk/wp-content/uploads/2012/01/praca1-e1327358606339.jpg",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ]
+    },
+    {
+      "wordpress_media_id": null,
+      "source_title": "leki",
+      "attachment_page_url": null,
+      "media_record_url": null,
+      "uploaded": null,
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad/poradnik/zdrowie/leki-na-recepte/",
+          "title": "Leki na receptę",
+          "published": "2015-08-31T16:38:30"
+        }
+      ],
+      "source_kind": "published-page-image-link",
+      "unavailable": true,
+      "attempts": [
+        {
+          "url": "http://www.polishabroad.co.uk/wp-content/uploads/2012/02/leki.jpg",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ]
+    },
+    {
+      "wordpress_media_id": null,
+      "source_title": "praca1",
+      "attachment_page_url": null,
+      "media_record_url": null,
+      "uploaded": null,
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad/poradnik/praca/",
+          "title": "Praca",
+          "published": "2015-09-01T09:22:55"
+        }
+      ],
+      "source_kind": "published-page-image-link",
+      "unavailable": true,
+      "attempts": [
+        {
+          "url": "http://www.polishabroad.co.uk/wp-content/uploads/2012/01/praca1.jpg",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ]
+    },
+    {
+      "wordpress_media_id": null,
+      "source_title": "doktor",
+      "attachment_page_url": null,
+      "media_record_url": null,
+      "uploaded": null,
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad/poradnik/zdrowie/lekarz-rodzinny-specjalista/",
+          "title": "Lekarz rodzinny / specjalista",
+          "published": "2015-08-31T16:35:45"
+        }
+      ],
+      "source_kind": "published-page-image-link",
+      "unavailable": true,
+      "attempts": [
+        {
+          "url": "http://www.polishabroad.co.uk/wp-content/uploads/2012/02/doktor.jpg",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ]
+    },
+    {
+      "wordpress_media_id": null,
+      "source_title": "nhs1",
+      "attachment_page_url": null,
+      "media_record_url": null,
+      "uploaded": null,
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad/poradnik/zdrowie/sluzba-zdrowia-nhs/",
+          "title": "Służba Zdrowia – NHS",
+          "published": "2015-08-31T16:34:04"
+        }
+      ],
+      "source_kind": "published-page-image-link",
+      "unavailable": true,
+      "attempts": [
+        {
+          "url": "http://www.polishabroad.co.uk/wp-content/uploads/2012/02/nhs1.jpg",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ]
+    },
+    {
+      "wordpress_media_id": null,
+      "source_title": "indeks1",
+      "attachment_page_url": null,
+      "media_record_url": null,
+      "uploaded": null,
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad/poradnik/edukacja/",
+          "title": "Edukacja",
+          "published": "2015-07-23T23:28:13"
+        }
+      ],
+      "source_kind": "published-page-image-link",
+      "unavailable": true,
+      "attempts": [
+        {
+          "url": "http://www.polishabroad.co.uk/wp-content/uploads/2012/01/indeks1.jpg",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ]
+    },
+    {
+      "wordpress_media_id": null,
+      "source_title": "help",
+      "attachment_page_url": null,
+      "media_record_url": null,
+      "uploaded": null,
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad/poradnik/",
+          "title": "Poradnik",
+          "published": "2015-02-22T20:37:17"
+        }
+      ],
+      "source_kind": "published-page-image-link",
+      "unavailable": true,
+      "attempts": [
+        {
+          "url": "http://www.polishabroad.co.uk/wp-content/uploads/2012/01/help.jpg",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ]
+    },
+    {
+      "wordpress_media_id": null,
+      "source_title": "indeks1-150x150",
+      "attachment_page_url": null,
+      "media_record_url": null,
+      "uploaded": null,
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad/poradnik/edukacja/",
+          "title": "Edukacja",
+          "published": "2015-07-23T23:28:13"
+        }
+      ],
+      "source_kind": "published-page-image-link",
+      "unavailable": true,
+      "attempts": [
+        {
+          "url": "http://www.polishabroad.co.uk/wp-content/uploads/2012/01/indeks1-150x150.jpg",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ]
+    },
+    {
+      "wordpress_media_id": null,
+      "source_title": "help-150x150",
+      "attachment_page_url": null,
+      "media_record_url": null,
+      "uploaded": null,
+      "source_pages": [
+        {
+          "url": "http://polishabroad.co.uk/polish-abroad/poradnik/",
+          "title": "Poradnik",
+          "published": "2015-02-22T20:37:17"
+        }
+      ],
+      "source_kind": "published-page-image-link",
+      "unavailable": true,
+      "attempts": [
+        {
+          "url": "http://www.polishabroad.co.uk/wp-content/uploads/2012/01/help-150x150.jpg",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ]
+    }
+  ]
+}

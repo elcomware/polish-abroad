@@ -1,0 +1,42 @@
+{
+  "platform": "Instagram",
+  "checked_on": "2026-12-11",
+  "official_account_url": null,
+  "status": "No official organisation account verified",
+  "images_collected": 0,
+  "organisation": "Polish Abroad, Derry/Londonderry, Northern Ireland",
+  "verification_sources": [
+    "http://polishabroad.co.uk/",
+    "http://passderry.polishabroad.co.uk/"
+  ],
+  "official_main_site_social_link_audit": "../official-website/SOURCES.json",
+  "observed_official_main_site_social_links": [
+    "https://www.facebook.com/events/913658795420140/?ref=3&ref_newsfeed_story_type=regular&action_history=null&source=3&source_newsfeed_story_type=regular",
+    "https://www.facebook.com/media/set/?set=a.468440810015668.1073741848.355572504635833&type=3",
+    "https://www.facebook.com/polish.abroadni",
+    "https://www.facebook.com/polishabroadNI/"
+  ],
+  "search_log": [
+    {
+      "engine": "system2",
+      "query": "\"Polish Abroad\" instagram",
+      "result": "No verified official organisation Instagram account in returned results."
+    },
+    {
+      "engine": "system1",
+      "query": "site:instagram.com (\"polishabroadNI\" OR \"polish.abroadni\" OR \"Polish Abroad\") Derry",
+      "result": "No verified official organisation account in returned results."
+    },
+    {
+      "engine": "system2",
+      "query": "\"Polish Abroad\" site:instagram.com",
+      "result": "No verified official organisation account in returned results."
+    },
+    {
+      "engine": "system2",
+      "query": "\"polishabroadni\" site:instagram.com",
+      "result": "No verified official organisation account in returned results."
+    }
+  ],
+  "limitation": "Search results and absent website links do not establish that no account exists. No image from an unverified or unrelated account has been labelled an official Polish Abroad image."
+}
