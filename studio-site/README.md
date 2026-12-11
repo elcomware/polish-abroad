@@ -28,4 +28,6 @@ On Windows with Laragon, follow [LARAGON.md](LARAGON.md).
 - Class times, venue, term dates and fees for the Saturday School.
 - Policy documents, team profiles, and the privacy policy details.
 - A native-speaker review of the Polish copy.
-- The form destination mailbox. Forms are still placeholders.
+- Who checks the enquiry inbox. The enquiry and volunteer forms (EN and PL) are live: Site Features stores each message in **Settings → Service requests**, a private inbox for administrators, with a spam trap, rate limit and 30-day automatic deletion. They do not email anyone yet, so a named person must check that inbox (an email alert is requested from Studio). The forms only appear over HTTPS; on an `http://` Laragon copy the page shows the email fallback instead.
+- A newsletter provider. Until `PA_NEWSLETTER_ACTION` in `content.php` holds the provider's form URL, the footer shows a "Join by email" link.
+- Approval of the privacy page draft (controller, lawful basis, 30-day form retention, no visitor cookies, rights and ICO).

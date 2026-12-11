@@ -1,6 +1,7 @@
 <?php
 /** Polish Abroad on Elcomware Studio, step 0: apply the Harbour preset (all pages, published, set as front page).
  *  Safe to run again: pages that already exist are skipped. Run with: wp eval-file studio-site/00-apply-harbour.php */
+defined('ABSPATH') || exit;
 $admins=get_users(['role'=>'administrator','number'=>1,'fields'=>'ID']);
 if (!$admins) { throw new RuntimeException('No administrator account found.'); }
 wp_set_current_user((int)$admins[0]);

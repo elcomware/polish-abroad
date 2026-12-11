@@ -1,0 +1,23 @@
+# Polish Abroad: extra protection for an Apache host. Paste ABOVE the "# BEGIN WordPress" block in the site's .htaccess.
+# Test the site (pages, forms, admin, media upload) after adding it. Nginx hosts: ask the host to set the same headers.
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+  # Turn on only once the whole site works over HTTPS:
+  # Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+# Nobody needs XML-RPC on this site (no mobile app or Jetpack); it is a common password-guessing target.
+<Files xmlrpc.php>
+  Require all denied
+</Files>
+
+# Never serve config files, logs or stray backups.
+<FilesMatch "^(wp-config\.php|\.env|.*\.(log|sql|bak|zip|tar|gz))$">
+  Require all denied
+</FilesMatch>
+
+Options -Indexes
