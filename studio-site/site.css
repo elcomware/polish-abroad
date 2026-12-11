@@ -673,3 +673,4 @@ body .pa-footer-band{border-top:1px solid #ffffff1f}
   body .ec-preset--youth .elco-menu .elco-menu-link small{font-size:13px !important}
   body .ec-preset--youth .elco-menu .elco-menu-disclosure[open]>.elco-menu-trigger{background:none !important;box-shadow:inset 2px 0 var(--pa-red) !important}
 }
+body .pa-kicker::before,body .ec-section>.ec-wrap>.ec-kicker::before,body .ec-cta-copy .ec-kicker::before,body .ec-inner-copy>.ec-kicker::before,body .ec-panel .ec-kicker::before{content:"—" !important;margin-right:6px}
