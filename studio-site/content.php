@@ -348,7 +348,7 @@ function pa_render_page(string $key,array $page,array $ctx): string {
             $slides.=ecs_youth_group(pa_img($ctx,$k,'ec-hero-media').ecs_youth_group(ecs_youth_text($t($tag),'pa-scene-tag').ecs_youth_text($t($line),'pa-scene-line'),'pa-scene')
                 .get_comment_delimited_block_content('core/html',[],'<div class="pa-dashes" aria-hidden="true">'.$dash.'</div>'),'ec-hero-slide');
         }
-        $title=get_comment_delimited_block_content('core/heading',['level'=>1,'className'=>'ec-campaign-title'],'<h1 class="wp-block-heading ec-campaign-title">'.$t(['A place <em>to belong.</em>','Tu jest <em>Twoje miejsce.</em>']).'</h1>');
+        $title=get_comment_delimited_block_content('core/heading',['level'=>1,'className'=>'ec-campaign-title'],'<h1 class="wp-block-heading ec-campaign-title">'.$t(['A community <em>to grow with.</em>','Rośnij <em>razem z nami.</em>']).'</h1>');
         // Hero film (optional): when media/hero/hero-loop.mp4 exists the hero runs in video mode; the first photograph is its poster.
         // Admins can switch between photographs and film in the block's Inspector (Hero media), and replace the film in the Video block.
         $film='';
