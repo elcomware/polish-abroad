@@ -986,3 +986,4 @@ body .ec-mast .ec-support-action a:focus-visible{outline:2px solid var(--pa-ink)
   header.wp-block-template-part > .ec-language-picker--disclosure summary{gap:4px;padding:0 10px}
   header.wp-block-template-part > .ec-language-picker--disclosure summary svg{display:block !important;width:18px;height:18px;opacity:.9}
 }
+body .pa-cine .ec-campaign-title{max-width:12ch}body .pa-cine .ec-hero-copy .ec-lede{max-width:40ch;margin-top:20px}

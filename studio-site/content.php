@@ -348,7 +348,7 @@ function pa_render_page(string $key,array $page,array $ctx): string {
             $slides.=ecs_youth_group(pa_img($ctx,$k,'ec-hero-media').ecs_youth_group(ecs_youth_text($t($tag),'pa-scene-tag').ecs_youth_text($t($line),'pa-scene-line'),'pa-scene')
                 .get_comment_delimited_block_content('core/html',[],'<div class="pa-dashes" aria-hidden="true">'.$dash.'</div>'),'ec-hero-slide');
         }
-        $title=get_comment_delimited_block_content('core/heading',['level'=>1,'className'=>'ec-campaign-title'],'<h1 class="wp-block-heading ec-campaign-title">'.$t(['A place to belong.<br><em>A community to grow with.</em>','Tu jest Twoje miejsce.<br><em>Rośnij razem z nami.</em>']).'</h1>');
+        $title=get_comment_delimited_block_content('core/heading',['level'=>1,'className'=>'ec-campaign-title'],'<h1 class="wp-block-heading ec-campaign-title">'.$t(['A place <em>to belong.</em>','Tu jest <em>Twoje miejsce.</em>']).'</h1>');
         // Hero film (optional): when media/hero/hero-loop.mp4 exists the hero runs in video mode; the first photograph is its poster.
         // Admins can switch between photographs and film in the block's Inspector (Hero media), and replace the film in the Video block.
         $film='';
@@ -363,11 +363,11 @@ function pa_render_page(string $key,array $page,array $ctx): string {
         $mode=(PA_HERO_MODE==='images' || $film==='')?'images':'video';
         $hero=ecs_youth_group(ecs_youth_group(ecs_youth_group($slides,'ec-hero-track'),'ec-hero-images','div',['metadata'=>['name'=>'Hero photographs']])
             .ecs_youth_group($film,'ec-hero-video','div',['metadata'=>['name'=>'Hero film (optional)']])
-            .ecs_youth_group(ecs_youth_group(ecs_youth_text($t(['Polish Abroad · Derry/Londonderry · since 2008','Polish Abroad · Derry/Londonderry · od 2008 roku']),'ec-kicker').$title
-                .ecs_youth_text($t(['Connecting Polish heritage with life in Northern Ireland, through our Saturday School, community support and shared celebrations.','Łączymy polskie dziedzictwo z życiem w Irlandii Północnej poprzez szkołę sobotnią, wsparcie społeczności i wspólne świętowanie.']),'ec-lede')
+            .ecs_youth_group(ecs_youth_group($title
+                .ecs_youth_text($t(['Polish school, support and community in Derry/Londonderry since 2008.','Polska szkoła, wsparcie i społeczność w Derry/Londonderry od 2008 roku.']),'ec-lede')
                 .pa_actions($ctx,['school'=>$t(['Our Saturday School','Nasza szkoła sobotnia']),'work'=>$t(['Discover our work','Poznaj nasze działania'])]),'ec-wrap ec-hero-copy'),'ec-hero-overlay'),
             'ec-hero ec-hero-fullbleed pa-cine pa-cine--'.PA_HERO_STYLE.' ec-hero-mode-'.$mode,'section',['ecHeroMode'=>$mode,'metadata'=>['name'=>'Polish Abroad hero — images or video']]);
-        $paths=ecs_youth_group(ecs_youth_text($t(['Find your starting point','Od czego zacząć']),'ec-kicker').ecs_youth_heading($t(['There is a place for you here.','Tutaj jest miejsce dla Ciebie.'])),'ec-path ec-path-title');
+        $paths=ecs_youth_group(ecs_youth_text($t(['Find your starting point','Od czego zacząć']),'ec-kicker').ecs_youth_heading($t(['Start here.','Zacznij tutaj.'])),'ec-path ec-path-title');
         foreach ([['school',['Families and learners','Rodziny i uczniowie'],['Learn Polish at Saturday School','Nauka w szkole sobotniej'],'school'],
                   ['support',['Information and support','Informacja i wsparcie'],['Find help and information','Znajdź pomoc i informacje'],'support'],
                   ['volunteer',['Volunteers and partners','Wolontariusze i partnerzy'],['Give your time and skills','Podziel się czasem i umiejętnościami'],'involved']] as $r) {
