@@ -41,6 +41,7 @@ function pa_media_catalogue(): array {
         // Optional cinematic hero film. Drop media/hero/hero-loop.mp4 (H.264, muted, 10–20 s loop, ≤ 8 MB, 1920×1080)
         // into this folder and re-run 02-content.php: the home hero switches to video, with hero-1 as poster and fallback.
         'logo'=>['file'=>'polish-abroad-logo.png','title'=>'Polish Abroad logo','alt'=>'Polish Abroad','credit'=>'Polish Abroad current logo.','folder'=>'Brand'],
+        'site-icon'=>['file'=>'polish-abroad-site-icon.png','title'=>'Polish Abroad site icon','alt'=>'Polish Abroad','credit'=>'Polish Abroad logo in a circle, used as the browser and app icon.','folder'=>'Brand'],
         'hero-1'=>['file'=>'community-day.jpg','title'=>'Polish Abroad community day',
             'alt'=>'Families, children and volunteers gather outdoors with Polish Abroad and Saturday School banners and balloons.','credit'=>$web,'folder'=>'Community'],
         'hero-2'=>['file'=>'end-of-year.jpg','title'=>'End of the Saturday School year',
