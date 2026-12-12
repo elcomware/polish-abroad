@@ -49,6 +49,7 @@ foreach ($catalogue_media as $key=>$m) {
 }
 set_theme_mod('custom_logo',$M['logo']);
 update_option('site_logo',$M['logo']);
+update_option('site_icon',$M['site-icon']); // favicon + app icons (branding/favicon)
 
 /* ---------- 3. Retire Harbour sample records (moved to Trash, recoverable) ---------- */
 $retire=['get-help','resources','guide-support','sample-page'];
