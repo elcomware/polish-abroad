@@ -1158,3 +1158,159 @@ body .pa-form-fallback>:last-child{margin-bottom:0 !important}
 body .pa-form-fallback h3{font:400 var(--pa-h3)/1.25 var(--ec-serif) !important;color:var(--pa-ink)}
 body .pa-form-fallback a.pa-btn{display:inline-flex;align-items:center;text-decoration:none !important;color:#fff !important}
 body .pa-foot .pa-rail .pa-rail-item.pa-fi--book{--pa-fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M3 9.5 12 4l9 5.5'/%3E%3Cpath d='M4 9.5h16'/%3E%3Cpath d='M6 10v7M10 10v7M14 10v7M18 10v7'/%3E%3Cpath d='M3.5 20h17M4.5 17.5h15'/%3E%3C/svg%3E")}
+
+/* ===== Header (Frankline, 12 Dec 2026): the announcement bar and the top strip are not sticky. They scroll away and only the
+   main row (logo, menu, Enquire) stays at the top. site.js measures the strip into --pa-strip; without script the whole header sticks as before. ===== */
+header.wp-block-template-part:has(> .ec-mast.ec-preset--youth){top:calc(-1 * var(--pa-strip,0px))}
+.admin-bar header.wp-block-template-part:has(> .ec-mast.ec-preset--youth){top:calc(32px - var(--pa-strip,0px))}
+@media (max-width:782px){.admin-bar header.wp-block-template-part:has(> .ec-mast.ec-preset--youth){top:calc(46px - var(--pa-strip,0px))}}
+
+/* ===== Home page (pah-*), Dec 2026 redesign. Core blocks only: Columns, Group, Image, Media & Text, Gallery, Query Loop,
+   Details, Buttons. Scoped to .pah-section so the same sections look right when used as patterns on other pages. ===== */
+body .pah-section{padding-block:clamp(64px,8vw,112px) !important;margin:0 !important;background:var(--pa-paper)}
+body .pah-section>.pah-wrap{padding-block:0 !important}
+body .pah-section :is(p,h2,h3){margin-block:0}
+body .pah-work-section,body .pah-questions-section{background:var(--pa-sand)}
+body .pah-gallery-section{padding-top:0 !important}
+body .pah-section .pah-kicker{display:flex;align-items:center;gap:12px;margin:0 0 18px !important;color:var(--pa-red) !important;font:700 12px/1.2 var(--ec-sans);letter-spacing:.16em;text-transform:uppercase}
+body .pah-section .pah-kicker::before{content:"";width:28px;height:1px;background:currentColor}
+body .pah-section h2.pah-title{max-width:20ch;font-size:clamp(32px,3.6vw,48px) !important;line-height:1.08 !important;color:var(--pa-ink)}
+body .pah-section .pah-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px 64px;flex-wrap:wrap;margin:0 0 clamp(36px,4.5vw,64px) !important}
+body .pah-section .pah-head-note{max-width:36ch;color:var(--pa-muted);font-size:16px;line-height:1.6}
+body .pah-section .pah-lede{max-width:60ch;margin-top:24px !important;color:var(--pa-muted);font-size:clamp(17px,1.4vw,19px);line-height:1.65}
+body .pah-section .pah-aside{max-width:28ch;margin-top:4px !important;color:var(--pa-muted);font-size:15px;line-height:1.6}
+body .pah-section .pah-link{margin-top:28px !important;font:700 15px/1.3 var(--ec-sans)}
+body .pah-section .pah-link a{color:var(--pa-ink) !important;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
+body .pah-section .pah-link a::after{content:"→";display:inline-block;margin-left:10px;color:var(--pa-red);transition:transform .2s ease}
+body .pah-section .pah-link a:hover::after{transform:translateX(4px)}
+body .pah-section .pah-link a:focus-visible{outline:3px solid var(--pa-red);outline-offset:3px}
+body .pah-section .pah-head-link{margin:0 0 6px !important}
+body .pah-section .wp-block-columns{margin:0 !important}
+
+/* Welcome */
+body .pah-welcome{gap:clamp(32px,6vw,96px) !important}
+body .pah-section h2.pah-statement{max-width:17ch;font-size:clamp(36px,4.6vw,64px) !important;line-height:1.04 !important;color:var(--pa-ink)}
+body .pah-section .pah-facts{gap:0 !important;margin-top:clamp(48px,6vw,88px) !important;border-top:1px solid var(--pa-line)}
+body .pah-fact{padding:28px 28px 0 !important}
+body .pah-fact:first-child{padding-left:0 !important}
+body .pah-fact+.pah-fact{border-left:1px solid var(--pa-line)}
+body .pah-fact-value{font-family:var(--ec-serif);font-size:clamp(26px,2.4vw,34px);line-height:1.1;color:var(--pa-ink)}
+body .pah-fact-label{margin-top:8px !important;color:var(--pa-muted);font-size:14px;line-height:1.5}
+
+/* What we do: editorial index */
+body .pah-index{border-bottom:1px solid #cfc5b2}
+body .pah-index-row{gap:clamp(20px,3vw,48px) !important;align-items:center !important;padding:28px 0 !important;border-top:1px solid #cfc5b2}
+body .pah-index-photo{margin:0 !important;overflow:hidden;border-radius:2px}
+body .pah-index-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s ease}
+body .pah-index-row:hover .pah-index-photo img{transform:scale(1.035)}
+body .pah-index-tag{color:var(--pa-red);font:700 11px/1.2 var(--ec-sans);letter-spacing:.16em;text-transform:uppercase}
+body .pah-section h3.pah-index-title{margin-top:10px !important;font-family:var(--ec-serif) !important;font-weight:400 !important;font-size:clamp(24px,2.4vw,34px) !important;line-height:1.1 !important;letter-spacing:-.015em;color:var(--pa-ink)}
+body .pah-index-line{max-width:52ch;margin-top:12px !important;color:var(--pa-muted);font-size:16px;line-height:1.6}
+body .pah-index-action{text-align:right}
+body .pah-index-action .pah-link{margin:0 !important}
+
+/* Saturday School: full-width Media & Text on navy */
+body .pah-school-section{background:var(--pa-deep);margin:0 !important;padding:0 !important}
+body .pah-school.wp-block-media-text{min-height:min(720px,88vh);background:var(--pa-deep);color:#e9e4d8;margin:0 !important;max-width:none !important}
+body .pah-school .wp-block-media-text__content{padding:clamp(56px,7vw,112px) clamp(24px,7vw,120px) !important;max-width:720px}
+body .pah-school .pah-kicker{color:var(--pa-red-soft) !important}
+body .pah-school h2.pah-title{color:#fff !important;max-width:16ch}
+body .pah-school .pah-lede{color:#d8d3c8}
+body .pah-meta{margin-top:32px !important;border-top:1px solid #ffffff2e}
+body .pah-meta-row{display:grid !important;grid-template-columns:120px 1fr;gap:16px;padding:14px 0 !important;border-bottom:1px solid #ffffff2e}
+body .pah-meta-label{color:var(--pa-cream);font:700 11px/1.9 var(--ec-sans);letter-spacing:.16em;text-transform:uppercase}
+body .pah-meta-value{color:#fff;font-size:16px;line-height:1.6}
+body .pah-section .pah-buttons{gap:12px;margin-top:36px !important}
+body .pah-section .pah-buttons .wp-block-button__link{border-radius:2px !important;padding:15px 26px !important;font:700 15px/1.2 var(--ec-sans) !important;background:var(--pa-cream) !important;color:var(--pa-deep) !important;border:1px solid var(--pa-cream) !important}
+body .pah-section .pah-buttons .is-style-outline .wp-block-button__link{background:transparent !important;color:#fff !important;border-color:#ffffff8c !important}
+body .pah-section .pah-buttons .wp-block-button__link:hover{background:#fff !important;border-color:#fff !important;color:var(--pa-deep) !important}
+
+/* News and diary */
+body .pah-news{gap:clamp(32px,5vw,80px) !important}
+body .pah-query{margin:0 !important}
+body .pah-query .wp-block-post-template{margin:0 !important;padding:0 !important;list-style:none}
+body .pah-lead-media{margin:0 0 24px !important;overflow:hidden;border-radius:2px}
+body .pah-lead-media img{transition:transform .6s ease}
+body .pah-items--lead li:hover .pah-lead-media img{transform:scale(1.03)}
+body .pah-section .pah-date{color:var(--pa-red);font:700 12px/1.2 var(--ec-sans);letter-spacing:.12em;text-transform:uppercase}
+body .pah-section .pah-lead-title{margin-top:12px !important;font-family:var(--ec-serif) !important;font-weight:400 !important;font-size:clamp(26px,2.6vw,36px) !important;line-height:1.12 !important;letter-spacing:-.015em}
+body .pah-section :is(.pah-lead-title,.pah-list-title,.pah-diary-title) a{color:var(--pa-ink) !important;text-decoration:none}
+body .pah-section :is(.pah-lead-title,.pah-list-title,.pah-diary-title) a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+body .pah-lead-excerpt{margin-top:14px !important;color:var(--pa-muted);font-size:16px;line-height:1.6;max-width:60ch}
+body .pah-lead-excerpt p{margin:0}
+body .pah-col-label{padding-bottom:14px !important;border-bottom:1px solid var(--pa-ink);color:var(--pa-ink);font:700 12px/1.2 var(--ec-sans);letter-spacing:.16em;text-transform:uppercase}
+body .pah-col-label--gap{margin-top:44px !important}
+body .pah-items--list>li{padding:18px 0 !important;border-bottom:1px solid var(--pa-line);margin:0 !important}
+body .pah-section .pah-list-title{margin-top:8px !important;font-family:var(--ec-serif) !important;font-weight:400 !important;font-size:20px !important;line-height:1.25 !important}
+body .pah-items--diary>li{display:flex;gap:18px;align-items:center;padding:16px 0 !important;border-bottom:1px solid var(--pa-line);margin:0 !important}
+body .pah-tile{flex:0 0 64px;display:flex;flex-direction:column;align-items:center;justify-content:center;height:64px;border:1px solid var(--pa-line);background:var(--pa-card)}
+body .pah-day{font-family:var(--ec-serif);font-size:26px;line-height:1;color:var(--pa-ink)}
+body .pah-month{margin-top:4px !important;color:var(--pa-muted);font:700 10px/1 var(--ec-sans);letter-spacing:.1em;text-transform:uppercase}
+body .pah-section .pah-diary-title{font-family:var(--ec-serif) !important;font-weight:400 !important;font-size:18px !important;line-height:1.3 !important}
+body .pah-diary-kind{margin-top:4px !important;font-size:13px;color:var(--pa-muted)}
+body .pah-diary-kind a{color:var(--pa-muted) !important;text-decoration:none}
+
+/* Gallery mosaic */
+body .pah-gallery-section .pah-wrap{border-top:1px solid var(--pa-line);padding-top:clamp(64px,8vw,112px) !important}
+body .pah-mosaic.wp-block-gallery{display:grid !important;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,clamp(160px,17vw,250px));gap:8px !important;margin:0 !important}
+body .pah-mosaic.wp-block-gallery>.wp-block-image{width:auto !important;margin:0 !important;overflow:hidden;border-radius:2px}
+body .pah-mosaic.wp-block-gallery>.wp-block-image:first-child{grid-column:span 2;grid-row:span 2}
+body .pah-mosaic.wp-block-gallery>.wp-block-image img{width:100% !important;height:100% !important;object-fit:cover;transition:transform .6s ease}
+body .pah-mosaic.wp-block-gallery>.wp-block-image:hover img{transform:scale(1.03)}
+
+/* Questions */
+body .pah-questions-cols{gap:clamp(32px,6vw,96px) !important}
+body .pah-questions{border-bottom:1px solid #cfc5b2}
+body .pah-question{border-top:1px solid #cfc5b2;margin:0 !important}
+body .pah-question summary{position:relative;list-style:none;cursor:pointer;padding:24px 48px 24px 0;font-family:var(--ec-serif);font-size:clamp(19px,1.7vw,23px);line-height:1.3;color:var(--pa-ink)}
+body .pah-question summary::-webkit-details-marker{display:none}
+body .pah-question summary::before,body .pah-question summary::after{content:"";position:absolute;right:6px;top:50%;width:16px;height:1.5px;background:var(--pa-ink);transition:transform .25s ease}
+body .pah-question summary::after{transform:rotate(90deg)}
+body .pah-question[open] summary::after{transform:rotate(0)}
+body .pah-question summary:focus-visible{outline:3px solid var(--pa-red);outline-offset:4px}
+body .pah-question>p{max-width:62ch;padding:0 48px 26px 0;color:var(--pa-muted);font-size:16px;line-height:1.65}
+
+/* Take part and supporters */
+body .pah-ways{gap:0 !important;border-top:1px solid var(--pa-ink)}
+body .pah-way{padding:36px 36px 8px !important}
+body .pah-way:first-child{padding-left:0 !important}
+body .pah-way+.pah-way{border-left:1px solid var(--pa-line)}
+body .pah-way.pah-ico::before{content:"";display:block;width:28px;height:28px;margin-bottom:22px;background:var(--pa-red);-webkit-mask:var(--pa-fi) center/contain no-repeat;mask:var(--pa-fi) center/contain no-repeat}
+body .pah-section h3.pah-way-title{font-family:var(--ec-serif) !important;font-weight:400 !important;font-size:26px !important;line-height:1.15 !important;color:var(--pa-ink)}
+body .pah-way-line{margin-top:10px !important;color:var(--pa-muted);font-size:16px;line-height:1.6;max-width:34ch}
+body .pah-way .pah-link{margin-top:22px !important}
+body .pah-funders{display:flex !important;align-items:center;flex-wrap:wrap;gap:12px 32px;margin-top:clamp(56px,7vw,96px) !important;padding-top:28px !important;border-top:1px solid var(--pa-line)}
+body .pah-funders-label{color:var(--pa-muted);font:700 11px/1.2 var(--ec-sans);letter-spacing:.16em;text-transform:uppercase}
+body .pah-funder{color:var(--pa-ink);font-family:var(--ec-serif);font-size:20px}
+body .pah-funders .pah-link{margin:0 0 0 auto !important}
+
+@media (max-width:781px){
+  body .pah-section .pah-head{align-items:flex-start;flex-direction:column}
+  body .pah-facts{display:grid !important;grid-template-columns:1fr 1fr}
+  body .pah-fact,body .pah-fact:first-child{padding:22px 16px 22px 0 !important;border-left:0 !important;border-bottom:1px solid var(--pa-line)}
+  body .pah-fact:nth-child(even){padding-left:16px !important;border-left:1px solid var(--pa-line) !important}
+  body .pah-index-row{display:grid !important;grid-template-columns:96px 1fr;gap:6px 18px !important;align-items:start !important;padding:22px 0 !important}
+  body .pah-index-media{grid-row:span 2}
+  body .pah-index-photo img{aspect-ratio:1}
+  body .pah-index-line{display:none}
+  body .pah-index-action{text-align:left}
+  body .pah-index-action .pah-link{margin-top:4px !important}
+  body .pah-school.wp-block-media-text{min-height:0}
+  body .pah-school .wp-block-media-text__media{min-height:300px}
+  body .pah-meta-row{grid-template-columns:90px 1fr}
+  body .pah-col-label--gap{margin-top:36px !important}
+  body .pah-mosaic.wp-block-gallery{grid-template-columns:1fr 1fr;grid-template-rows:220px 130px 130px}
+  body .pah-mosaic.wp-block-gallery>.wp-block-image:first-child{grid-row:span 1}
+  body .pah-ways{border-top:0}
+  body .pah-way,body .pah-way:first-child{padding:28px 0 !important;border-left:0 !important;border-top:1px solid var(--pa-line)}
+  body .pah-way:first-child{border-top:1px solid var(--pa-ink)}
+  body .pah-funders .pah-link{margin:0 !important;flex-basis:100%}
+}
+
+/* Pinned header row turns gradually see-through as the visitor scrolls (site.js sets .pa-scrolled and --pa-mast-alpha).
+   The frosted layer is a pseudo-element, so the menu's own drop-downs and the phone menu are not affected. */
+html.pa-scrolled body header .ec-mast.ec-preset--youth,html.pa-scrolled body header .ec-mast.ec-preset--youth .ec-nav-row{background:transparent !important}
+body header .ec-mast.ec-preset--youth .ec-nav-row{position:relative;isolation:isolate}
+body header .ec-mast.ec-preset--youth .ec-nav-row::before{content:"";position:absolute;inset:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;background:rgb(247 244 238 / var(--pa-mast-alpha,1));transition:background-color .2s linear;pointer-events:none}
+html.pa-scrolled body header .ec-mast.ec-preset--youth .ec-nav-row::before{-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px)}
+@media (prefers-reduced-transparency:reduce){body header .ec-mast.ec-preset--youth .ec-nav-row::before{background:var(--pa-paper) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}}

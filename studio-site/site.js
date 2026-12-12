@@ -109,4 +109,27 @@
     const open = () => { if (!read(key)) setTimeout(() => { if (!dialog.open && (!panel || panel.hidden)) dialog.showModal(); }, 2500); };
     if (!panel || current()) open(); else afterChoice = open;
   }
+
+  /* Header: the announcement bar and the top strip scroll away; only the main row (logo, menu, Enquire) stays at the top.
+     The header keeps position:sticky and is pulled up by the strip's height, measured here (it changes when the bar closes or wraps). */
+  const mast = document.querySelector('header .ec-mast.ec-preset--youth');
+  const navRow = mast && mast.querySelector('.ec-nav-row');
+  if (navRow) {
+    const measure = () => document.documentElement.style.setProperty('--pa-strip', navRow.offsetTop + 'px');
+    measure();
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(mast);
+    window.addEventListener('resize', measure);
+    /* Once the strip has gone, the pinned row turns gradually see-through (frosted), from solid to about 78% over 480 px. */
+    const root = document.documentElement;
+    let ticking = false;
+    const fade = () => {
+      ticking = false;
+      const past = window.scrollY - navRow.offsetTop;
+      const k = Math.max(0, Math.min(1, past / 480));
+      root.classList.toggle('pa-scrolled', past > 0);
+      root.style.setProperty('--pa-mast-alpha', (1 - 0.22 * k).toFixed(3));
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(fade); } }, { passive: true });
+    fade();
+  }
 })();
