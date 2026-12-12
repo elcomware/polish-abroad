@@ -17,6 +17,33 @@
     close.addEventListener('click', () => { write(key, 1); bar.hidden = true; });
   });
 
+  /* Side rail: show after the visitor scrolls past the first screen; Back to top moves focus to the page top. */
+  const rail = document.querySelector('.pa-rail');
+  if (rail) {
+    const refresh = () => rail.classList.toggle('is-hidden', scrollY < 320);
+    addEventListener('scroll', refresh, { passive: true }); refresh();
+    const top = rail.querySelector('.pa-rail-top');
+    if (top) top.addEventListener('click', (e) => {
+      e.preventDefault();
+      scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      const skip = document.querySelector('.skip-link, a[href="#wp--skip-link--target"]') || document.body;
+      if (skip !== document.body) skip.focus({ preventScroll: true });
+    });
+  }
+
+  /* Newsletter without a provider: send the sign-up as a ready-made email to the office and say what happened. */
+  document.querySelectorAll('form[data-pa-mailto]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = form.querySelector('input[type="email"]').value.trim();
+      const href = 'mailto:' + form.dataset.paMailto + '?subject=' + encodeURIComponent(form.dataset.paSubject)
+        + '&body=' + encodeURIComponent(form.dataset.paBody + ' ' + email);
+      const status = form.querySelector('.pa-newsletter-status');
+      if (status) { status.textContent = status.dataset.paDone; status.hidden = false; }
+      location.href = href;
+    });
+  });
+
   /* Cookie choices. */
   const CONSENT = 'pa-consent';
   const VERSION = 1;

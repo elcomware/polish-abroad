@@ -563,20 +563,6 @@ body .ec-faq{border-color:var(--pa-line) !important}
 body .ec-faq summary{font:400 22px/1.3 var(--ec-serif) !important;color:var(--pa-ink)}
 
 /* --- Side rail --- */
-.pa-rail{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.pa-rail .ec-back-top{position:static !important;animation:none !important;opacity:1 !important}
-.pa-rail .ec-back-top a{flex-direction:column;justify-content:center;gap:2px;min-width:56px;min-height:56px;padding:6px 8px;background:var(--pa-deep) !important;color:#fff !important;font-size:12px;box-shadow:0 6px 18px #0b2a4f40}
-.pa-rail .ec-back-top a span{font-size:16px;line-height:1}
-.pa-rail-links{display:none;flex-direction:column;background:var(--pa-card);border:1px solid var(--pa-line);box-shadow:0 6px 18px #0b2a4f1f}
-.pa-rail-label{margin:0;padding:8px 10px 6px;font:700 10px/1.2 var(--ec-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--pa-muted);border-bottom:1px solid var(--pa-line)}
-.pa-rail-links a{display:flex;justify-content:space-between;gap:8px;font:700 13px/1.2 var(--ec-sans);color:var(--pa-ink);text-decoration:none;border-bottom:1px solid var(--pa-line)}
-.pa-rail-links a:last-child{border-bottom:0}
-.pa-rail-links a::after{content:"↗";font-weight:400;color:var(--pa-red)}
-.pa-rail-links a:hover{color:var(--pa-red)}
-.pa-rail a:focus-visible{outline:2px solid var(--pa-red);outline-offset:2px}
-@media (min-width:1200px){.pa-rail{bottom:auto;top:50%;transform:translateY(-10%)}.pa-rail-links{display:flex}}
-@supports (animation-timeline:scroll()){.pa-rail{animation:pa-back-top linear both;animation-timeline:scroll(root);animation-range:0 260px}}
-@media print{.pa-rail{display:none}}
 
 /* --- Corrections: dark surfaces keep light type --- */
 body .ec-hero .ec-campaign-title,body .ec-hero h1.wp-block-heading{color:#fff !important}
@@ -587,9 +573,6 @@ body .ec-pathways-section .ec-path h2,body .ec-pathways-section .ec-path h3{colo
 body .ec-section h2.wp-block-heading::before{display:none !important}
 body .ec-mast,body .ec-mast .ec-nav-row{background:var(--pa-paper) !important}
 body .ec-mini-cta.ec-open-room .ec-cta-grid,body .ec-mini-cta .ec-wrap.ec-cta-grid{background:transparent !important;border:0 !important;box-shadow:none !important}
-.pa-rail-links{min-width:0}
-.pa-rail-links a{font-size:12px;padding:7px 9px}
-@media (min-width:1200px) and (max-width:1499px){.pa-rail-links{display:none}}
 body .ec-dynamic-hero figure::before,body .ec-dynamic-hero .wp-block-post-featured-image::before,body .ec-inner-hero figure::before{display:none !important}
 body .ec-dynamic-hero .wp-block-post-featured-image img{border-radius:0 !important}
 body .ec-story-gallery>li::before{display:none !important}
@@ -702,9 +685,6 @@ body .pa-foot .pa-social--foot .wp-social-link:hover{border-color:var(--pa-cream
 .pa-foot .pa-newsletter-field input::placeholder{color:#ffffff8c}
 .pa-foot .pa-newsletter-form button{min-height:44px;background:var(--pa-cream);color:var(--pa-deep);font-size:14px}
 .pa-foot .pa-newsletter-form button:hover{background:#fff}
-.pa-foot .pa-newsletter-join{justify-self:start;display:inline-flex;align-items:center;min-height:44px;padding:0 22px;background:var(--pa-cream);color:var(--pa-deep) !important;font-weight:700;font-size:14px;text-decoration:none !important}
-.pa-foot .pa-newsletter-join:hover{background:#fff}
-.pa-foot .pa-newsletter-join:focus-visible{outline:3px solid var(--pa-cream);outline-offset:3px}
 .pa-foot .pa-newsletter-consent{color:#ffffffa6}
 .pa-foot .pa-newsletter-consent input{accent-color:var(--pa-cream)}
 /* legal bar */
@@ -954,9 +934,6 @@ body .pa-cine .ec-campaign-title{max-width:12ch}body .pa-cine .ec-hero-copy .ec-
 /* ===== Fixes (Dec 2026 review): gallery enlarge buttons stayed above the sticky header; quick links were cream on cream ===== */
 .wp-lightbox-container{isolation:isolate}
 .wp-lightbox-container button{z-index:2 !important}
-body .pa-foot .pa-rail-links a{color:var(--pa-ink) !important;text-decoration:none !important}
-body .pa-foot .pa-rail-links a:hover{color:var(--pa-red) !important}
-body .pa-foot .pa-rail-label{color:var(--pa-muted) !important}
 
 /* =====================================================================
    PAGE FOUNDATION (Dec 2026). One rhythm and one set of components for every page.
@@ -1158,3 +1135,26 @@ body .pa-card.pa-ico::before{content:"" !important;display:block !important;widt
 body .pa-card--media>figure{margin:0 !important}
 body .pa-card--media figcaption{display:none}
 body .ec-section .pa-grid h3.wp-block-heading{font:400 var(--pa-h3)/1.25 var(--ec-serif) !important;color:var(--pa-ink)}
+
+/* --- side rail: one navy column of square tiles, line icons from the footer set, Back to top as the last tile --- */
+body .pa-rail{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;background:var(--pa-deep);border:1px solid #ffffff1f;box-shadow:0 10px 30px #08203d33;transition:opacity .25s,transform .25s}
+body .pa-rail.is-hidden{opacity:0;transform:translateY(8px);pointer-events:none}
+body .pa-rail-links{display:none;flex-direction:column}
+body .pa-foot .pa-rail .pa-rail-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:64px;height:64px;padding:0;color:#f7f4ee !important;text-decoration:none !important;border-bottom:1px solid #ffffff1f;font:600 10px/1 var(--ec-sans);letter-spacing:.08em;text-transform:uppercase}
+body .pa-foot .pa-rail .pa-rail-item::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:var(--pa-fi) center/contain no-repeat;mask:var(--pa-fi) center/contain no-repeat}
+body .pa-foot .pa-rail .pa-rail-item:hover{background:#ffffff14;color:var(--pa-cream) !important}
+body .pa-foot .pa-rail .pa-rail-item:focus-visible{outline:2px solid var(--pa-cream);outline-offset:-4px}
+body .pa-foot .pa-rail .pa-rail-top{border-bottom:0;background:#ffffff0d;--pa-fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20V5'/%3E%3Cpath d='m6 11 6-6 6 6'/%3E%3Cpath d='M5 3h14'/%3E%3C/svg%3E")}
+body .pa-foot .pa-rail .pa-rail-top::after{content:none}
+@media (min-width:1200px){body .pa-rail{top:50%;bottom:auto;transform:translateY(-50%)}body .pa-rail.is-hidden{transform:translateY(-45%)}body .pa-rail-links{display:flex}}
+@media (max-width:700px){body .pa-foot .pa-rail .pa-rail-item{width:52px;height:52px;font-size:9px}}
+@media (prefers-reduced-motion:reduce){body .pa-rail{transition:none}}
+@media print{body .pa-rail{display:none}}
+.pa-foot .pa-newsletter-status{grid-column:1/-1;margin:4px 0 0;font-size:13px;line-height:1.45;color:var(--pa-cream)}
+/* enquiry card shown when the native form is off (e.g. a local copy without HTTPS) */
+body .pa-form-fallback{padding:clamp(22px,3vw,36px);background:#fff;border:1px solid var(--pa-line);border-top:3px solid var(--pa-deep);border-radius:4px}
+body .pa-form-fallback>*{margin:0 0 12px !important}
+body .pa-form-fallback>:last-child{margin-bottom:0 !important}
+body .pa-form-fallback h3{font:400 var(--pa-h3)/1.25 var(--ec-serif) !important;color:var(--pa-ink)}
+body .pa-form-fallback a.pa-btn{display:inline-flex;align-items:center;text-decoration:none !important;color:#fff !important}
+body .pa-foot .pa-rail .pa-rail-item.pa-fi--book{--pa-fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M3 9.5 12 4l9 5.5'/%3E%3Cpath d='M4 9.5h16'/%3E%3Cpath d='M6 10v7M10 10v7M14 10v7M18 10v7'/%3E%3Cpath d='M3.5 20h17M4.5 17.5h15'/%3E%3C/svg%3E")}

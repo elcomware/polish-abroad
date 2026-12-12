@@ -590,7 +590,7 @@ function pa_page_contact(array $page,array $ctx): string {
             .get_comment_delimited_block_content('core/paragraph',['className'=>'ec-textlink'],'<p class="ec-textlink"><a href="mailto:info@polishabroad.co.uk">'.$t(['Email info@polishabroad.co.uk','Napisz na info@polishabroad.co.uk']).'</a></p>')
             .get_comment_delimited_block_content('core/paragraph',['className'=>'ec-textlink'],'<p class="ec-textlink"><a href="https://www.facebook.com/polishabroadNI/">'.$t(['Polish Abroad on Facebook','Polish Abroad na Facebooku']).'</a></p>'))
         .ecs_youth_section($t(['02 / Send a message','02 / Wyślij wiadomość']),$t(['Write to us here.','Napisz do nas tutaj.']),
-            pa_form($ctx,['The enquiry form is switched off. Please email info@polishabroad.co.uk.','Formularz jest wyłączony. Napisz na info@polishabroad.co.uk.'])
+            pa_form($ctx,['Write to us by email and we will reply within a few working days, in Polish or English.','Napisz do nas e-mail, a odpowiemy w ciągu kilku dni roboczych, po polsku lub po angielsku.'])
             .pa_link($ctx,'volunteer',$t(['Want to volunteer? Use the volunteer form','Chcesz zostać wolontariuszem? Wypełnij formularz'])),'ec-sage'));
 }
 
@@ -598,7 +598,7 @@ function pa_page_volunteer(array $page,array $ctx): string {
     $l=$ctx['lang']; $t=static fn(array $pair)=>pa_t($pair,$l);
     return pa_wrap('volunteer',pa_inner($ctx,$t(['Take part','Działaj z nami']),$t(['Volunteer with Polish Abroad.','Zostań wolontariuszem Polish Abroad.']),$t(['Tell us a little about yourself, what you enjoy doing and when you are free. We will get back to you about current opportunities.','Napisz kilka słów o sobie, co lubisz robić i kiedy masz czas. Odezwiemy się z informacją o aktualnych możliwościach.']),'arch/workshop-council')
         .ecs_youth_section($t(['Volunteer enquiry','Zgłoszenie']),$t(['Start the conversation.','Zacznijmy rozmowę.']),
-            pa_form($ctx,['The volunteer form is switched off. Please email info@polishabroad.co.uk.','Formularz jest wyłączony. Napisz na info@polishabroad.co.uk.'])
+            pa_form($ctx,['Tell us a little about yourself and how you would like to help, and we will be in touch.','Napisz kilka słów o sobie i o tym, jak chcesz pomóc, a odezwiemy się.'])
             .pa_note($ctx,['Please don’t include sensitive details. Any checks a role needs are arranged separately.','Nie podawaj danych wrażliwych. Ewentualne sprawdzenia wymagane do danej roli ustalamy osobno.']),'ec-sage'));
 }
 
@@ -639,9 +639,14 @@ function pa_page_accessibility(array $page,array $ctx): string {
 
 /** Site Features' native enquiry form slot (Harbour contact profile). The fallback shows when intake is off. */
 function pa_form(array $ctx,array $fallback): string {
-    $classes='ecs-service-link ecs-service-link--harbour-contact';
+    // Site Features swaps this group for its native enquiry form when intake is on (HTTPS, privacy page set).
+    // Otherwise visitors see this email card, so the page is never left without a way to get in touch.
+    $l=$ctx['lang']; $t=static fn(array $p)=>pa_t($p,$l);
+    $classes='ecs-service-link ecs-service-link--harbour-contact pa-form-fallback';
+    $mail='<p class="pa-form-fallback-action"><a class="pa-btn" href="mailto:info@polishabroad.co.uk">'.esc_html($t(['Email info@polishabroad.co.uk','Napisz na info@polishabroad.co.uk'])).'</a></p>';
     return get_comment_delimited_block_content('core/group',['className'=>$classes,'layout'=>['type'=>'default'],'metadata'=>['name'=>'Enquiry form']],
-        '<div class="wp-block-group '.$classes.'">'.pa_note($ctx,$fallback).'</div>');
+        '<div class="wp-block-group '.$classes.'">'.ecs_youth_heading($t(['Send us a message','Napisz do nas']),3)
+        .ecs_youth_text(pa_t($fallback,$l)).get_comment_delimited_block_content('core/html',[],$mail).'</div>');
 }
 
 /** Shared audience desk: Alderbridge's school desk behaviour in Harbour's style. */
@@ -842,21 +847,24 @@ function pa_footer(array $ctx): string {
     // A link row: the icon is drawn by CSS from the pa-fi--{icon} class, so the paragraph stays plain and editable.
     $row=static fn(string $icon,string $url,string $label)=>$para('pa-foot-link pa-fi pa-fi--'.$icon,$a($url,$label));
     $col=static fn(string $icon,string $title,string $sub,array $rows)=>ecs_youth_group($h('pa-foot-title pa-fi pa-fi--'.$icon,$title).$para('pa-foot-sub',esc_html($sub)).implode('',$rows),'pa-foot-col');
-    // Newsletter: needs a provider (Studio has none). Set PA_NEWSLETTER_ACTION to the provider's https form URL to show the sign-up form.
-    // Until then a plain email link is shown: a mailto form fails silently on devices without a mail app.
-    $nl_title='<p class="pa-newsletter-title">'.esc_html($t(['Newsletter, about once a month','Newsletter, mniej więcej raz w miesiącu'])).'</p>';
+    // Newsletter sign-up. With a provider (PA_NEWSLETTER_ACTION = its https form URL) the form posts there.
+    // Until then site.js turns the sign-up into a ready-to-send email to the office (and says so on screen),
+    // so the visitor's address never goes into a URL and nothing fails silently.
     $nl_id='pa-newsletter-email-'.$l;
-    $nl_form=PA_NEWSLETTER_ACTION===''
-        ?'<div class="pa-newsletter-form pa-newsletter-form--mail">'.$nl_title
-            .'<a class="pa-newsletter-join" href="'.esc_url('mailto:info@polishabroad.co.uk?subject='.rawurlencode($t(['Newsletter sign-up','Zapis do newslettera'])),['mailto']).'">'
-            .esc_html($t(['Join by email','Zapisz się e-mailem'])).'</a></div>'
-        :'<form class="pa-newsletter-form" action="'.esc_url(PA_NEWSLETTER_ACTION,['https']).'" method="post" target="_blank" rel="noopener">'.$nl_title
-            .'<div class="pa-newsletter-field"><label for="'.$nl_id.'">'.esc_html($t(['Email address','Adres e-mail'])).'</label>'
-            .'<input id="'.$nl_id.'" type="email" name="EMAIL" autocomplete="email" required placeholder="'.esc_attr($t(['Your email address','Twój adres e-mail'])).'"></div>'
-            .'<button type="submit">'.esc_html($t(['Sign up','Zapisz się'])).'</button>'
-            .'<label class="pa-newsletter-consent"><input type="checkbox" name="CONSENT" value="yes" required> <span>'
-            .esc_html($t(['I agree to receive Polish Abroad emails. See our','Zgadzam się na e-maile od Polish Abroad. Zobacz']))
-            .' <a href="'.esc_url($u['privacy']).'">'.esc_html($t(['privacy notice','informację o prywatności'])).'</a>.</span></label></form>';
+    $provider=PA_NEWSLETTER_ACTION!=='';
+    $nl_form='<form class="pa-newsletter-form"'.($provider
+            ?' action="'.esc_url(PA_NEWSLETTER_ACTION,['https']).'" method="post" target="_blank" rel="noopener"'
+            :' action="mailto:info@polishabroad.co.uk" method="post" enctype="text/plain" data-pa-mailto="info@polishabroad.co.uk"'
+                .' data-pa-subject="'.esc_attr($t(['Newsletter sign-up','Zapis do newslettera'])).'"'
+                .' data-pa-body="'.esc_attr($t(['Please add this address to the Polish Abroad newsletter:','Proszę dodać ten adres do newslettera Polish Abroad:'])).'"').'>'
+        .'<p class="pa-newsletter-title">'.esc_html($t(['Newsletter, about once a month','Newsletter, mniej więcej raz w miesiącu'])).'</p>'
+        .'<div class="pa-newsletter-field"><label for="'.$nl_id.'">'.esc_html($t(['Email address','Adres e-mail'])).'</label>'
+        .'<input id="'.$nl_id.'" type="email" name="EMAIL" autocomplete="email" required placeholder="'.esc_attr($t(['Your email address','Twój adres e-mail'])).'"></div>'
+        .'<button type="submit">'.esc_html($t(['Sign up','Zapisz się'])).'</button>'
+        .'<label class="pa-newsletter-consent"><input type="checkbox" name="CONSENT" value="yes" required> <span>'
+        .esc_html($t(['I agree to receive Polish Abroad emails. See our','Zgadzam się na e-maile od Polish Abroad. Zobacz']))
+        .' <a href="'.esc_url($u['privacy']).'">'.esc_html($t(['privacy notice','informację o prywatności'])).'</a>.</span></label>'
+        .'<p class="pa-newsletter-status" role="status" hidden data-pa-done="'.esc_attr($t(['Your email app should now open with the request ready to send. If it does not, write to info@polishabroad.co.uk.','Powinien otworzyć się program pocztowy z gotową wiadomością. Jeśli tak się nie stanie, napisz na info@polishabroad.co.uk.'])).'"></p></form>';
     // Decorative hairline drawing of a rising bridge rail, as in the Auvrell band (hidden from screen readers).
     $f=static fn(float $x):float=>round(232-150*pow(sin(($x-8)/544*M_PI/2),1.6),1);
     $d='M8 232'; for ($x=22;$x<=552;$x+=14) { $d.=' L'.$x.' '.$f($x); }
@@ -897,12 +905,14 @@ function pa_footer(array $ctx): string {
         $para('pa-foot-copy','© '.gmdate('Y').' Polish Abroad · '.esc_html($t(['Registered charity NIC102361','Organizacja charytatywna nr NIC102361'])))
         .$para('pa-foot-small pa-fi pa-fi--shield',$a($u['privacy'],$t(['Privacy and cookies','Prywatność i cookie'])).' · '.$a('#cookie-settings',$t(['Cookie settings','Ustawienia cookie'])).' · '.$a($u['accessibility'],$t(['Accessibility','Dostępność'])).' · '.$a($u['policies'],$t(['Policies','Zasady'])))
         .$para('pa-foot-credit',esc_html($t(['Designed by','Projekt:'])).' '.$a('https://github.com/elcomware','Elcomware')),'ec-wrap pa-foot-legal-inner'),'pa-foot-legal');
-    // Side rail (Canopy pattern): quick links on wide screens, plus a Back to top button that always works (#top = top of the page).
-    $rail='<nav class="pa-rail-links" aria-label="'.esc_attr($t(['Quick links','Szybkie linki'])).'"><p class="pa-rail-label">'.esc_html($t(['Quick links','Na skróty'])).'</p>'
-        .'<a href="'.esc_url($u['school']).'">'.esc_html($t(['School','Szkoła'])).'</a>'
-        .'<a href="'.esc_url($u['events']).'">'.esc_html($t(['Events','Wydarzenia'])).'</a>'
-        .'<a href="'.esc_url($u['contact']).'">'.esc_html($t(['Enquire','Zapytaj'])).'</a></nav>'
-        .'<p class="ec-back-top"><a href="#top"><span aria-hidden="true">↑</span> '.esc_html($t(['Top','Na górę'])).'</a></p>';
+    // Side rail: one navy column of square tiles (line icon + short label), the same icons as the footer.
+    // Quick links show on wide screens; Back to top is the last tile everywhere and appears after scrolling (site.js).
+    $tile=static fn(string $url,string $icon,string $label,string $extra='')=>'<a class="pa-rail-item pa-fi--'.$icon.$extra.'" href="'.esc_url($url).'"><span class="pa-rail-text">'.esc_html($label).'</span></a>';
+    $rail='<nav class="pa-rail-links" aria-label="'.esc_attr($t(['Quick links','Szybkie linki'])).'">'
+        .$tile($u['school'],'book',$t(['School','Szkoła']))
+        .$tile($u['events'],'calendar',$t(['Events','Wydarzenia']))
+        .$tile($u['contact'],'mail',$t(['Enquire','Zapytaj'])).'</nav>'
+        .'<a class="pa-rail-item pa-rail-top" href="#top"><span class="pa-rail-text">'.esc_html($t(['Top','Na górę'])).'</span></a>';
     $top=get_comment_delimited_block_content('core/html',[],'<div class="pa-rail">'.$rail.'</div>');
     return ecs_youth_group($band.$main.$legal.$top.pa_popup($ctx).pa_consent($ctx).pa_site_script(),'ec-footer pa-foot ec-preset--youth');
 }
