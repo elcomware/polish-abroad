@@ -221,6 +221,28 @@ foreach ($langs as $lang) {
 }
 
 
+/* ---------- 7a. Component library: editor patterns (Polish Abroad category) and a private Components page ---------- */
+$ctx=['lang'=>'en','urls'=>$urls['en'],'media'=>$M,'ids'=>$ids['en'],'terms'=>$terms['en'],'features'=>$features];
+$library=pa_library($ctx);
+$pcat=term_exists('polish-abroad','wp_pattern_category') ?: wp_insert_term('Polish Abroad','wp_pattern_category',['slug'=>'polish-abroad']);
+$showcase='';
+foreach ($library as $slug=>[$title,$markup]) {
+    $found=get_posts(['post_type'=>'wp_block','post_status'=>'any','name'=>'pa-'.$slug,'numberposts'=>1]);
+    $args=['post_type'=>'wp_block','post_status'=>'publish','post_name'=>'pa-'.$slug,'post_title'=>'Polish Abroad · '.$title,'post_content'=>$markup];
+    if ($found) { $args['ID']=$found[0]->ID; }
+    $pid=$found?wp_update_post(wp_slash($args),true):wp_insert_post(wp_slash($args),true);
+    if (is_wp_error($pid)) { throw new RuntimeException($pid->get_error_message()); }
+    update_post_meta($pid,'wp_pattern_sync_status','unsynced');
+    if (!is_wp_error($pcat)) { wp_set_object_terms($pid,(int)$pcat['term_id'],'wp_pattern_category'); }
+    $showcase.=ecs_youth_text($title,'pa-showcase-label').$markup;
+}
+$cp=get_posts(['post_type'=>'page','post_status'=>'any','name'=>'components','numberposts'=>1]);
+$cargs=['post_type'=>'page','post_status'=>'private','post_name'=>'components','post_title'=>'Components (design reference)','post_content'=>pa_wrap('components',$showcase)];
+if ($cp) { $cargs['ID']=$cp[0]->ID; }
+$r=$cp?wp_update_post(wp_slash($cargs),true):wp_insert_post(wp_slash($cargs),true);
+if (is_wp_error($r)) { throw new RuntimeException($r->get_error_message()); }
+update_post_meta((int)$r,'_wp_page_template','preset-page');
+
 /* ---------- 7b. Client-owned template override: drop Harbour's sample kicker and demo note ---------- */
 $source=file_get_contents(get_theme_file_path('templates/programme-detail.html'));
 $source=preg_replace('~<!-- wp:paragraph \{"className":"ec-kicker"\} --><p class="ec-kicker">Programme / Harbour</p><!-- /wp:paragraph -->\s*~','',$source);

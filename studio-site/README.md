@@ -20,6 +20,10 @@ On Windows with Laragon, follow [LARAGON.md](LARAGON.md).
 - **Film**: put `hero-loop.mp4` (wide), `hero-loop-mobile.mp4` (portrait, used on phones) and `hero-poster.jpg` in `media/hero/` and run `02-content.php` again. The hero then plays the film, silent and looping, with a Pause button. `PA_HERO_MODE` (`auto`, `video`, `images`) forces one or the other; admins can also switch in the hero block's settings.
 - The film in `media/hero/` is a client demo (Polish Saturday School archive photographs, made by Codex). It shows identifiable pupils: confirm Polish Abroad's photo consent before it goes on a live site, and remove it from this repository after the review.
 
+## Page foundation
+
+Pages, patterns, the announcement bar, the pop-up and the cookie panel are described in [COMPONENTS.md](COMPONENTS.md).
+
 ## What is still needed from Polish Abroad
 
 - YouTube and LinkedIn links in the top bar are placeholders (polishabroad.co.uk has none yet). Replace them with real channels or remove them.
@@ -28,4 +32,6 @@ On Windows with Laragon, follow [LARAGON.md](LARAGON.md).
 - Class times, venue, term dates and fees for the Saturday School.
 - Policy documents, team profiles, and the privacy policy details.
 - A native-speaker review of the Polish copy.
-- The form destination mailbox. Forms are still placeholders.
+- Who checks the enquiry inbox. The enquiry and volunteer forms (EN and PL) are live: Site Features stores each message in **Settings → Service requests**, a private inbox for administrators, with a spam trap, rate limit and 30-day automatic deletion. On a local copy the native form only appears when WordPress runs with `WP_ENVIRONMENT_TYPE` set to `local` and the site address is `http://127.0.0.1:…` (not `localhost`); otherwise the page shows an "Email us" card. They do not email anyone yet, so a named person must check that inbox (an email alert is requested from Studio). The forms only appear over HTTPS; on an `http://` Laragon copy the page shows the email fallback instead.
+- A newsletter provider (for example MailerLite or Brevo, both free for a small list). Put its form URL in `PA_NEWSLETTER_ACTION` in `content.php`. Until then the footer sign-up opens the visitor's email app with a ready-made request to info@polishabroad.co.uk and says so on screen.
+- Approval of the privacy page draft (controller, lawful basis, 30-day form retention, no visitor cookies, rights and ICO).
