@@ -223,7 +223,7 @@ foreach ($langs as $lang) {
 
 /* ---------- 7a. Component library: editor patterns (Polish Abroad category) and a private Components page ---------- */
 $ctx=['lang'=>'en','urls'=>$urls['en'],'media'=>$M,'ids'=>$ids['en'],'terms'=>$terms['en'],'features'=>$features];
-$library=pa_library($ctx);
+$library=pa_library($ctx)+pa_home_patterns($ctx);
 $pcat=term_exists('polish-abroad','wp_pattern_category') ?: wp_insert_term('Polish Abroad','wp_pattern_category',['slug'=>'polish-abroad']);
 $showcase='';
 foreach ($library as $slug=>[$title,$markup]) {
